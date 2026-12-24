@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
-  <img src="https://img.shields.io/badge/V0.1-A1%20%C2%B7%20S1%20%C2%B7%20N1-a78bfa.svg?style=flat-square" alt="V0.1 Modules"/>
-  <img src="https://img.shields.io/badge/Tests-6%2F6%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/V0.2-A1--A2%20%C2%B7%20S1--S2%20%C2%B7%20N1--N2-a78bfa.svg?style=flat-square" alt="V0.2 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-8%2F8%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 **Cat Story Director** (`directing-cat-stories`) turns a single natural-language idea into a complete AI cat short drama ready for TikTok, YouTube Shorts, Instagram Reels, Douyin, or YouTube (`9:16` vertical `1080×1920` default, plus `16:9` widescreen `1920×1080` and `24/30 FPS`).
 
-**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · Multi-Age Character Consistency · Native Flow Audio + Optional Cinema BGM · Bilingual ASS Subtitles.**
+**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · Multi-Style & Multi-Genre (`2×2×2`) · Native Flow Audio + English Narration + BYO Custom Dubbing · Optional Cinema BGM · Bilingual ASS Subtitles.**
 
 ---
 
@@ -59,13 +59,44 @@
 </p>
 <p align="center"><sub>Top: 4 locked Nano Banana Character Bible portraits (Cat Mom · 6yo Son · 22yo Son · Cat Dad) ｜ Bottom: Real exported final frames with burned Chinese + English subtitles</sub></p>
 
-### V0.1 Style & Module Gallery
+---
 
-> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified.
+<table>
+  <tr>
+    <td width="290" align="center" valign="top">
+      <img src="docs/demo_v02_preview.gif" alt="V0.2 Clay Comedy Demo 5.45s Highlight Preview GIF" width="260" /><br/>
+      <sub><b>Verified V0.2 Premiere Cut (5.45s Loop)</b><br/><i>Chef Orange's 5-Star Instant Noodles</i></sub>
+    </td>
+    <td valign="top">
+      <h3>Verified V0.2 End-to-End Production Report</h3>
+      <p>Second verified short drama showcasing V0.2's new claymation visual style, slapstick comedy arc, and English deadpan documentary narration. Reproducible configs live in <a href="examples/chef-orange-noodles/"><code>examples/chef-orange-noodles/</code></a>:</p>
+      <ul>
+        <li><b>Modules Loaded</b>: <code>A2</code> Clay Animation + <code>S2</code> Comedy &amp; Daily Antics + <code>N2</code> Narrated Storytelling (English default)</li>
+        <li><b>Clay Character Bible &amp; Frames</b>: Built-in Nano Banana generated 2 locked plasticine puppet states (Clean Chef + Post-Explosion Soot &amp; Ear-Noodle State preserving right-ear cream notch &amp; thumbprint texture) + 7 vertical <code>9:16</code> stop-motion diorama frames</li>
+        <li><b>English Narrated Audio-Video</b>: Google Flow <code>Veo 3.1 - Lite</code> (<code>720p</code> · <code>6s</code> · <code>x1</code>) rendered all 7 stereo 48kHz English narrated clips (<b>35 Flow credits total</b>, 7/7 first-try zero errors, verified 7/7 verbatim English line sync with zero competing Flow music)</li>
+        <li><b>Full-Length Comedy BGM</b>: <code>59.8s</code> Google Lyria playful instrumental score (<i>The Copper Pot Shuffle</i>) mixed via <code>compose_video.py</code> (EBU R128 loudnorm, fade-in/out, <code>0.55×</code> narration ducking, measured <code>-19.9 dB</code> mean / <code>-0.9 dB</code> peak)</li>
+        <li><b>Deliverables</b>: <code>42.1s</code> <code>1080×1920 @ 30 FPS</code> bilingual MP4 + clean master MP4 + SRT/ASS + cover + publishing pack + offline HTML workbench (including <code>prompts/narration_manifest.json</code> for BYO custom dubbing)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### V0.2 Clay Puppet Consistency & English Narration Subtitle Wall
+
+<p align="center">
+  <img src="docs/demo_v02_showcase.jpg" alt="V0.2 Clay Character States and Burned Bilingual Final Cut Showcase" width="100%" />
+</p>
+<p align="center"><sub>Top: 2 locked Nano Banana clay puppet states (Clean · Soot &amp; Ear-Noodle) + 2 storyboard frames ｜ Bottom: Real exported V0.2 final frames with burned Chinese + English subtitles</sub></p>
+
+### Style & Module Gallery (V0.2 · `2 × 2 × 2 = 8` Mix-and-Match Combinations)
+
+> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified. Because all three dimensions are decoupled, `A1`/`A2`, `S1`/`S2`, and `N1`/`N2` freely cross-combine into **8 verified combinations** (e.g., `A1 + S2 + N2` or `A2 + S1 + N1`).
 
 | Module Combo | Visual Style | Story Type | Narrative Mode | Status | Verified Demo |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **`A1 + S1 + N1`** | `A1` Cinematic Photorealistic Cats | `S1` Family Drama & Emotional Twist | `N1` Visual-First Storytelling | **Implemented & Verified** | [examples/he-left-his-family/](examples/he-left-his-family/) |
+| **`A1 + S1 + N1`** | `A1` Cinematic Photorealistic Cats | `S1` Family Drama & Emotional Twist | `N1` Visual-First Storytelling | **V0.1 Verified** | [examples/he-left-his-family/](examples/he-left-his-family/) |
+| **`A2 + S2 + N2`** | `A2` Clay Animation (Stop-Motion) | `S2` Comedy & Daily Antics | `N2` Narrated Storytelling (English default + BYO dubbing) | **V0.2 Verified** | [examples/chef-orange-noodles/](examples/chef-orange-noodles/) |
+| *Cross-Combos* | `A1` / `A2` | `S1` / `S2` | `N1` / `N2` | **Supported (`8` combos)** | Select any mix at Gate 1 |
 | *Upcoming Modules* | *Extensible via `styles/registry.json`* | *Extensible via `stories/registry.json`* | *Extensible via `narratives/registry.json`* | *Added per release* | *Published with real preview* |
 
 ---
@@ -95,8 +126,11 @@ Create a 60-second vertical cat short drama about a single cat mother raising he
 # 2. Create a 16:9 widescreen, 24 FPS, silent global YouTube cat drama
 Make a 45-second 16:9 widescreen, 24 FPS, silent (zero spoken dialogue) cat family twist short with warm_gold bilingual subtitles.
 
-# 3. Resume / Single-shot fix / Zero-credit subtitle edit
-Resume my unfinished cat story project / Regenerate only shot_05 while keeping character identity locked / Switch subtitles to warm_gold Chinese-only and re-export.
+# 3. Create a V0.2 Clay Animation Comedy with deadpan English narration
+Make a 45-second vertical Clay Animation (A2) comedy short (S2) with deadpan English documentary narration (N2) about an overly dramatic orange cat chef cooking instant noodles like a Michelin dish.
+
+# 4. Resume / Single-shot fix / Zero-credit subtitle edit / Plug in your own custom dubbing
+Resume my unfinished cat story project / Regenerate only shot_05 while keeping character identity locked / Switch subtitles to warm_gold Chinese-only and re-export / Mix my custom voiceover audio/narration.mp3 into the final cut.
 ```
 
 ---
@@ -127,9 +161,10 @@ Every option provides a smart recommended default for one-click approval while r
 
 | Confirmation Gate | Configurable Option | Choices (Recommended Default First) |
 | :--- | :--- | :--- |
+| **Gate 1: Brief & Format** | Visual / Story / Narrative Modules | `A1` Photorealistic or `A2` Clay Animation; `S1` Family Drama or `S2` Comedy & Daily Antics; `N1` Visual-First or `N2` Narrated (`8` combos) |
 | **Gate 1: Brief & Format** | Aspect Ratio & FPS | `9:16` vertical (`1080×1920`) / `16:9` widescreen (`1920×1080`); `30 FPS` / `24 FPS` cinema look |
 | **Gate 1: Brief & Format** | Target Duration & Pacing | `55–60s` (`8–10` shots) / `45s` (`6–7` shots) / `30s` (`4–5` shots) / custom |
-| **Gate 1: Brief & Format** | Dialogue & Voice Plan | `sparse` (`1–2` key lines in `zh-CN` or `en`) / `silent` (zero spoken lines—zero lip-sync risk for global Shorts) |
+| **Gate 1: Brief & Format** | Dialogue & Narration Voice Plan | `N1`: `sparse` (`1–2` key lines in `zh-CN` or `en`) / `silent`; `N2`: **English (`en`) narrator default** via `flow_native` (zero extra tools) OR **BYO custom dubbing** (`voiceover_track` with `prompts/narration_manifest.json` + drop-in `audio/narration.*` or `audio/vo_shot_XX.*`) |
 | **Gate 1: Brief & Format** | Subtitle Mode & Style Preset | `bilingual` (`zh+en`) / `zh` / `en` / `none`; visual presets `cinema` / `warm_gold` / `compact` |
 | **Gate 1: Brief & Format** | Optional Full-Length BGM | Pure Flow native audio (add trending platform music later) / Full-length instrumental BGM (fade-in/out + dialogue ducking) |
 | **Gate 2: Story & Cast** | Tone & Twist Direction | Presents 2–3 distinct emotional/twist directions for broad themes before locking `story.md` & `character_bible.json` |
@@ -145,15 +180,17 @@ cat-story-director/
 ├── README.md / README_CN.md            # English & Simplified Chinese open-source homepages
 ├── ROADMAP.md / CHANGELOG.md / LICENSE # Release roadmap, changelog, and MIT license
 ├── docs/                               # Logo, 3D architecture diagrams, demo GIF/showcase, architecture & file guides
-├── examples/he-left-his-family/        # Clean reproducible premiere demo configs (text/JSON only)
-├── tests/test_pipeline.py              # 6 end-to-end automated integration tests (unittest)
+├── examples/
+│   ├── he-left-his-family/             # V0.1 verified demo configs (A1 + S1 + N1, text/JSON only)
+│   └── chef-orange-noodles/            # V0.2 verified demo configs (A2 + S2 + N2, text/JSON only)
+├── tests/test_pipeline.py              # 8 end-to-end automated integration tests (unittest)
 ├── projects/<project_name>/            # Local per-drama workspaces (gitignored)
 └── skills/directing-cat-stories/       # Core Antigravity Skill package
     ├── SKILL.md                        # Core director orchestrator entry point
     ├── references/                     # 10 on-demand stage manuals
-    ├── styles/                         # Visual Style library (registry.json + A1-photorealistic/)
-    ├── stories/                        # Story Type library (registry.json + S1-family-drama/)
-    ├── narratives/                     # Narrative Mode library (registry.json + N1-visual-first/)
+    ├── styles/                         # Visual Style library (registry.json + A1-photorealistic/ + A2-clay-animation/)
+    ├── stories/                        # Story Type library (registry.json + S1-family-drama/ + S2-comedy-daily/)
+    ├── narratives/                     # Narrative Mode library (registry.json + N1-visual-first/ + N2-narrated-story/)
     ├── templates/                      # Starter project/character/storyboard/ASS/video-prompt templates
     ├── assets/                         # Shared-asset licensing policy
     └── scripts/                        # 12 zero-dependency Python 3.10+ & FFmpeg automation scripts
@@ -182,16 +219,20 @@ See [docs/architecture.md](docs/architecture.md) for contributor module guidelin
 3. **Google Flow Clips (+ Optional BGM)**:
    - Open `projects/<name>/storyboard.html`, click **Copy Video Prompt**, paste into [Google Flow](https://flow.google.com/) (`Video` · `Frames` · `Veo 3.1 - Lite`), and save clips to `clips/<shot_id>.mp4`.
    - *(Optional)* Copy the tailored instrumental prompt from the **BGM** card in `storyboard.html`, generate via Gemini Music / Flow Music / Suno, and save as `audio/bgm.mp3`.
+   - *(Optional · `N2` BYO Custom Dubbing)* Open the **Narration Workbench** card in `storyboard.html` (or read `prompts/narration_manifest.json`), generate your own voiceover with any TTS/dubbing tool or microphone, drop either a full `audio/narration.mp3` or per-shot `audio/vo_shot_01.wav`–`vo_shot_XX.wav` into `audio/`, and `export_project.py` automatically mixes 3 stems (Voiceover + attenuated Flow foley + ducked BGM). Use `--mute-clip-audio` if replacing already-narrated Flow clips.
 4. **One-Command Export & Tests**:
 
 ```bash
-# Full export (compose + loudnorm + optional BGM ducking + subtitles + cover + validation)
+# Full export (compose + loudnorm + optional BGM/voiceover 3-stem mix + subtitles + cover + validation)
 python skills/directing-cat-stories/scripts/export_project.py projects/<name>
+
+# Replace narration with your own custom voiceover track (0 Flow credits)
+python skills/directing-cat-stories/scripts/export_project.py projects/<name> --narration audio/narration.mp3 --mute-clip-audio
 
 # Instant subtitle-only re-burn on top of final_clean.mp4 (0 Flow credits)
 python skills/directing-cat-stories/scripts/export_project.py projects/<name> --only-subtitles
 
-# Run all 6 automated integration tests
+# Run all 8 automated integration tests
 python -m unittest discover -s tests -v
 ```
 

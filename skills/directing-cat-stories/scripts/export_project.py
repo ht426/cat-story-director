@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from _common import configure_stdio, load_json, save_json, to_posix
+from _common import configure_stdio, load_json, resolve_modules, save_json, to_posix
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 
@@ -19,7 +19,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("project_dir", help="Path to the project directory")
     p.add_argument("--only-subtitles", action="store_true", help="Skip recomposing final_clean.mp4; re-render subtitles only")
     p.add_argument("--bgm", default=None, help="Optional full-length background music path")
-    p.add_argument("--bgm-volume", type=float, default=None, help="BGM relative volume (default: 0.15)")
+    p.add_argument("--bgm-volume", type=float, default=None, help="BGM relative volume (default: 0.22)")
+    p.add_argument("--narration", default=None, help="Optional full-length external narration audio path")
+    p.add_argument("--mute-clip-audio", action="store_true", help="Mute original clip audio and use external narration/BGM stems only")
     p.add_argument("--allow-silent", action="store_true", help="Allow silent clips when composing")
     p.add_argument("--export-zh", action="store_true", help="Also export output/final_zh.mp4")
     p.add_argument("--export-en", action="store_true", help="Also export output/final_en.mp4")
@@ -38,16 +40,33 @@ def _ensure_publishing_pack(project_dir: Path, cfg: dict, sb_doc: dict) -> Path:
     title_zh = sb_doc.get("title_zh") or cfg.get("project_name")
     title_en = sb_doc.get("title_en") or cfg.get("project_name")
     shots = sb_doc.get("shots", [])
+    style_id = str(cfg.get("style_id") or "A1")
+    story_id = str(cfg.get("story_type_id") or "S1")
+    narrative_id = str(cfg.get("narrative_mode_id") or "N1")
+    mods = resolve_modules(style_id, story_id, narrative_id)
+    style_zh = mods["style"]["name_zh"] if mods["style"] else style_id
+    style_en = mods["style"]["name"] if mods["style"] else style_id
+    story_zh = mods["story"]["name_zh"] if mods["story"] else story_id
+    story_en = mods["story"]["name"] if mods["story"] else story_id
+    narr_zh = mods["narrative"]["name_zh"] if mods["narrative"] else narrative_id
+    narr_en = mods["narrative"]["name"] if mods["narrative"] else narrative_id
+    orientation_zh = "横屏" if cfg.get("video", {}).get("aspect_ratio") == "16:9" else "竖屏"
+    orientation_en = "Horizontal widescreen" if cfg.get("video", {}).get("aspect_ratio") == "16:9" else "Vertical"
+    hashtags = (
+        "`#CatStory` `#ClayAnimation` `#CatComedy` `#StopMotion` `#AICatShort` `#黏土动画` `#猫咪搞笑日常`"
+        if story_id == "S2" or style_id == "A2"
+        else "`#CatStory` `#AICatShort` `#CatDrama` `#ShortFilm` `#猫咪短剧` `#情感反转`"
+    )
     content = (
         f"# Publishing Pack — {title_zh} / {title_en}\n\n"
         f"## Suggested Titles\n"
         f"- **中文标题**：{title_zh}\n"
         f"- **English Title**: {title_en}\n\n"
         f"## Descriptions\n"
-        f"- **中文简介**：用 Cat Story Director（{cfg.get('style_id')} + {cfg.get('story_type_id')} + {cfg.get('narrative_mode_id')}）制作的竖屏猫咪情感短剧。\n"
-        f"- **English Description**: Vertical photorealistic cat short drama produced with Cat Story Director ({cfg.get('style_id')} + {cfg.get('story_type_id')} + {cfg.get('narrative_mode_id')}).\n\n"
+        f"- **中文简介**：用 Cat Story Director（`{style_id}` {style_zh} + `{story_id}` {story_zh} + `{narrative_id}` {narr_zh}）制作的{orientation_zh}猫咪短剧。\n"
+        f"- **English Description**: {orientation_en} {style_en.lower()} cat short ({story_en}, {narr_en}) produced with Cat Story Director ({style_id} + {story_id} + {narrative_id}).\n\n"
         f"## Recommended Hashtags\n"
-        f"`#CatStory` `#AICatShort` `#CatDrama` `#ShortFilm` `#猫咪短剧` `#情感反转`\n\n"
+        f"{hashtags}\n\n"
         f"## Exported Deliverables\n"
         f"- Bilingual MP4: `output/final_bilingual.mp4`\n"
         f"- Clean MP4: `output/final_clean.mp4`\n"
@@ -82,6 +101,10 @@ def main(argv: list[str] | None = None) -> int:
             comp_args.extend(["--bgm", args.bgm])
         if args.bgm_volume is not None:
             comp_args.extend(["--bgm-volume", str(args.bgm_volume)])
+        if args.narration:
+            comp_args.extend(["--narration", args.narration])
+        if args.mute_clip_audio:
+            comp_args.append("--mute-clip-audio")
         if args.allow_silent:
             comp_args.append("--allow-silent")
         r_comp = _run_step("compose_video.py", comp_args)

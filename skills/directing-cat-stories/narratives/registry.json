@@ -11,6 +11,15 @@
       "path": "N1-visual-first",
       "status": "implemented",
       "entry_doc": "NARRATIVE.md"
+    },
+    {
+      "id": "N2",
+      "name": "Narrated Storytelling",
+      "name_zh": "旁白解说叙事",
+      "version": "0.2.0",
+      "path": "N2-narrated-story",
+      "status": "implemented",
+      "entry_doc": "NARRATIVE.md"
     }
   ]
 }

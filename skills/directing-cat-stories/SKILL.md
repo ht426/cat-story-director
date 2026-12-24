@@ -15,19 +15,25 @@ description: >-
 
 Produce end-to-end 9:16 vertical AI cat short dramas for TikTok, YouTube Shorts, and Instagram Reels using Google Antigravity's built-in image generator, Google Flow native audio-video generation, zero-dependency Python 3.10+ scripts, and FFmpeg.
 
-## Default V0.1 Configuration
+## Available Modules & Default Configuration (V0.2)
 
-Unless the user explicitly requests overrides, apply these defaults automatically without unnecessary back-and-forth:
+Three orthogonal creative libraries are resolved dynamically from `registry.json` and can be freely cross-combined:
 
-- **Visual Style**: `A1` — Cinematic Photorealistic Cats ([styles/registry.json](./styles/registry.json))
-- **Story Type**: `S1` — Family Drama & Emotional Twist ([stories/registry.json](./stories/registry.json))
-- **Narrative Mode**: `N1` — Visual-First Storytelling ([narratives/registry.json](./narratives/registry.json))
-- **Video Format**: `9:16`, `1080x1920`, `30 FPS`, `45–60 seconds`, `6–10 shots`
-- **Audio**: Google Flow native audio (`flow_native`, no mandatory third-party TTS/SFX/BGM APIs); optional single full-length instrumental BGM (`audio/bgm.mp3`) mixed cleanly with fade-in/out & dialogue ducking
+- **Visual Styles** ([styles/registry.json](./styles/registry.json)):
+  - `A1` — Cinematic Photorealistic Cats (`电影级超写实拟人猫咪`, default)
+  - `A2` — Clay Animation (`手工定格黏土动画`, stop-motion plasticine & miniature dioramas)
+- **Story Types** ([stories/registry.json](./stories/registry.json)):
+  - `S1` — Family Drama & Emotional Twist (`家庭情感与反转`, default)
+  - `S2` — Comedy & Daily Antics (`搞笑日常`, high-contrast visual gags & punchlines)
+- **Narrative Modes** ([narratives/registry.json](./narratives/registry.json)):
+  - `N1` — Visual-First Storytelling (`弱对白视觉叙事`, default)
+  - `N2` — Narrated Storytelling (`旁白解说叙事`, continuous off-screen narrator via `flow_native` or 3-stem `voiceover_track`)
+- **Video Format**: `9:16`, `1080x1920`, `30 FPS`, `35–60 seconds`, `6–10 shots` (also supports `16:9` widescreen `1920x1080` and `24 FPS`)
+- **Audio**: Google Flow native audio (`flow_native`, no mandatory third-party TTS/SFX/BGM APIs); `N2` additionally supports optional external narrator voiceover (`audio/narration.*` or per-shot `audio/vo_shot_XX.*`) mixed with attenuated foley; optional single full-length instrumental BGM (`audio/bgm.mp3`) mixed cleanly with fade-in/out & voice ducking
 - **Subtitles**: Bilingual Simplified Chinese (top) + English (bottom), exporting both `final_bilingual.mp4` and `final_clean.mp4`
 - **Flow Mode**: `manual` default (powered by local `storyboard.html` workbench); `browser` is optional/experimental and falls back to `manual`
 
-> When only one module combination (`A1 + S1 + N1`) is registered as `"implemented"`, load it directly without making the user pick from unavailable options.
+> Now that multiple implemented modules exist, present the active Style / Story / Narrative options concisely during Director Gate 1 unless the user already specified them.
 > On Windows, if bare `python` hits the Windows Store shim (`Access is denied`), invoke the installed Python 3.10+ interpreter explicitly.
 
 ## Skill Directory & File Map
@@ -42,10 +48,10 @@ See [docs/file-guide.md](../../docs/file-guide.md) for the complete file-by-file
 
 ## Modular Loading Protocol
 
-Before authoring creative files, read the active module files resolved via:
-- Visual Style: [styles/registry.json](./styles/registry.json) -> `styles/A1-photorealistic/`
-- Story Type: [stories/registry.json](./stories/registry.json) -> `stories/S1-family-drama/`
-- Narrative Mode: [narratives/registry.json](./narratives/registry.json) -> `narratives/N1-visual-first/`
+Before authoring creative files, resolve the active module folder paths dynamically via `registry.json`:
+- Visual Style: [styles/registry.json](./styles/registry.json) -> `styles/<active_style_path>/` (`A1-photorealistic` or `A2-clay-animation`)
+- Story Type: [stories/registry.json](./stories/registry.json) -> `stories/<active_story_path>/` (`S1-family-drama` or `S2-comedy-daily`)
+- Narrative Mode: [narratives/registry.json](./narratives/registry.json) -> `narratives/<active_narrative_path>/` (`N1-visual-first` or `N2-narrated-story`)
 
 Read reference guides **on demand** as you enter each stage:
 - [Workflow & State Machine](./references/workflow.md)
@@ -64,20 +70,21 @@ Read reference guides **on demand** as you enter each stage:
 All stages support independent execution, breakpoint resumption, and single-shot regeneration. **Never** regenerate shots already marked `image_approved` or `video_approved` unless explicitly requested by the user.
 
 ### Stage 1 — Brief Confirmation (Director Gate 1) & Project Initialization
-- **New project — Director Gate 1 (Brief & Dynamic Format Choices)**: Before writing the script, present a compact choice check (always marking recommended defaults first so users can accept in one reply or override anything):
-  1. **Aspect ratio & FPS**: `9:16` vertical (`1080×1920`, recommended for TikTok / Shorts / Reels) vs `16:9` horizontal widescreen (`1920×1080`); frame rate `30 FPS` (recommended smooth social) vs `24 FPS` (cinema film look),
-  2. **Target duration & pacing**: `55–60s` (`8–10` shots, recommended full emotional arc) / `45s` (`6–7` shots) / `30s` (`4–5` tight shots) / custom seconds,
-  3. **Dialogue & voice strategy**: `sparse` (`1–2` high-impact spoken lines in `zh-CN` or `en`, recommended) vs `silent` (zero spoken lines—pure visual + foley + subtitles, zero lip-sync risk for global Shorts),
-  4. **Subtitle mode & style preset**: `bilingual` (default `zh+en`) / `zh` (Chinese only) / `en` (English only) / `none` (clean subtitle-free); style preset `cinema` (classic white + dark outline, default) / `warm_gold` (warm champagne gold for night dramas) / `compact` (smaller clean type),
-  5. **Optional BGM preference**: `pure Flow native audio` (default, ideal for adding trending platform music) vs `full-length instrumental BGM` (Lyria / local MP3 mixed with fade-in/out & dialogue ducking).
-  Once confirmed, run [init_project.py](./scripts/init_project.py) with the chosen flags (`--aspect-ratio`, `--fps`, `--duration`, `--dialogue-mode`, `--dialogue-lang`, `--subtitle-mode`, `--subtitle-style`, `--cut-style`, `--cover-mode`) and record `state.user_confirmed_brief = true`.
+- **New project — Director Gate 1 (Brief, Module Selection & Dynamic Format Choices)**: Before writing the script, present a compact choice check (always marking recommended defaults first so users can accept in one reply or override anything):
+  1. **Creative modules (if not already stated)**: Visual Style (`A1` Photorealistic vs `A2` Clay Animation), Story Type (`S1` Family Drama vs `S2` Comedy & Daily Antics), Narrative Mode (`N1` Visual-First vs `N2` Narrated Storytelling),
+  2. **Aspect ratio & FPS**: `9:16` vertical (`1080×1920`, recommended for TikTok / Shorts / Reels) vs `16:9` horizontal widescreen (`1920×1080`); frame rate `30 FPS` (recommended smooth social) vs `24 FPS` (cinema film look),
+  3. **Target duration & pacing**: `55–60s` (`8–10` shots, recommended for `S1` drama) / `42–50s` (`6–8` shots, recommended for `S2` comedy) / `30s` (`4–5` tight shots) / custom seconds,
+  4. **Dialogue / narration strategy**: for `N1`, `sparse` (`1–2` high-impact spoken lines in `zh-CN` or `en`) vs `silent` (zero spoken lines); for `N2`, `narrated` defaulting to **English (`en`) + `flow_native`** (zero extra tools, 8–10 word punchy English lines + strict no-music audio header, verified 7/7 word-perfect on `Veo 3.1 - Lite`), while also supporting **BYO custom voiceover/dubbing (`voiceover_track`)** via `prompts/narration_manifest.json` + drop-in `audio/narration.*` or per-shot `audio/vo_shot_XX.*` (recording, Google AI Studio, ElevenLabs, CapCut, local TTS, etc., in any language) + `--mute-clip-audio`,
+  5. **Subtitle mode & style preset**: `bilingual` (default `zh+en`) / `zh` (Chinese only) / `en` (English only) / `none` (clean subtitle-free); style preset `cinema` (classic white + dark outline, default) / `warm_gold` (warm champagne gold) / `compact` (smaller clean type),
+  6. **Optional BGM preference**: `pure Flow native audio` (default, ideal for adding trending platform music) vs `full-length instrumental BGM` (Lyria / local MP3 mixed with fade-in/out & voice ducking).
+  Once confirmed, run [init_project.py](./scripts/init_project.py) with the chosen flags (`--style`, `--story`, `--narrative`, `--aspect-ratio`, `--fps`, `--duration`, `--dialogue-mode`, `--dialogue-lang`, `--narration-source`, `--subtitle-mode`, `--subtitle-style`, `--cut-style`, `--cover-mode`) and record `state.user_confirmed_brief = true`.
 - **Existing project**: Inspect `projects/<project_name>/project.json` and run [validate_assets.py](./scripts/validate_assets.py) with `--sync-state` to resume from the exact next unfinished stage.
 
 ### Stage 2 — Story, Script, Character Bible & Director Gate 2
-1. Read `stories/S1-family-drama/STORY.md`, `narratives/N1-visual-first/NARRATIVE.md`, and `styles/A1-photorealistic/STYLE.md`.
-2. **Offer 2–3 distinct story / twist directions** (e.g., restrained bittersweet hope vs tear-jerking emotional peak vs satisfying turnaround) when the user starts from a broad theme, or refine their specific premise directly.
-3. Write the approved original script to `projects/<name>/story.md` (`Hook -> Conflict -> Struggle -> Twist -> Payoff`) and populate `projects/<name>/character_bible.json` with unique Character IDs (`CHAR_*`) and immutable visual traits.
-4. **Director Gate 2 — Story, Twist & Character Confirmation**: Present the 5-beat story, key dialogue (or silent beats), symbolic prop, pacing, and Character Bible lineup, and explicitly confirm before drafting the shot-by-shot storyboard. Record `state.user_confirmed_story = true` upon approval.
+1. Read the active modules resolved from `registry.json`: `stories/<active_story_path>/STORY.md`, `narratives/<active_narrative_path>/NARRATIVE.md`, and `styles/<active_style_path>/STYLE.md`.
+2. **Offer 2–3 distinct story / twist or comedy directions** when the user starts from a broad theme, or refine their specific premise directly.
+3. Write the approved original script to `projects/<name>/story.md` (following the active story's 5-beat arc) and populate `projects/<name>/character_bible.json` with unique Character IDs (`CHAR_*`) and immutable visual traits. For `N2`, also lock `audio.narrator_voice_profile` in `project.json`.
+4. **Director Gate 2 — Story, Beat Arc & Character Confirmation**: Present the 5-beat story, key dialogue or `N2` narration script, symbolic/comedic props, pacing, and Character Bible lineup, and explicitly confirm before drafting the shot-by-shot storyboard. Record `state.user_confirmed_story = true` upon approval.
 
 ### Stage 3 — Storyboard Planning & Director Gate 3
 1. Author `projects/<name>/storyboard.json` (purposeful shots with continuity fields, per-shot durations matching the approved target seconds, dynamically tailored image and Flow video prompts generated from the active style/narrative guides and `project.json` aspect ratio `9:16` or `16:9` using the 8 video dimensions as an adaptive checklist rather than a fixed fill-in-the-blank template, and draft subtitles matching `subtitles.mode`).
@@ -99,7 +106,7 @@ All stages support independent execution, breakpoint resumption, and single-shot
 Read [Built-in Image Generation](./references/image-generation.md).
 1. Generate primary and key supporting character references via Antigravity's built-in `image-generator` subagent (Nano Banana), save to `projects/<name>/characters/<CHAR_ID>_ref.<ext>`, and visually inspect via `read_file`.
 2. Generate each 9:16 storyboard frame by explicitly passing the confirmed character reference image path(s) to `image-generator`, saving to `projects/<name>/frames/<shot_id>.<ext>`.
-3. Visually inspect every frame against `styles/A1-photorealistic/quality-rules.md`; mark approved shots `image_approved` or regenerate failed shots individually.
+3. Visually inspect every frame against `styles/<active_style_path>/quality-rules.md`; mark approved shots `image_approved` or regenerate failed shots individually.
 4. Refresh the HTML workbench via [render_storyboard.py](./scripts/render_storyboard.py).
 
 ### Stage 5 — Google Flow Native Audio-Video Clips
@@ -119,9 +126,9 @@ Read [Bilingual Subtitles](./references/subtitles.md) and [Editing Engine](./ref
    ```bash
    python skills/directing-cat-stories/scripts/export_project.py projects/<name>
    ```
-   This composes `output/final_clean.mp4` + exact `output/timeline.json` (automatically mixing `audio.bgm_file` with fade-in/out & dialogue ducking when `background_music: true` or `--bgm <file>` is passed), generates `subtitles_zh.srt`, `subtitles_en.srt`, `subtitles_bilingual.srt`, `subtitles_bilingual.ass`, burns `output/final_bilingual.mp4`, ensures `output/cover.png` & `output/publishing.md`, validates outputs via [validate_video.py](./scripts/validate_video.py), and updates `storyboard.html`.
+   This composes `output/final_clean.mp4` + exact `output/timeline.json` (automatically mixing `audio.narration_file` / per-shot `audio/vo_shot_XX.*` in `N2` `voiceover_track` mode and `audio.bgm_file` with fade-in/out & voice ducking when `background_music: true` or `--bgm <file>` is passed), generates `subtitles_zh.srt`, `subtitles_en.srt`, `subtitles_bilingual.srt`, `subtitles_bilingual.ass`, burns `output/final_bilingual.mp4`, ensures `output/cover.png` & `output/publishing.md`, validates outputs via [validate_video.py](./scripts/validate_video.py), and updates `storyboard.html`.
    - Use `--only-subtitles` to re-render subtitles without recomposing clips.
-   - Pass `--export-zh` / `--export-en` for single-language exports, or `--bgm <file> --bgm-volume 0.22` for a full-length background track.
+   - Pass `--export-zh` / `--export-en` for single-language exports, `--narration <file>` for an external full-length narrator track, or `--bgm <file> --bgm-volume 0.22` for a full-length background track.
 
 ### Stage 7 — Final QC & Publishing Pack
 Read [Quality Control](./references/quality-control.md).

@@ -4,14 +4,14 @@ Quality checks combine automated Python/FFprobe inspection, Gemini visual inspec
 
 ## Gate 1 — Script & Storyboard QC
 - [ ] First 1–3 seconds deliver an immediate emotional or visual hook (no slow exposition).
-- [ ] Protagonist goal and core family conflict are immediately legible—even with sound & subtitles muted.
+- [ ] Protagonist goal and core conflict/comedic setup are immediately legible—even with sound & subtitles muted (per `stories/<active_story_path>/quality-rules.md`).
 - [ ] Every shot advances plot or emotion; zero repetitive filler shots.
 - [ ] Emotional twist is foreshadowed earlier and lands with clear logic and payoff.
 - [ ] `validate_config.py <project_dir>` exits `0` with zero errors.
 
 ## Gate 2 — Image QC (Characters & Storyboard Frames)
 Inspect every generated image via `read_file`:
-- [ ] Matches `A1` Cinematic Photorealistic Cats style (fine fur, natural lighting, zero plastic/cartoon look).
+- [ ] Matches the active Visual Style (`styles/<active_style_path>/quality-rules.md` — e.g., `A1` photorealistic fur & live-action lighting, or `A2` matte plasticine stop-motion clay texture & miniature diorama scale).
 - [ ] Character fur markings, eye color, ear shape, and wardrobe match `character_bible.json` `immutable_traits`.
 - [ ] Authentic furry cat paws (no human fingers, no extra limbs, no deformed anatomy).
 - [ ] 9:16 framing keeps faces/action in safe middle zone and leaves bottom ~20–25% clear for subtitles.

@@ -4,6 +4,23 @@ All notable changes to **Cat Story Director** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [0.2.0] - 2026-12-24
+
+### Added
+- **Three New Orthogonal Creative Modules** (unlocking `2 × 2 × 2 = 8` mix-and-match combinations with zero changes to core architecture):
+  - **Visual Style `A2`** (`styles/A2-clay-animation/`): Handmade Stop-Motion Clay Animation — matte plasticine texture, subtle thumbprint/tool marks, miniature tactile dioramas, multi-state clay puppet locking, and anti-plastic/anti-CGI rules.
+  - **Story Type `S2`** (`stories/S2-comedy-daily/`): Comedy & Daily Antics — 5-beat slapstick & deadpan irony arc (`Hook -> Setup -> Escalation -> Chaos -> Punchline`), visual-gag escalation rules, and comedy QC checklist.
+  - **Narrative Mode `N2`** (`narratives/N2-narrated-story/`): Narrated Storytelling — **English (`en`) narrator default** with locked Narrator Voice Bible, strict no-music Flow audio rules, verbatim audio-to-subtitle alignment, and dual voiceover architecture (`flow_native` default + `voiceover_track` BYO custom dubbing plug-in).
+- **BYO Custom Voiceover / Dubbing Plug-in (`voiceover_track`)**:
+  - `render_storyboard.py` now renders a dedicated `#narration` **Narration Workbench** card for `N2` projects and exports both human-readable `prompts/narration_script.txt` and machine-readable `prompts/narration_manifest.json` (timestamps, shot IDs, voice profile, drop-in audio targets).
+  - `compose_video.py` and `export_project.py` now support 3-stem audio mixing (single `audio/narration.*` OR per-shot stereo-delayed `audio/vo_shot_XX.*` + attenuated Flow foley + `0.55×` ducked BGM), plus `--narration` and `--mute-clip-audio` / `audio.mute_clip_audio` for clean voiceover replacement without regenerating Flow clips.
+  - Filtered BGM auto-discovery so `audio/narration.*` and `audio/vo_*` files are never mistaken for background music.
+- **Verified V0.2 Premiere Demo** (`examples/chef-orange-noodles/`): *Chef Orange's 5-Star Instant Noodles* / 《米其林大厨的第一碗泡面》 (`A2 + S2 + N2`) — 2 locked Nano Banana clay puppet states + 7 vertical `9:16` stop-motion frames, 7 Google Flow `Veo 3.1 - Lite` (`720p`, `6s`, `x1`) English narrated clips (`35 Flow credits total`, 7/7 first-try zero errors, verified 7/7 verbatim English line alignment), `59.8s` Google Lyria comedy score (*The Copper Pot Shuffle*, `-19.9 dB` mean / `-0.9 dB` peak), `42.1s` `1080×1920 @ 30 FPS` final bilingual + clean masters, plus `docs/demo_v02_preview.gif` and `docs/demo_v02_showcase.jpg`.
+- **Expanded Automated Integration Test Suite** (`tests/test_pipeline.py`): Expanded from `6` to `8` tests covering `A2/S2/N2` registry & cross-compatibility validation, `N2` English defaults, `prompts/narration_manifest.json` generation, and full 3-stem (`vo_shot_XX` + foley + ducked BGM) `--mute-clip-audio` export.
+
+### Learned & Documented (Real-World Production Findings)
+- **Veo Native Narration Language & Audio Safety Rules**: Verified on `Veo 3.1 - Lite` (`6s` clips) that concise **English** narration (`8–10` words in `0.3s–4.2s`) paired with explicit `"STRICTLY NO background music"` and benign foley cues (avoiding hazard terms like ignition/flames/eruption/sizzle) achieved **7/7 first-try verbatim accuracy**, whereas dense Mandarin narration inside 6s clips suffered mispronunciation and end-of-clip cutoff. Consequently, `N2` sets English (`en`) as the default Flow narration language and provides the open `voiceover_track` plug-in for any language or external voice engine.
+
 ## [0.1.0] - 2026-12-23
 
 ### Implemented

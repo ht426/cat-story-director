@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated integration tests for Cat Story Director V0.1 scripts and registries."""
+"""Automated integration tests for Cat Story Director V0.2 scripts and registries."""
 
 from __future__ import annotations
 
@@ -339,6 +339,226 @@ class CatStoryDirectorPipelineTests(unittest.TestCase):
             self.assertFalse((proj_dir / "output" / "final_bilingual.mp4").exists())
             qr = _common.load_json(proj_dir / "quality_report.json")
             self.assertEqual(qr["gates"]["subtitles"]["status"], "skipped")
+
+    def test_07_v02_modules_a2_s2_n2_and_cross_combos(self) -> None:
+        for combo in (("A2", "S2", "N2"), ("A1", "S2", "N2"), ("A2", "S1", "N1"), ("A2", "S1", "N2")):
+            res = _common.resolve_modules(*combo)
+            self.assertTrue(res["valid"], f"Combo {combo} failed: {res['errors']}")
+
+        with tempfile.TemporaryDirectory(prefix="cat-test-v02-") as td:
+            res_init = run_script(
+                "init_project.py",
+                "clay-comedy-demo",
+                "--projects-root",
+                td,
+                "--style",
+                "A2",
+                "--story",
+                "S2",
+                "--narrative",
+                "N2",
+                "--duration",
+                "42",
+            )
+            self.assertEqual(res_init.returncode, 0, res_init.stderr)
+            proj_dir = Path(td) / "clay-comedy-demo"
+            cfg = _common.load_json(proj_dir / "project.json")
+            self.assertEqual(cfg["style_id"], "A2")
+            self.assertEqual(cfg["story_type_id"], "S2")
+            self.assertEqual(cfg["narrative_mode_id"], "N2")
+            self.assertEqual(cfg["audio"]["dialogue_mode"], "narrated")
+            self.assertEqual(cfg["audio"]["dialogue_lang"], "en")
+            self.assertEqual(cfg["audio"]["narration_source"], "flow_native")
+            self.assertFalse(cfg["audio"]["mute_clip_audio"])
+            cfg["audio"]["narrator_voice_profile"] = "Warm deadpan male storyteller, crisp studio close-mic Mandarin"
+            _common.save_json(proj_dir / "project.json", cfg)
+
+            story_text = (proj_dir / "story.md").read_text(encoding="utf-8")
+            self.assertIn("Punchline", story_text)
+
+            sb = _common.load_json(proj_dir / "storyboard.json")
+            base_shot = sb["shots"][0]
+            shots = []
+            for sid, beat, narr_zh, narr_en in (
+                ("shot_01", "hook", "凌晨三点，全屋最自律的胖橘出发了。", "At 3 AM, the house's most disciplined chubby cat began."),
+                ("shot_02", "punchline", "减肥计划，大获全胜。", "The diet plan: an absolute triumph."),
+            ):
+                sh = json.loads(json.dumps(base_shot))
+                sh["shot_id"] = sid
+                sh["story_beat"] = beat
+                sh["estimated_duration_sec"] = 3.0
+                sh["clip_file"] = f"clips/{sid}.mp4"
+                sh["narration"] = {
+                    "language": "zh-CN",
+                    "voice_profile": cfg["audio"]["narrator_voice_profile"],
+                    "text": narr_zh,
+                    "timing": "0.3s - 2.4s",
+                }
+                sh["subtitle_zh"] = narr_zh
+                sh["subtitle_en"] = narr_en
+                sh["image_prompt"] = f"Handcrafted stop-motion clay animation frame for {sid}."
+                sh["video_prompt"] = f"Subject: Clay Orange Cat.\nAudio Direction: Off-screen narrator says {narr_zh}. No background music."
+                shots.append(sh)
+            sb["shots"] = shots
+            _common.save_json(proj_dir / "storyboard.json", sb)
+
+            res_cfg = run_script("validate_config.py", str(proj_dir))
+            self.assertEqual(res_cfg.returncode, 0, res_cfg.stdout + res_cfg.stderr)
+            self.assertTrue(json.loads(res_cfg.stdout)["valid"])
+
+            res_ren = run_script("render_storyboard.py", str(proj_dir))
+            self.assertEqual(res_ren.returncode, 0, res_ren.stderr)
+            narr_txt = (proj_dir / "prompts" / "narration_script.txt").read_text(encoding="utf-8")
+            self.assertIn("凌晨三点", narr_txt)
+            manifest = _common.load_json(proj_dir / "prompts" / "narration_manifest.json")
+            self.assertEqual(manifest["default_language"], "en")
+            self.assertEqual(manifest["shots"][0]["output_path"], "audio/vo_shot_01.wav")
+            bgm_txt = (proj_dir / "prompts" / "bgm_score.txt").read_text(encoding="utf-8")
+            self.assertIn("pizzicato", bgm_txt.lower())
+            html_text = (proj_dir / "storyboard.html").read_text(encoding="utf-8")
+            self.assertIn("Copy Narration Script", html_text)
+            self.assertIn("beat-punchline", html_text)
+
+            make_clip(proj_dir / "clips" / "shot_01.mp4", 720, 1280, 30, 3.0, with_audio=True, freq=440)
+            make_clip(proj_dir / "clips" / "shot_02.mp4", 720, 1280, 30, 3.0, with_audio=True, freq=520)
+
+            res_exp = run_script("export_project.py", str(proj_dir))
+            self.assertEqual(res_exp.returncode, 0, res_exp.stdout + res_exp.stderr)
+            pub_text = (proj_dir / "output" / "publishing.md").read_text(encoding="utf-8")
+            self.assertIn("#ClayAnimation", pub_text)
+            self.assertIn("手工定格黏土动画", pub_text)
+
+    def test_08_n2_voiceover_track_three_stem_and_per_shot_vo(self) -> None:
+        ffmpeg_bin, _ = _common.check_ffmpeg()
+
+        def make_wav(path: Path, freq: int, dur: float) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            r = subprocess.run(
+                [ffmpeg_bin, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency={freq}:duration={dur}", "-ac", "2", "-ar", "48000", str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+        # Sub-test A: Full-length external narration + Flow native foley + BGM (3-stem mix)
+        with tempfile.TemporaryDirectory(prefix="cat-test-vo-full-") as td:
+            res_init = run_script(
+                "init_project.py",
+                "vo-full",
+                "--projects-root",
+                td,
+                "--style",
+                "A2",
+                "--story",
+                "S2",
+                "--narrative",
+                "N2",
+                "--narration-source",
+                "voiceover_track",
+            )
+            self.assertEqual(res_init.returncode, 0, res_init.stderr)
+            proj_dir = Path(td) / "vo-full"
+
+            make_wav(proj_dir / "audio" / "narration.wav", 330, 6.0)
+            make_wav(proj_dir / "audio" / "bgm.wav", 220, 6.0)
+            cfg = _common.load_json(proj_dir / "project.json")
+            cfg["audio"]["narration_file"] = "audio/narration.wav"
+            cfg["audio"]["background_music"] = True
+            cfg["audio"]["bgm_file"] = "audio/bgm.wav"
+            _common.save_json(proj_dir / "project.json", cfg)
+
+            sb = _common.load_json(proj_dir / "storyboard.json")
+            base_shot = sb["shots"][0]
+            shots = []
+            for sid in ("shot_01", "shot_02"):
+                sh = json.loads(json.dumps(base_shot))
+                sh["shot_id"] = sid
+                sh["estimated_duration_sec"] = 3.0
+                sh["clip_file"] = f"clips/{sid}.mp4"
+                sh["narration"] = {"language": "zh-CN", "text": f"旁白 {sid}"}
+                shots.append(sh)
+            sb["shots"] = shots
+            _common.save_json(proj_dir / "storyboard.json", sb)
+
+            make_clip(proj_dir / "clips" / "shot_01.mp4", 720, 1280, 30, 3.0, with_audio=True, freq=440)
+            make_clip(proj_dir / "clips" / "shot_02.mp4", 720, 1280, 30, 3.0, with_audio=True, freq=520)
+
+            res_ren = run_script("render_storyboard.py", str(proj_dir))
+            self.assertEqual(res_ren.returncode, 0, res_ren.stderr)
+            html_text = (proj_dir / "storyboard.html").read_text(encoding="utf-8")
+            self.assertIn("audio/narration.wav", html_text)
+            self.assertIn("audio/bgm.wav", html_text)
+
+            res_comp = run_script("compose_video.py", str(proj_dir))
+            self.assertEqual(res_comp.returncode, 0, res_comp.stdout + res_comp.stderr)
+            comp_out = json.loads(res_comp.stdout)
+            self.assertEqual(comp_out["narration_mode"], "single_track")
+            meta = _common.probe_media(proj_dir / "output" / "final_clean.mp4")
+            self.assertTrue(meta["has_audio"])
+            self.assertGreaterEqual(meta["duration_sec"], 5.8)
+
+        # Sub-test B: Per-shot audio/vo_shot_01.wav & vo_shot_02.wav + Flow native foley
+        with tempfile.TemporaryDirectory(prefix="cat-test-vo-shot-") as td:
+            res_init = run_script(
+                "init_project.py",
+                "vo-per-shot",
+                "--projects-root",
+                td,
+                "--style",
+                "A2",
+                "--story",
+                "S2",
+                "--narrative",
+                "N2",
+                "--narration-source",
+                "voiceover_track",
+            )
+            self.assertEqual(res_init.returncode, 0, res_init.stderr)
+            proj_dir = Path(td) / "vo-per-shot"
+
+            make_wav(proj_dir / "audio" / "vo_shot_01.wav", 330, 2.0)
+            make_wav(proj_dir / "audio" / "vo_shot_02.wav", 390, 2.0)
+
+            sb = _common.load_json(proj_dir / "storyboard.json")
+            base_shot = sb["shots"][0]
+            shots = []
+            for sid in ("shot_01", "shot_02"):
+                sh = json.loads(json.dumps(base_shot))
+                sh["shot_id"] = sid
+                sh["estimated_duration_sec"] = 3.0
+                sh["clip_file"] = f"clips/{sid}.mp4"
+                sh["narration"] = {"language": "zh-CN", "text": f"分镜旁白 {sid}"}
+                shots.append(sh)
+            sb["shots"] = shots
+            _common.save_json(proj_dir / "storyboard.json", sb)
+
+            make_clip(proj_dir / "clips" / "shot_01.mp4", 720, 1280, 30, 3.0, with_audio=True, freq=440)
+            make_clip(proj_dir / "clips" / "shot_02.mp4", 720, 1280, 30, 3.0, with_audio=True, freq=520)
+
+            res_comp = run_script("compose_video.py", str(proj_dir))
+            self.assertEqual(res_comp.returncode, 0, res_comp.stdout + res_comp.stderr)
+            comp_out = json.loads(res_comp.stdout)
+            self.assertEqual(comp_out["narration_mode"], "per_shot_tracks")
+            meta = _common.probe_media(proj_dir / "output" / "final_clean.mp4")
+            self.assertTrue(meta["has_audio"])
+            self.assertGreaterEqual(meta["duration_sec"], 5.8)
+
+            # Sub-test C: mute_clip_audio=True with per-shot VO + BGM (rescue mode, zero unconnected pads)
+            make_wav(proj_dir / "audio" / "bgm.wav", 220, 6.0)
+            cfg = _common.load_json(proj_dir / "project.json")
+            cfg["audio"]["mute_clip_audio"] = True
+            cfg["audio"]["background_music"] = True
+            cfg["audio"]["bgm_file"] = "audio/bgm.wav"
+            _common.save_json(proj_dir / "project.json", cfg)
+            res_mute = run_script("compose_video.py", str(proj_dir))
+            self.assertEqual(res_mute.returncode, 0, res_mute.stdout + res_mute.stderr)
+            mute_out = json.loads(res_mute.stdout)
+            self.assertTrue(mute_out["mute_clip_audio"])
+            self.assertEqual(mute_out["narration_mode"], "per_shot_tracks")
+            meta_m = _common.probe_media(proj_dir / "output" / "final_clean.mp4")
+            self.assertTrue(meta_m["has_audio"])
+            self.assertGreaterEqual(meta_m["duration_sec"], 5.8)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,42 @@
+{
+  "project_name": "chef-orange-noodles",
+  "style_id": "A2",
+  "characters": [
+    {
+      "character_id": "CHAR_CHEF_ORANGE",
+      "name": "Chef Orange",
+      "name_zh": "大厨胖橘",
+      "breed": "Chubby Anthropomorphic Orange Tabby Cat (Handcrafted Stop-Motion Clay Puppet)",
+      "age_stage": "Adult cat, plump comedic chef build",
+      "gender": "Male",
+      "family_role": "Self-proclaimed Michelin noodle master",
+      "fur_color": "Matte warm tangerine-orange plasticine clay with subtle authentic sculptor thumbprints and creamy vanilla-white clay muzzle and belly patch",
+      "tabby_pattern": "Terracotta-orange sculpted clay stripe inlays across forehead, cheeks, and plump clay tail",
+      "facial_features": "Round chubby clay cheeks, tiny pink sculpted triangle clay nose, fine dark miniature wire whiskers, bold removable sculpted clay brow ridges for exaggerated deadpan/smug/panicked expressions",
+      "eye_color": "Oversized glossy amber-honey acrylic/clay bead eyes with bright studio catchlights",
+      "ear_shape": "Rounded triangular tangerine clay ears with a distinct tiny pale-cream clay notch accent on the right ear tip",
+      "body_proportion": "Charming stocky handcrafted Aardman/Laika stop-motion puppet proportions—round plump belly, stubby sturdy limbs, rounded sculpted clay mitten paws with soft indented toe grooves (strictly NO human fingers)",
+      "outfit": "Tall pleated crisp-white miniature cotton/felt chef toque hat perched between ears, classic blue-and-white striped miniature cotton neckerchief, tied crisp-white miniature linen chef apron with a tiny stitched red bow pocket",
+      "accessories": "Wooden kitchen stool (behind stove); state change in shot_05–shot_07: comical matte charcoal-gray clay soot smudges on cheeks and apron, chef hat tilted sideways, and one curly yellow sculpted clay noodle draped across right ear",
+      "personality": "Hilariously overconfident, theatrical, utterly shameless in the face of kitchen disaster",
+      "signature_actions": [
+        "Adjusting tall white chef hat with absurd pride",
+        "Narrowing big glossy clay eyes into a smug Michelin master squint",
+        "Freezing wide-eyed like a statue when chaos hits"
+      ],
+      "immutable_traits": [
+        "Matte warm tangerine-orange plasticine clay texture with subtle visible thumbprints (never glossy 3D CGI, never photorealistic real fur)",
+        "Terracotta-orange clay stripes on forehead and cheeks plus creamy vanilla-white clay muzzle",
+        "Distinct tiny pale-cream clay notch accent on the right ear tip",
+        "Oversized glossy amber-honey bead eyes with bold sculpted clay brow ridges",
+        "Strictly rounded stubby clay mitten paws (NO human fingers)",
+        "Tall pleated white miniature chef hat, blue-and-white striped neckerchief, and white apron with tiny stitched red bow pocket"
+      ],
+      "reference_images": [
+        "characters/CHAR_CHEF_ORANGE_ref.jpg",
+        "characters/CHAR_CHEF_ORANGE_soot_ref.jpg"
+      ],
+      "age_linked_ids": []
+    }
+  ]
+}

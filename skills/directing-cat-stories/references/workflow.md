@@ -2,7 +2,7 @@
 
 ## Complete Stage Sequence & 3 Interactive Director Gates
 
-1. `brief_confirmed` (**Director Gate 1** — `user_confirmed_brief: true`) — Confirm aspect ratio (`9:16` vs `16:9`), frame rate (`30` vs `24 FPS`), target duration (`55–60s` / `45s` / `30s`), dialogue strategy (`sparse` `zh-CN`/`en` vs `silent`), subtitle mode & style preset (`bilingual`/`zh`/`en`/`none`; `cinema`/`warm_gold`/`compact`), and optional BGM preference.
+1. `brief_confirmed` (**Director Gate 1** — `user_confirmed_brief: true`) — Confirm active creative modules (`A1`/`A2` visual style, `S1`/`S2` story type, `N1`/`N2` narrative mode), aspect ratio (`9:16` vs `16:9`), frame rate (`30` vs `24 FPS`), target duration (`35–60s`), dialogue/narration strategy (`sparse`/`silent`/`narrated`, plus `flow_native` vs `voiceover_track` for `N2`), subtitle mode & style preset (`bilingual`/`zh`/`en`/`none`; `cinema`/`warm_gold`/`compact`), and optional BGM preference.
 2. `initialized` — Project folder, `project.json`, starter files created (`init_project.py` with confirmed flags).
 3. `story_drafted` — Offer 2–3 tone/twist directions if starting from a broad theme, then author `story.md` and `character_bible.json`.
 4. `story_confirmed` (**Director Gate 2** — `user_confirmed_story: true`) — User explicitly approves the script, duration pacing, emotional twist, key dialogue (or silent beats), and Character Bible before writing the full shot-by-shot storyboard.

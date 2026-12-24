@@ -13,6 +13,17 @@
       "recommended_duration_sec": [45, 60],
       "recommended_shots": [6, 10],
       "entry_doc": "STORY.md"
+    },
+    {
+      "id": "S2",
+      "name": "Comedy & Daily Antics",
+      "name_zh": "搞笑日常",
+      "version": "0.2.0",
+      "path": "S2-comedy-daily",
+      "status": "implemented",
+      "recommended_duration_sec": [35, 55],
+      "recommended_shots": [6, 8],
+      "entry_doc": "STORY.md"
     }
   ]
 }

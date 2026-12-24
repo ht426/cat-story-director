@@ -14,6 +14,7 @@ from _common import (
     load_json,
     resolve_existing_clip,
     resolve_existing_frame,
+    save_json,
     to_posix,
 )
 
@@ -39,10 +40,113 @@ def _resolve_bgm_file(project_dir: Path, cfg: dict) -> Path | None:
     audio_dir = project_dir / "audio"
     if audio_dir.exists() and audio_dir.is_dir():
         for ext in ("*.mp3", "*.wav", "*.m4a", "*.flac", "*.ogg"):
-            matches = sorted(audio_dir.glob(ext))
+            matches = [
+                m
+                for m in sorted(audio_dir.glob(ext))
+                if not m.stem.lower().startswith(("narration", "vo_"))
+            ]
             if matches:
                 return matches[0]
     return None
+
+
+def _resolve_narration_file(project_dir: Path, cfg: dict) -> Path | None:
+    audio_cfg = cfg.get("audio", {})
+    raw = audio_cfg.get("narration_file")
+    if raw:
+        p = Path(str(raw))
+        cand = p if p.is_absolute() else (project_dir / p)
+        if cand.exists() and cand.is_file():
+            return cand
+    audio_dir = project_dir / "audio"
+    if audio_dir.exists() and audio_dir.is_dir():
+        for ext in ("mp3", "wav", "m4a", "flac", "ogg"):
+            cand = audio_dir / f"narration.{ext}"
+            if cand.exists() and cand.is_file():
+                return cand
+    return None
+
+
+def _build_narration_script_text(cfg: dict, sb_doc: dict) -> str:
+    shots = sb_doc.get("shots", [])
+    voice_profile = str(cfg.get("audio", {}).get("narrator_voice_profile") or "").strip()
+    if not voice_profile:
+        for sh in shots:
+            n = sh.get("narration")
+            if isinstance(n, dict) and n.get("voice_profile"):
+                voice_profile = str(n.get("voice_profile")).strip()
+                break
+    lines = [
+        f"# Narration Script — {sb_doc.get('title_zh') or cfg.get('project_name')} / {sb_doc.get('title_en') or ''}",
+        f"Voice Profile: {voice_profile or 'Warm witty deadpan storyteller, crisp close-mic studio presence'}",
+        f"Narration Source: {cfg.get('audio', {}).get('narration_source') or 'flow_native'}",
+        "",
+    ]
+    for sh in shots:
+        sid = sh.get("shot_id", "")
+        n = sh.get("narration")
+        if isinstance(n, dict):
+            txt = str(n.get("text") or "").strip()
+            timing = str(n.get("timing") or "0.3s - 4.8s").strip()
+            if txt:
+                lines.append(f"[{sid} | {timing}] {txt}")
+            else:
+                lines.append(f"[{sid} | silent visual beat]")
+        elif isinstance(n, str) and n.strip():
+            lines.append(f"[{sid}] {n.strip()}")
+        else:
+            lines.append(f"[{sid} | silent visual beat]")
+    return "\n".join(lines)
+
+
+def _build_narration_manifest(cfg: dict, sb_doc: dict) -> dict:
+    shots = sb_doc.get("shots", [])
+    audio_cfg = cfg.get("audio", {})
+    default_lang = str(audio_cfg.get("dialogue_lang") or "en")
+    voice_profile = str(audio_cfg.get("narrator_voice_profile") or "").strip()
+    if not voice_profile:
+        for sh in shots:
+            n = sh.get("narration")
+            if isinstance(n, dict) and n.get("voice_profile"):
+                voice_profile = str(n.get("voice_profile")).strip()
+                break
+    manifest_shots = []
+    for sh in shots:
+        sid = str(sh.get("shot_id") or "")
+        n = sh.get("narration")
+        est_dur = float(sh.get("estimated_duration_sec") or 6.0)
+        start_off = float(sh.get("narration_start_offset_sec") if sh.get("narration_start_offset_sec") is not None else 0.35)
+        if isinstance(n, dict):
+            txt = str(n.get("text") or "").strip()
+            lang = str(n.get("language") or default_lang)
+            timing = str(n.get("timing") or "0.3s - 4.2s").strip()
+        elif isinstance(n, str):
+            txt = n.strip()
+            lang = default_lang
+            timing = "0.3s - 4.2s"
+        else:
+            txt = ""
+            lang = default_lang
+            timing = ""
+        manifest_shots.append(
+            {
+                "shot_id": sid,
+                "language": lang,
+                "text": txt,
+                "timing": timing,
+                "start_offset_sec": start_off,
+                "max_duration_sec": round(max(1.0, est_dur - start_off - 0.3), 2),
+                "output_path": f"audio/vo_{sid}.wav",
+            }
+        )
+    return {
+        "project_name": cfg.get("project_name"),
+        "default_language": default_lang,
+        "narration_source": str(audio_cfg.get("narration_source") or "flow_native"),
+        "voice_profile": voice_profile or "Off-screen calm, deep British male documentary narrator, dry deadpan BBC voice",
+        "full_track_output_path": "audio/narration.wav",
+        "shots": manifest_shots,
+    }
 
 
 def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
@@ -51,6 +155,18 @@ def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
         return custom
     dur = max(45, int(round(total_est or cfg.get("video", {}).get("target_duration_seconds", 60))))
     title = sb_doc.get("title_en") or sb_doc.get("title_zh") or cfg.get("project_name") or "cat short drama"
+    story_id = str(cfg.get("story_type_id") or "S1")
+    style_id = str(cfg.get("style_id") or "A1")
+    if story_id == "S2":
+        vibe = "whimsical handcrafted stop-motion comedy" if style_id == "A2" else "playful comedic"
+        return (
+            f"Create a {max(dur, 60)}-second strictly instrumental {vibe} film score piece "
+            f"(NO vocals, NO lyrics, NO singing) for the {dur}-second comedy cat short '{title}'. "
+            "Instrumentation: sneaky plucked pizzicato strings, cheeky marimba and wooden percussion clicks, bouncy walking upright bass, and lighthearted clarinet accents at 112 BPM. "
+            "Emotional arc: start tiptoeing and mischievously confident, playfully escalate energy through clumsy comic mishaps, "
+            "hit a cheeky brief dramatic pause before the climax, and finish with a crisp deadpan comedic staccato cadence. "
+            "Clean acoustic mix leaving plenty of midrange clarity for off-screen narration and tactile foley."
+        )
     return (
         f"Create a {max(dur, 60)}-second strictly instrumental cinematic film score piece "
         f"(NO vocals, NO lyrics, NO singing, NO drums, NO percussion) for the {dur}-second family drama short film '{title}'. "
@@ -150,6 +266,46 @@ def _render_html(
     else:
         bgm_status_html = '<span class="chip subtle">可选 · 默认仅使用 Flow 原生音效</span>'
         bgm_player_html = ""
+
+    has_narration_mode = str(cfg.get("narrative_mode_id") or "") == "N2" or any(sh.get("narration") for sh in shots)
+    narration_script_text = _build_narration_script_text(cfg, sb_doc) if has_narration_mode else ""
+    narration_file = _resolve_narration_file(project_dir, cfg) if has_narration_mode else None
+    if has_narration_mode:
+        narr_src = str(cfg.get("audio", {}).get("narration_source") or "flow_native")
+        if narration_file is not None:
+            try:
+                narr_rel = to_posix(narration_file.relative_to(project_dir))
+            except ValueError:
+                narr_rel = to_posix(narration_file)
+            narr_status_html = f'<span class="chip glass"><span class="dot ok"></span>已加载独立旁白 · {_esc(narr_rel)}</span>'
+            narr_player_html = (
+                f'<div style="margin:10px 0 12px;"><audio controls preload="metadata" style="width:100%;height:38px;" '
+                f'src="{_esc(narr_rel)}"></audio></div>'
+            )
+        else:
+            narr_status_html = f'<span class="chip subtle">N2 模式 · {_esc(narr_src)}</span>'
+            narr_player_html = ""
+        narration_nav_html = '<a href="#narration">旁白脚本</a>'
+        narration_section_html = f"""
+  <details id="narration" class="accordion">
+    <summary><span>N2 旁白解说脚本与配音台（Narration Workbench）</span>{narr_status_html}</summary>
+    <div class="accordion-body">
+      {narr_player_html}
+      <div class="steps-grid" style="margin-bottom:12px;">
+        <div class="step-item"><span class="step-num">1</span><strong>默认英文原生旁白（flow_native · 零工具直出）</strong>：默认英文（8–10 词精炼句 + 严格禁音乐指令），实测 Flow 可直接输出清晰英文旁白 + 音效。</div>
+        <div class="step-item"><span class="step-num">2</span><strong>自定义配音接入（voiceover_track · BYO Plug-In）</strong>：支持麦克风自录、Google AI Studio、ElevenLabs、剪映、MiniMax 或本地 TTS 脚本读取 <code>prompts/narration_manifest.json</code>，导出单文件 <code>audio/narration.mp3|.wav</code> 或按镜 <code>audio/vo_shot_XX.wav|.mp3</code>（如需静音替换原音加 <code>--mute-clip-audio</code>），<code>compose_video.py</code> 自动对齐并三轨混音。</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--muted);">已同步写入 <code>prompts/narration_script.txt</code> 与 <code>prompts/narration_manifest.json</code></span>
+        <button class="btn primary" style="padding:7px 14px;font-size:12px;" onclick="copyText('narration-script-text', this)">Copy Narration Script</button>
+      </div>
+      <pre class="prompt-pre" id="narration-script-text">{_esc(narration_script_text)}</pre>
+    </div>
+  </details>
+"""
+    else:
+        narration_nav_html = ""
+        narration_section_html = ""
 
     # Character Cards (vertical 3:4 portrait framing with top focus so cat ears & eyes are never cropped)
     char_cards_html: list[str] = []
@@ -319,6 +475,7 @@ def _render_html(
                     <div><strong>灯光 Lighting：</strong>{_esc(sh.get("lighting", ""))}</div>
                     <div><strong>动作 Action：</strong>{_esc(sh.get("action", ""))}</div>
                     <div><strong>原生音频 Audio：</strong>{_esc(sh.get("audio_direction", ""))}</div>
+                    {(f'<div><strong>旁白 Narration：</strong>{_esc(sh["narration"].get("text", "") if isinstance(sh.get("narration"), dict) else sh.get("narration", ""))}</div>') if sh.get("narration") else ""}
                     <div><strong>承接上镜：</strong>{_esc(sh.get("prev_shot_end_state", ""))}</div>
                     <div><strong>衔接下镜：</strong>{_esc(sh.get("next_shot_continuity", ""))}</div>
                   </div>
@@ -482,6 +639,10 @@ def _render_html(
   .chip.beat-struggle {{ background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.35); color: #bae6fd; }}
   .chip.beat-twist {{ background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.42); color: #e9d5ff; }}
   .chip.beat-payoff {{ background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.38); color: #bbf7d0; }}
+  .chip.beat-setup {{ background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.38); color: #bae6fd; }}
+  .chip.beat-escalation {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
+  .chip.beat-chaos {{ background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.42); color: #fecaca; }}
+  .chip.beat-punchline {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
   .chip.st-image_approved, .chip.st-video_approved, .chip.st-completed {{
     background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #bbf7d0;
   }}
@@ -838,6 +999,7 @@ def _render_html(
     <div class="nav-links">
       <a href="#guide">Flow 操作步骤</a>
       <a href="#bgm">配乐 BGM</a>
+      {narration_nav_html}
       <a href="#story">完整剧本</a>
       <a href="#characters">角色档案 ({len(chars)})</a>
       <a href="#storyboard">分镜板 ({total_shots})</a>
@@ -910,7 +1072,7 @@ def _render_html(
       <pre class="prompt-pre" id="bgm-prompt-text">{_esc(bgm_prompt)}</pre>
     </div>
   </details>
-
+{narration_section_html}
   <details id="story" class="accordion">
     <summary><span>完整故事剧本（story.md）</span><span class="hint">点击展开 / 收起</span></summary>
     <div class="accordion-body">
@@ -1031,6 +1193,11 @@ def main(argv: list[str] | None = None) -> int:
     bgm_prompt_text = _resolve_bgm_prompt(cfg, sb_doc, total_est)
     if bgm_prompt_text:
         (prompts_dir / "bgm_score.txt").write_text(bgm_prompt_text + "\n", encoding="utf-8")
+
+    has_narr = str(cfg.get("narrative_mode_id") or "") == "N2" or any(sh.get("narration") for sh in sb_doc.get("shots", []))
+    if has_narr:
+        (prompts_dir / "narration_script.txt").write_text(_build_narration_script_text(cfg, sb_doc) + "\n", encoding="utf-8")
+        save_json(prompts_dir / "narration_manifest.json", _build_narration_manifest(cfg, sb_doc))
 
     md_path = project_dir / "storyboard.md"
     md_path.write_text(_render_markdown(cfg, story_text, chars_doc.get("characters", []), sb_doc.get("shots", [])), encoding="utf-8")

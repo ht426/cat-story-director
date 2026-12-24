@@ -31,6 +31,7 @@
       "video_prompt": "Subject: ...\nScene: ...\nAction: ...\nCamera: ...\nLighting: ...\nAudio Direction: ...\nContinuity: ...\nConstraints: ...",
       "audio_direction": "Steady rain hitting doorway, wooden hinge creak, quiet intake of breath, no background music.",
       "dialogue": null,
+      "narration": null,
       "subtitle_zh": "那场雨夜，改变了一切。",
       "subtitle_en": "That rainy night changed everything.",
       "subtitle_start_offset_sec": 0.6,

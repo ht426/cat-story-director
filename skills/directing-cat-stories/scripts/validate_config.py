@@ -86,6 +86,11 @@ def main(argv: list[str] | None = None) -> int:
         errors.append("storyboard.json must contain a non-empty 'shots' list.")
     shot_ids: set[str] = set()
     total_est = 0.0
+    narrated_count = 0
+    is_narrated_mode = str(cfg.get("narrative_mode_id") or "") == "N2"
+    audio_cfg = cfg.get("audio", {})
+    narration_source = str(audio_cfg.get("narration_source") or "flow_native")
+    global_voice_profile = str(audio_cfg.get("narrator_voice_profile") or "").strip()
     for idx, sh in enumerate(shots):
         sid = sh.get("shot_id")
         if not sid or not isinstance(sid, str):
@@ -121,6 +126,23 @@ def main(argv: list[str] | None = None) -> int:
         sub_en = (sh.get("subtitle_en") or "").strip()
         if sub_mode == "bilingual" and bool(sub_zh) != bool(sub_en):
             warnings.append(f"Shot '{sid}' has only one language subtitle populated (expected bilingual pair or both empty).")
+
+        narr = sh.get("narration")
+        if isinstance(narr, dict):
+            narr_text = str(narr.get("text") or "").strip()
+            if narr_text:
+                narrated_count += 1
+                if is_narrated_mode and narration_source == "flow_native":
+                    vp = str(narr.get("voice_profile") or global_voice_profile).strip()
+                    if not vp:
+                        warnings.append(f"Shot '{sid}' narration lacks a locked voice_profile (recommended for N2 flow_native consistency).")
+            else:
+                warnings.append(f"Shot '{sid}' has a narration object with empty 'text'.")
+        elif isinstance(narr, str) and narr.strip():
+            narrated_count += 1
+
+    if is_narrated_mode and narrated_count == 0:
+        warnings.append("Narrative mode is N2 (Narrated Storytelling) but no shots contain a 'narration' field.")
 
     target_dur = float(video.get("target_duration_seconds", 55) or 55)
     min_rec = 4 if target_dur <= 35 else 6

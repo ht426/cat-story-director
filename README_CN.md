@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
-  <img src="https://img.shields.io/badge/V0.1-A1%20%C2%B7%20S1%20%C2%B7%20N1-a78bfa.svg?style=flat-square" alt="V0.1 Modules"/>
-  <img src="https://img.shields.io/badge/Tests-6%2F6%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/V0.2-A1--A2%20%C2%B7%20S1--S2%20%C2%B7%20N1--N2-a78bfa.svg?style=flat-square" alt="V0.2 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-8%2F8%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 **Cat Story Director**（`directing-cat-stories`）把你的一个主题或故事创意，直接拍成一条可直接发 TikTok、YouTube Shorts、Instagram Reels、抖音与视频号的完整 AI 猫咪短剧（默认 `9:16` 竖屏 `1080×1920`，支持 `16:9` 横屏宽银幕 `1920×1080` 与 `24/30 FPS`）。
 
-**零额外 API Key · 零 `pip install` · 3 道交互式导演确认关卡 · 角色跨龄一致 · Flow 原生音效 + 可选全片配乐 · 中英双语电影字幕一键导出。**
+**零额外 API Key · 零 `pip install` · 3 道交互式导演确认关卡 · 三维自由混搭（`2×2×2`）· Flow 原生音效 / 英文旁白 / 自由接入第三方配音 · 可选全片配乐 · 中英双语电影字幕一键导出。**
 
 ---
 
@@ -59,13 +59,44 @@
 </p>
 <p align="center"><sub>上排：4 张 Nano Banana 角色定妆参考图（猫妈 · 6 岁小猫 · 22 岁儿子 · 猫爸） ｜ 下排：最终成片真实帧与烧录的中英文双语字幕</sub></p>
 
-### V0.1 风格与模块画廊
+---
 
-> 本项目坚持**“每上线一个新模块，实测跑通一条真实短剧再点亮一张卡片”**，不提前画饼剧透。
+<table>
+  <tr>
+    <td width="290" align="center" valign="top">
+      <img src="docs/demo_v02_preview.gif" alt="V0.2 黏土搞笑短剧 5.45 秒预览动图" width="260" /><br/>
+      <sub><b>V0.2 实测成片节选（5.45s 循环预览）</b><br/>《米其林大厨的第一碗泡面》</sub>
+    </td>
+    <td valign="top">
+      <h3>V0.2 真实成片实测数据（黏土定格 + 搞笑日常 + 英文旁白）</h3>
+      <p>第二条全链路实测短剧，完整验证 V0.2 新增的三大模块与英文纪录片反差旁白，复现剧本与分镜见 <a href="examples/chef-orange-noodles/"><code>examples/chef-orange-noodles/</code></a>：</p>
+      <ul>
+        <li><b>加载组合</b>：<code>A2</code> 手工定格黏土动画 + <code>S2</code> 搞笑日常 + <code>N2</code> 旁白解说叙事（默认英文旁白）</li>
+        <li><b>黏土偶档案与分镜</b>：内置 Nano Banana 生成 2 套锁定黏土状态定妆图（整洁厨神状态 + 炸锅烟灰 &amp; 挂面状态，严格锁定右耳奶油色缺口与手工指纹泥塑质感）+ 7 张 <code>9:16</code> 微缩厨房定格分镜帧</li>
+        <li><b>英文旁白音视频</b>：Google Flow <code>Veo 3.1 - Lite</code>（<code>720p</code> · <code>6s</code> · <code>x1</code>）一次跑通全部 7 条 48kHz 立体声英文旁白片段（<b>累计消耗 35 Flow 点数</b>，7/7 首遍零报错，逐镜实听核对 100% 逐词贴合字幕且无多余自带配乐）</li>
+        <li><b>全片喜剧配乐</b>：Google Lyria <code>59.8s</code> 轻快纯器乐喜剧配乐（<i>The Copper Pot Shuffle</i>），经 <code>compose_video.py</code> 自动响度平衡、淡入淡出、旁白窗口压低 <code>0.55×</code> 混音（实测 <code>-19.9 dB</code> 均值 / <code>-0.9 dB</code> 峰值无破音）</li>
+        <li><b>最终交付</b>：<code>42.1 秒</code> <code>1080×1920 @ 30 FPS</code> 双语字幕成片 + 无字幕纯净母带 + 独立 SRT/ASS + 封面图 + 发布文案包 + 离线 HTML 分镜工作台（含可对接任意配音工具的 <code>prompts/narration_manifest.json</code>）</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### V0.2 黏土角色状态一致性 & 英文旁白双语字幕展示墙
+
+<p align="center">
+  <img src="docs/demo_v02_showcase.jpg" alt="V0.2 黏土角色状态与双语字幕成片展示墙" width="100%" />
+</p>
+<p align="center"><sub>上排：2 张 Nano Banana 锁定黏土状态参考图（整洁厨神 · 炸锅烟灰挂面）+ 2 张分镜起始帧 ｜ 下排：V0.2 最终成片真实帧与烧录的中英文双语字幕</sub></p>
+
+### 风格与模块画廊（V0.2 · 支持 `2 × 2 × 2 = 8` 种自由混搭）
+
+> 本项目坚持**“每上线一个新模块，实测跑通一条真实短剧再点亮一张卡片”**，不提前画饼剧透。三大维度彼此完全解耦，`A1`/`A2`、`S1`/`S2`、`N1`/`N2` 可自由交叉组合为 **8 种可用玩法**（例如 `A1 + S2 + N2` 超写实搞笑旁白，或 `A2 + S1 + N1` 黏土催泪家庭剧）。
 
 | 模块组合 | 视觉风格 | 故事类型 | 叙事方式 | 状态 | 实测案例 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **`A1 + S1 + N1`** | `A1` 电影级超写实拟人猫咪 | `S1` 家庭情感与反转 | `N1` 弱对白视觉叙事 | **已实装验证** | [examples/he-left-his-family/](examples/he-left-his-family/) |
+| **`A1 + S1 + N1`** | `A1` 电影级超写实拟人猫咪 | `S1` 家庭情感与反转 | `N1` 弱对白视觉叙事 | **V0.1 已验证** | [examples/he-left-his-family/](examples/he-left-his-family/) |
+| **`A2 + S2 + N2`** | `A2` 手工定格黏土动画 | `S2` 搞笑日常 | `N2` 旁白解说叙事（默认英文 + 自由接配音） | **V0.2 已验证** | [examples/chef-orange-noodles/](examples/chef-orange-noodles/) |
+| *交叉混搭组合* | `A1` / `A2` | `S1` / `S2` | `N1` / `N2` | **已支持（8 种组合）** | 立项第 1 关自由指定 |
 | *后续新模块* | *通过 `styles/registry.json` 扩展* | *通过 `stories/registry.json` 扩展* | *通过 `narratives/registry.json` 扩展* | *随版本陆续点亮* | *每发布一个新增真实预览* |
 
 ---
@@ -95,8 +126,11 @@ git clone https://github.com/ht426/cat-story-director.git
 # 2. 制作一条 16:9 横屏、24 FPS 电影感、无对白全球出海短剧
 制作一个 16:9 横屏、24 FPS、纯无对白（零口型风险）、暖金双语字幕的猫咪家庭情感短剧，约 45 秒。
 
-# 3. 断点续作 / 单镜头返工 / 0 成本改字幕
-继续上次没完成的猫咪短剧项目 / 只重新生成第 5 个镜头保持角色不变 / 把字幕改成仅中文暖金样式重新导出。
+# 3. 制作一条 V0.2 手工黏土搞笑日常 + 英文一本正经旁白短剧
+帮我用黏土动画风格（A2）拍一条 45 秒搞笑日常（S2）猫咪短剧，配英文纪录片反差旁白（N2）：一只自封米其林大厨的橘猫，像做顶级法餐一样一本正经煮泡面结果炸锅。
+
+# 4. 断点续作 / 单镜头返工 / 0 成本改字幕 / 接入自己的配音音轨
+继续上次没完成的猫咪短剧项目 / 只重新生成第 5 个镜头保持角色不变 / 把字幕改成仅中文暖金样式重新导出 / 把我自己配好的 audio/narration.mp3 混进成片。
 ```
 
 ---
@@ -127,9 +161,10 @@ git clone https://github.com/ht426/cat-story-director.git
 
 | 确认关卡 | 可动态选择的项目 | 可选范围（推荐默认值在前） |
 | :--- | :--- | :--- |
+| **第 1 关：立项规格** | 风格 / 题材 / 叙事模块 | 视觉 `A1` 超写实 / `A2` 定格黏土；题材 `S1` 家庭情感反转 / `S2` 搞笑日常；叙事 `N1` 弱对白 / `N2` 旁白解说（共 8 种混搭） |
 | **第 1 关：立项规格** | 画面比例 & 帧率 | `9:16` 竖屏（`1080×1920`） / `16:9` 横屏（`1920×1080`）；`30 FPS` / `24 FPS` 电影感 |
 | **第 1 关：立项规格** | 目标时长与节奏 | `55–60s`（8–10 镜） / `45s`（6–7 镜） / `30s`（4–5 镜） / 自定义秒数 |
-| **第 1 关：立项规格** | 对白与声音策略 | `sparse` 弱对白（支持 `zh-CN` 中文或 `en` 英文台词） / `silent` 纯无对白（零口型风险、出海向） |
+| **第 1 关：立项规格** | 对白与旁白配音方式 | `N1`：`sparse` 弱对白（`zh-CN`/`en`）或 `silent` 纯无对白；`N2`：**默认英文（`en`）旁白**（`flow_native` 零门槛直出），同时支持 **BYO 接入外部配音**（`voiceover_track` + `prompts/narration_manifest.json` + 放入 `audio/narration.*` 或逐镜 `audio/vo_shot_XX.*`） |
 | **第 1 关：立项规格** | 字幕语种 & 视觉样式 | `bilingual` 中英双语 / `zh` 仅中文 / `en` 仅英文 / `none` 无字幕；样式预设 `cinema` 经典白 / `warm_gold` 暖金 / `compact` 精致小号 |
 | **第 1 关：立项规格** | 全片配乐 BGM 方案 | 纯 Flow 原生音效（发平台再套热门曲） / 加全片纯器乐 BGM（自动淡入淡出 + 对白压低） |
 | **第 2 关：剧本方向** | 情绪基调与反转走向 | 启动宽泛主题时提供 2–3 个不同反转/结局方向，拍板后定稿剧本与角色档案 |
@@ -145,15 +180,17 @@ cat-story-director/
 ├── README.md / README_CN.md            # 中英文开源主页说明
 ├── ROADMAP.md / CHANGELOG.md / LICENSE # 路线图、更新日志与 MIT 协议
 ├── docs/                               # Logo、3D 架构图、演示动图/展示墙、架构文档与文件规范
-├── examples/he-left-his-family/        # 干净可复现的首发演示配置 (仅纯文本剧本/角色/分镜)
-├── tests/test_pipeline.py              # 6 项端到端自动化集成测试 (unittest)
+├── examples/
+│   ├── he-left-his-family/             # V0.1 实测演示配置 (A1 + S1 + N1，仅纯文本剧本/角色/分镜)
+│   └── chef-orange-noodles/            # V0.2 实测演示配置 (A2 + S2 + N2，仅纯文本剧本/角色/分镜)
+├── tests/test_pipeline.py              # 8 项端到端自动化集成测试 (unittest)
 ├── projects/<项目名>/                  # 本地生成工作区 (已入 .gitignore，不进 Git)
 └── skills/directing-cat-stories/       # 核心开源 Skill 目录
     ├── SKILL.md                        # 核心导演调度入口
     ├── references/                     # 10 份按需加载制作手册
-    ├── styles/                         # 视觉风格库 (registry.json + A1-photorealistic/)
-    ├── stories/                        # 故事类型库 (registry.json + S1-family-drama/)
-    ├── narratives/                     # 叙事方式库 (registry.json + N1-visual-first/)
+    ├── styles/                         # 视觉风格库 (registry.json + A1-photorealistic/ + A2-clay-animation/)
+    ├── stories/                        # 故事类型库 (registry.json + S1-family-drama/ + S2-comedy-daily/)
+    ├── narratives/                     # 叙事方式库 (registry.json + N1-visual-first/ + N2-narrated-story/)
     ├── templates/                      # 项目/角色/分镜/字幕样式/视频提示词模板
     ├── assets/                         # 共享资产合规说明
     └── scripts/                        # 12 个零第三方依赖 Python + FFmpeg 自动化脚本
@@ -182,16 +219,20 @@ cat-story-director/
 3. **Google Flow 出原生音视频（+ 可选全片 BGM）**：
    - 打开 `projects/<项目名>/storyboard.html`，点击 **Copy Video Prompt** 粘贴到 [Google Flow](https://flow.google.com/)（选 `视频` · `帧` · `Veo 3.1 - Lite`），下载存入 `clips/<shot_id>.mp4`；
    - *(可选)* 在工作台顶部 **配乐 BGM** 卡片一键复制纯器乐 Prompt，用 Gemini（制作音乐 · 纯音乐）/ Flow Music / Suno 生成并保存至 `audio/bgm.mp3`；
+   - *(可选 · `N2` 自由接入外部配音)* 打开工作台顶部的 **旁白配音（Narration Workbench）** 卡片（或读取标准化清单 `prompts/narration_manifest.json`），使用任意配音工具（ElevenLabs、Edge-TTS、CosyVoice、Fish Speech、Gemini TTS 或真人录音）生成整条 `audio/narration.mp3` 或逐镜 `audio/vo_shot_01.wav`–`vo_shot_XX.wav` 放入 `audio/`，执行 `export_project.py` 即可自动完成「旁白 + 自动衰减的 Flow 音效 + 自动闪避 BGM」三轨混音；若要覆盖 Flow 已有旁白，加 `--mute-clip-audio` 即可。
 4. **一键合成与验收**：
 
 ```bash
-# 完整导出（剪辑 + 响度统一 + 可选 BGM 混音 + 字幕烧录 + 封面 + 验收）
+# 完整导出（剪辑 + 响度统一 + 可选 BGM/旁白三轨混音 + 字幕烧录 + 封面 + 验收）
 python skills/directing-cat-stories/scripts/export_project.py projects/<项目名>
+
+# 接入外部自定义配音轨替换原有旁白（0 Flow 点数）
+python skills/directing-cat-stories/scripts/export_project.py projects/<项目名> --narration audio/narration.mp3 --mute-clip-audio
 
 # 仅修改字幕文案/字号/暖金样式，基于 final_clean.mp4 秒级重烧（0 Flow 点数）
 python skills/directing-cat-stories/scripts/export_project.py projects/<项目名> --only-subtitles
 
-# 运行 6 项全链路自动化集成测试
+# 运行 8 项全链路自动化集成测试
 python -m unittest discover -s tests -v
 ```
 

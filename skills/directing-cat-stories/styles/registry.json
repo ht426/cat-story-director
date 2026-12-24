@@ -10,8 +10,19 @@
       "version": "0.1.0",
       "path": "A1-photorealistic",
       "status": "implemented",
-      "compatible_stories": ["S1"],
-      "compatible_narratives": ["N1"],
+      "compatible_stories": ["S1", "S2"],
+      "compatible_narratives": ["N1", "N2"],
+      "entry_doc": "STYLE.md"
+    },
+    {
+      "id": "A2",
+      "name": "Clay Animation",
+      "name_zh": "手工定格黏土动画",
+      "version": "0.2.0",
+      "path": "A2-clay-animation",
+      "status": "implemented",
+      "compatible_stories": ["S1", "S2"],
+      "compatible_narratives": ["N1", "N2"],
       "entry_doc": "STYLE.md"
     }
   ]
