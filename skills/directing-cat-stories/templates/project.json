@@ -1,0 +1,57 @@
+{
+  "project_name": "cat-story-001",
+  "skill_version": "0.1.0",
+  "style_id": "A1",
+  "story_type_id": "S1",
+  "narrative_mode_id": "N1",
+  "video": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "target_duration_seconds": 55
+  },
+  "audio": {
+    "mode": "flow_native",
+    "dialogue_mode": "sparse",
+    "dialogue_lang": "zh-CN",
+    "background_music": false,
+    "bgm_file": null,
+    "bgm_volume": 0.22,
+    "bgm_prompt": ""
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "bilingual",
+    "style_preset": "cinema",
+    "languages": ["zh-CN", "en"],
+    "export_clean_version": true,
+    "font_zh": "auto",
+    "font_en": "auto",
+    "zh_size": 54,
+    "en_size": 36,
+    "margin_v": 260
+  },
+  "editing": {
+    "cut_style": "hard_cut",
+    "cover_mode": "extract_frame"
+  },
+  "flow": {
+    "mode": "manual",
+    "recommended_model": "Omni 1.2 Flash or Veo 3.1 - Lite (native audio)"
+  },
+  "state": {
+    "stage": "initialized",
+    "user_confirmed_brief": false,
+    "user_confirmed_story": false,
+    "user_confirmed_plan": false,
+    "completed_tasks": ["init_project"],
+    "pending_tasks": ["story_and_characters", "storyboard", "character_images", "shot_images", "flow_clips", "subtitles_and_export"],
+    "failed_tasks": [],
+    "module_versions": {
+      "style": "0.1.0",
+      "story_type": "0.1.0",
+      "narrative_mode": "0.1.0"
+    }
+  }
+}

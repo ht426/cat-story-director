@@ -1,0 +1,15 @@
+[Script Info]
+Title: {title}
+ScriptType: v4.00+
+PlayResX: {play_res_x}
+PlayResY: {play_res_y}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ZhLine,{font_zh},{zh_size},{zh_primary_colour},&H000000FF,&H00101010,&H80000000,-1,0,0,0,100,100,1,0,1,3,1.5,2,60,60,{margin_v_zh},1
+Style: EnLine,{font_en},{en_size},{en_primary_colour},&H000000FF,&H00101010,&H80000000,0,0,0,0,100,100,0.5,0,1,2.5,1.5,2,60,60,{margin_v_en},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

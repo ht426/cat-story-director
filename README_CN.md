@@ -1,0 +1,213 @@
+<p align="center">
+  <img src="docs/logo.png" alt="Cat Story Director Logo" width="640" />
+</p>
+
+<p align="center">
+  <strong>One Idea. One Skill. A Complete Cat Story.</strong><br/>
+  面向 <strong>Google Antigravity</strong> 的原创开源 AI 猫咪短剧导演 Skill。
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-amber.svg?style=flat-square" alt="MIT License"/></a>
+  <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
+  <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
+  <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
+  <img src="https://img.shields.io/badge/V0.1-A1%20%C2%B7%20S1%20%C2%B7%20N1-a78bfa.svg?style=flat-square" alt="V0.1 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-6%2F6%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README_CN.md">简体中文</a> · <a href="#真实成片展示与画廊">真实成片</a> · <a href="#极速安装与开箱提示词">极速安装</a> · <a href="#系统架构">系统架构</a> · <a href="ROADMAP.md">开发路线图</a> · <a href="docs/file-guide.md">文件规范</a>
+</p>
+
+---
+
+## 一句话介绍
+
+**Cat Story Director**（`directing-cat-stories`）把你的一个主题或故事创意，直接拍成一条可直接发 TikTok、YouTube Shorts、Instagram Reels、抖音与视频号的完整 AI 猫咪短剧（默认 `9:16` 竖屏 `1080×1920`，支持 `16:9` 横屏宽银幕 `1920×1080` 与 `24/30 FPS`）。
+
+**零额外 API Key · 零 `pip install` · 3 道交互式导演确认关卡 · 角色跨龄一致 · Flow 原生音效 + 可选全片配乐 · 中英双语电影字幕一键导出。**
+
+---
+
+## 真实成片展示与画廊
+
+<table>
+  <tr>
+    <td width="290" align="center" valign="top">
+      <img src="docs/demo_preview.gif" alt="首发演示案例 5 秒高潮预览动图" width="260" /><br/>
+      <sub><b>首发实测成片节选（5.4s 循环预览）</b><br/>《猫爸爸离开妻儿，多年后却重新找上门》</sub>
+    </td>
+    <td valign="top">
+      <h3>V0.1 首发真实成片实测数据</h3>
+      <p>以下全部素材均由本 Skill 真实跑通生成（无占位图、无虚构指标），复现剧本与分镜见 <a href="examples/he-left-his-family/"><code>examples/he-left-his-family/</code></a>：</p>
+      <ul>
+        <li><b>加载组合</b>：<code>A1</code> 超写实拟人猫咪 + <code>S1</code> 家庭情感反转 + <code>N1</code> 弱对白视觉叙事</li>
+        <li><b>角色与分镜图</b>：内置 Nano Banana 生成 4 张锁定角色定妆图（含跨越 16 年保留左耳 V 形小缺口的儿子跨龄档案）+ 8 张 <code>9:16</code> 分镜起始帧</li>
+        <li><b>原生音视频</b>：Google Flow <code>Veo 3.1 - Lite</code>（<code>720p</code> · <code>x1</code>）生成全部 8 条 48kHz 立体声原生音视频（7×6s + 高潮 8s，<b>累计消耗 40 Flow 点数</b>）</li>
+        <li><b>全片电影配乐</b>：Google Lyria <code>60.2s</code> 纯器乐配乐，经 <code>compose_video.py</code> 自动响度平衡、淡入淡出、对白窗口压低 <code>0.55×</code> 混音（实测 <code>-21.9 dB</code> 均值 / <code>-0.5 dB</code> 峰值无破音）</li>
+        <li><b>最终交付</b>：<code>50.2 秒</code> <code>1080×1920 @ 30 FPS</code> 双语字幕成片 + 无字幕纯净母带 + 独立 SRT/ASS + 封面图 + 发布文案包 + 离线 HTML 分镜工作台</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### 角色一致性 & 双语字幕效果墙（真实输出截图）
+
+<p align="center">
+  <img src="docs/demo_showcase.jpg" alt="角色定妆参考图与双语字幕成片展示墙" width="100%" />
+</p>
+<p align="center"><sub>上排：4 张 Nano Banana 角色定妆参考图（猫妈 · 6 岁小猫 · 22 岁儿子 · 猫爸） ｜ 下排：最终成片真实帧与烧录的中英文双语字幕</sub></p>
+
+### V0.1 风格与模块画廊
+
+> 本项目坚持**“每上线一个新模块，实测跑通一条真实短剧再点亮一张卡片”**，不提前画饼剧透。
+
+| 模块组合 | 视觉风格 | 故事类型 | 叙事方式 | 状态 | 实测案例 |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`A1 + S1 + N1`** | `A1` 电影级超写实拟人猫咪 | `S1` 家庭情感与反转 | `N1` 弱对白视觉叙事 | **已实装验证** | [examples/he-left-his-family/](examples/he-left-his-family/) |
+| *后续新模块* | *通过 `styles/registry.json` 扩展* | *通过 `stories/registry.json` 扩展* | *通过 `narratives/registry.json` 扩展* | *随版本陆续点亮* | *每发布一个新增真实预览* |
+
+---
+
+## 极速安装与开箱提示词
+
+### 方式一：一行命令安装（支持 `skills.sh` / Agent Skill 生态）
+
+```bash
+npx skills add ht426/cat-story-director --skill directing-cat-stories
+```
+
+### 方式二：直接用 Google Antigravity 打开仓库（推荐）
+
+```bash
+git clone https://github.com/ht426/cat-story-director.git
+```
+
+直接用 **Google Antigravity** 打开克隆后的文件夹，`.agents/skills.json` 会自动识别并加载 `skills/directing-cat-stories/SKILL.md`（也可手动将该文件夹复制到全局 `~/.gemini/config/skills/directing-cat-stories/`）。
+
+### 开箱即用 Starter Prompts（直接复制发给 Antigravity）
+
+```text
+# 1. 制作一条 60 秒竖屏催泪家庭反转猫咪短剧（默认推荐）
+帮我制作一个猫妈妈独自抚养孩子、多年后迎来感人反转的 60 秒竖屏猫咪短剧。
+
+# 2. 制作一条 16:9 横屏、24 FPS 电影感、无对白全球出海短剧
+制作一个 16:9 横屏、24 FPS、纯无对白（零口型风险）、暖金双语字幕的猫咪家庭情感短剧，约 45 秒。
+
+# 3. 断点续作 / 单镜头返工 / 0 成本改字幕
+继续上次没完成的猫咪短剧项目 / 只重新生成第 5 个镜头保持角色不变 / 把字幕改成仅中文暖金样式重新导出。
+```
+
+---
+
+## 系统架构
+
+### 四层连接架构图
+
+<p align="center">
+  <img src="docs/architecture_cn.jpg" alt="Cat Story Director V0.1 系统架构图" width="100%" />
+</p>
+
+### 四层核心设计拆解
+
+1. **第 01 层 · 导演调度层（`SKILL.md` + 10 份按需手册）**
+   - 接到自然语言创意后，按 3 道交互式导演确认关卡与用户拍板再消耗生成额度；10 份制作手册按阶段按需加载，保持上下文清爽。
+   - 提示词按当前画幅、镜头复杂度与目标模型**动态自适应生成**，不套死板固定文案。
+2. **第 02 层 · 三大独立扩展库（`styles/`、`stories/`、`narratives/`）**
+   - 视觉风格、故事类型、叙事方式彼此完全解耦，通过各自 `registry.json` 加载校验；后续新增任何模块均无需重写核心 Skill 或脚本。
+3. **第 03 层 · AI 创作与工作台层**
+   - Antigravity 内置生图（Nano Banana）负责角色定妆与自适应分镜帧；离线本地 `storyboard.html` 工作台统一管理进度、视频/BGM 预览与一键复制；Google Flow 生成原生音视频，并支持三档零门槛全片纯器乐 BGM。
+4. **第 04 层 · 自动剪辑与交付层（12 个零依赖 Python 脚本 + FFmpeg）**
+   - 无需 `pip install`，自动完成原生音轨体检、智能裁剪、转场、响度平衡、BGM 淡入淡出与对白压低、多模式 ASS 字幕烧录、5 关质检与单镜头返工闭环。
+
+### 3 道导演确认关卡与动态可选方案
+
+所有动态参数均有推荐默认值（新手一路确认即可，进阶创作者可自由组合），并由底层 Python/FFmpeg 脚本真实执行：
+
+| 确认关卡 | 可动态选择的项目 | 可选范围（推荐默认值在前） |
+| :--- | :--- | :--- |
+| **第 1 关：立项规格** | 画面比例 & 帧率 | `9:16` 竖屏（`1080×1920`） / `16:9` 横屏（`1920×1080`）；`30 FPS` / `24 FPS` 电影感 |
+| **第 1 关：立项规格** | 目标时长与节奏 | `55–60s`（8–10 镜） / `45s`（6–7 镜） / `30s`（4–5 镜） / 自定义秒数 |
+| **第 1 关：立项规格** | 对白与声音策略 | `sparse` 弱对白（支持 `zh-CN` 中文或 `en` 英文台词） / `silent` 纯无对白（零口型风险、出海向） |
+| **第 1 关：立项规格** | 字幕语种 & 视觉样式 | `bilingual` 中英双语 / `zh` 仅中文 / `en` 仅英文 / `none` 无字幕；样式预设 `cinema` 经典白 / `warm_gold` 暖金 / `compact` 精致小号 |
+| **第 1 关：立项规格** | 全片配乐 BGM 方案 | 纯 Flow 原生音效（发平台再套热门曲） / 加全片纯器乐 BGM（自动淡入淡出 + 对白压低） |
+| **第 2 关：剧本方向** | 情绪基调与反转走向 | 启动宽泛主题时提供 2–3 个不同反转/结局方向，拍板后定稿剧本与角色档案 |
+| **第 3 关：出片与后期** | Google Flow 出片方式 | `manual` 手动工作台模式（100% 稳定） / `browser` 批量上传混合辅助模式 |
+| **第 3 关：出片与后期** | 镜头转场风格 | `hard_cut` 自然硬切 / `soft_dip` 跨场景/跨时间节点柔和黑场淡入淡出 |
+| **第 3 关：出片与后期** | 视频封面方案 | `extract_frame` 成片自动抽帧（0 成本） / `ai_poster` 内置生图精绘电影海报 |
+
+### 仓库目录结构
+
+```text
+cat-story-director/
+├── .agents/skills.json                 # Antigravity Skill 自动发现清单
+├── README.md / README_CN.md            # 中英文开源主页说明
+├── ROADMAP.md / CHANGELOG.md / LICENSE # 路线图、更新日志与 MIT 协议
+├── docs/                               # Logo、3D 架构图、演示动图/展示墙、架构文档与文件规范
+├── examples/he-left-his-family/        # 干净可复现的首发演示配置 (仅纯文本剧本/角色/分镜)
+├── tests/test_pipeline.py              # 6 项端到端自动化集成测试 (unittest)
+├── projects/<项目名>/                  # 本地生成工作区 (已入 .gitignore，不进 Git)
+└── skills/directing-cat-stories/       # 核心开源 Skill 目录
+    ├── SKILL.md                        # 核心导演调度入口
+    ├── references/                     # 10 份按需加载制作手册
+    ├── styles/                         # 视觉风格库 (registry.json + A1-photorealistic/)
+    ├── stories/                        # 故事类型库 (registry.json + S1-family-drama/)
+    ├── narratives/                     # 叙事方式库 (registry.json + N1-visual-first/)
+    ├── templates/                      # 项目/角色/分镜/字幕样式/视频提示词模板
+    ├── assets/                         # 共享资产合规说明
+    └── scripts/                        # 12 个零第三方依赖 Python + FFmpeg 自动化脚本
+```
+
+扩展新模块的完整指南请参阅 [docs/architecture.md](docs/architecture.md)，全仓库及单个项目目录的**逐文件详细职责说明**请参阅 [docs/file-guide.md](docs/file-guide.md)。
+
+---
+
+## 环境依赖
+
+- **Google Antigravity**（自带内置生图能力）
+- **Python >= 3.10**（仅使用标准库，**无需 `pip install`**）
+- **FFmpeg & FFprobe** 已加入系统 `PATH`（需包含 `libass` / `libx264` / `aac`）
+  - Windows：`winget install Gyan.FFmpeg`
+  - macOS：`brew install ffmpeg`
+  - Linux：`sudo apt install ffmpeg`
+- 拥有访问权限的 **Google Flow** 账号（`https://flow.google.com/`，使用你账户现有的模型额度，默认流程不要求额外配置 API Key）
+
+---
+
+## 完整出片流程 & 命令行参考
+
+1. **自然语言立项**：走完 3 道交互式导演确认关卡，自动初始化项目并生成 `storyboard.html`；
+2. **角色与分镜生图**：调用内置 Nano Banana 先生成角色定妆参考图，再复用参考图生成对应比例的分镜起始帧；
+3. **Google Flow 出原生音视频（+ 可选全片 BGM）**：
+   - 打开 `projects/<项目名>/storyboard.html`，点击 **Copy Video Prompt** 粘贴到 [Google Flow](https://flow.google.com/)（选 `视频` · `帧` · `Veo 3.1 - Lite`），下载存入 `clips/<shot_id>.mp4`；
+   - *(可选)* 在工作台顶部 **配乐 BGM** 卡片一键复制纯器乐 Prompt，用 Gemini（制作音乐 · 纯音乐）/ Flow Music / Suno 生成并保存至 `audio/bgm.mp3`；
+4. **一键合成与验收**：
+
+```bash
+# 完整导出（剪辑 + 响度统一 + 可选 BGM 混音 + 字幕烧录 + 封面 + 验收）
+python skills/directing-cat-stories/scripts/export_project.py projects/<项目名>
+
+# 仅修改字幕文案/字号/暖金样式，基于 final_clean.mp4 秒级重烧（0 Flow 点数）
+python skills/directing-cat-stories/scripts/export_project.py projects/<项目名> --only-subtitles
+
+# 运行 6 项全链路自动化集成测试
+python -m unittest discover -s tests -v
+```
+
+---
+
+## 常见问题（FAQ）
+
+- **为什么默认推荐使用 Google Flow Manual Mode？**
+  实测中，`flow.google.com` 受限于浏览器文件上传安全保护与网页反自动化风控。配合本地 `storyboard.html` 工作台的一键复制与明确命名规范，既 100% 稳定合规，又能随时挑选最满意的一条镜头；如需浏览器辅助，可先由用户批量上传一次分镜图到 Flow 素材库，再每批 ≤ 2 镜温和生成。
+- **修改字幕文案、字号或样式需要重新生成视频或消耗点数吗？**
+  完全不需要。修改 `storyboard.json` 或 `project.json` 后运行 `export_project.py projects/<项目名> --only-subtitles`，会直接基于 `output/final_clean.mp4` 秒级重烧。
+- **Windows 下烧录中文字幕会不会乱码或路径报错？**
+  `generate_subtitles.py` 自动检测系统可用中文字体（Windows 默认 `Microsoft YaHei`，macOS 默认 `PingFang SC`，Linux 检测 `Noto Sans CJK SC`），`burn_subtitles.py` 通过在字幕目录内执行 FFmpeg 规避 Windows 盘符冒号转义问题。
+
+---
+
+## 开源许可
+
+本项目采用 [MIT License](LICENSE) 开源。

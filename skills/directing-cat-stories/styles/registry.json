@@ -1,0 +1,18 @@
+{
+  "library": "visual_styles",
+  "schema_version": "0.1.0",
+  "default_id": "A1",
+  "modules": [
+    {
+      "id": "A1",
+      "name": "Cinematic Photorealistic Cats",
+      "name_zh": "电影级超写实拟人猫咪",
+      "version": "0.1.0",
+      "path": "A1-photorealistic",
+      "status": "implemented",
+      "compatible_stories": ["S1"],
+      "compatible_narratives": ["N1"],
+      "entry_doc": "STYLE.md"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "project_name": "cat-story-001",
+  "style_id": "A1",
+  "characters": [
+    {
+      "character_id": "CHAR_MOM",
+      "linked_character_id": null,
+      "name": "Cat Mom",
+      "name_zh": "猫妈妈",
+      "breed": "Ginger and white domestic shorthair tabby",
+      "age_stage": "Late 30s (adult)",
+      "gender": "Female",
+      "family_role": "Mother",
+      "fur_color": "Warm ginger orange tabby with bright white muzzle, chin, chest patch, and white paw tips",
+      "tabby_pattern": "Classic soft mackerel tabby stripes on forehead and arms",
+      "facial_features": "Gentle oval feline face, wet pink nose, delicate white whiskers",
+      "eye_color": "Warm amber",
+      "ear_shape": "Medium upright triangular cat ears with soft cream inner fur",
+      "body_proportions": "Slender upright anthropomorphic adult feline, realistic furry cat paws (no human fingers)",
+      "outfit": "Worn dark navy knit cardigan over plain cream cotton button-up shirt and faded beige linen waist apron",
+      "accessories": "None",
+      "personality": "Resilient, quiet, deeply protective, warm",
+      "signature_gestures": "Wiping paws on apron, tilting head gently while listening",
+      "immutable_traits": [
+        "Ginger tabby coat with white muzzle, chin, and chest patch",
+        "Warm amber eyes and wet pink nose",
+        "Authentic furry cat paws with white tips (no human fingers)",
+        "Dark navy knit cardigan over cream shirt and beige linen apron"
+      ],
+      "reference_images": [
+        "characters/CHAR_MOM_ref.jpg"
+      ]
+    }
+  ]
+}

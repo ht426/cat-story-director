@@ -1,0 +1,18 @@
+{
+  "library": "story_types",
+  "schema_version": "0.1.0",
+  "default_id": "S1",
+  "modules": [
+    {
+      "id": "S1",
+      "name": "Family Drama & Emotional Twist",
+      "name_zh": "家庭情感与反转",
+      "version": "0.1.0",
+      "path": "S1-family-drama",
+      "status": "implemented",
+      "recommended_duration_sec": [45, 60],
+      "recommended_shots": [6, 10],
+      "entry_doc": "STORY.md"
+    }
+  ]
+}

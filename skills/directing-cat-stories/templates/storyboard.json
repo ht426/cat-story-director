@@ -1,0 +1,48 @@
+{
+  "project_name": "cat-story-001",
+  "title_zh": "示例猫咪家庭短剧",
+  "title_en": "Sample Cat Family Drama",
+  "style_id": "A1",
+  "story_type_id": "S1",
+  "narrative_mode_id": "N1",
+  "shots": [
+    {
+      "scene_id": "SC01",
+      "shot_id": "shot_01",
+      "title": "Opening Hook",
+      "story_beat": "hook",
+      "narrative_purpose": "Establish emotional conflict within the first 3 seconds.",
+      "estimated_duration_sec": 6.0,
+      "characters": ["CHAR_MOM"],
+      "character_states": {
+        "CHAR_MOM": "Late 30s, worn navy cardigan and linen apron, tense anxious expression"
+      },
+      "location": "Dim apartment entryway at rainy dusk",
+      "prop_states": "Half-open wooden door, wet raindrops on threshold",
+      "action": "Cat Mom freezes at the doorway as rain blows across the wooden floor.",
+      "expression": "Quiet shock and heartbreak",
+      "shot_size": "Medium Close-Up",
+      "camera_angle": "Eye-level 3/4 angle",
+      "camera_movement": "Slow subtle push-in",
+      "lighting": "Cool blue rainy dusk from door contrasting with warm tungsten hallway bulb",
+      "color_palette": "Cool slate blue and warm amber",
+      "composition": "9:16 vertical, face in middle safe zone, bottom 25% uncluttered for subtitles",
+      "image_prompt": "TODO: Generate photorealistic A1 9:16 starting frame reusing CHAR_MOM reference image.",
+      "video_prompt": "Subject: ...\nScene: ...\nAction: ...\nCamera: ...\nLighting: ...\nAudio Direction: ...\nContinuity: ...\nConstraints: ...",
+      "audio_direction": "Steady rain hitting doorway, wooden hinge creak, quiet intake of breath, no background music.",
+      "dialogue": null,
+      "subtitle_zh": "那场雨夜，改变了一切。",
+      "subtitle_en": "That rainy night changed everything.",
+      "subtitle_start_offset_sec": 0.6,
+      "subtitle_end_offset_sec": 4.8,
+      "prev_shot_end_state": "Opening frame of film",
+      "next_shot_continuity": "Carry rain dusk hallway lighting and Mom's navy cardigan into shot_02",
+      "status": "planned",
+      "frame_file": "frames/shot_01.jpg",
+      "clip_file": "clips/shot_01.mp4",
+      "trim_start": null,
+      "trim_end": null,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "project_name": "he-left-his-family",
+  "style_id": "A1",
+  "characters": [
+    {
+      "character_id": "CHAR_MOM",
+      "linked_character_id": null,
+      "name": "Cat Mom",
+      "name_zh": "猫妈妈",
+      "breed": "Ginger and white domestic shorthair tabby",
+      "age_stage": "Late 30s (early scenes) to mid 50s (present scenes, slight silver whiskers)",
+      "gender": "Female",
+      "family_role": "Mother",
+      "fur_color": "Warm ginger orange tabby with bright white muzzle, chin, chest patch, and white paw tips",
+      "tabby_pattern": "Classic soft mackerel tabby stripes on forehead and arms",
+      "facial_features": "Gentle oval feline face, wet pink nose, delicate white whiskers",
+      "eye_color": "Warm amber",
+      "ear_shape": "Medium upright triangular cat ears with soft cream inner fur",
+      "body_proportions": "Slender upright anthropomorphic adult feline, realistic furry cat paws with white tips (no human fingers)",
+      "outfit": "Worn dark navy knit cardigan over plain cream cotton button-up shirt and faded beige linen waist apron (present scenes add soft oatmeal wool shawl)",
+      "accessories": "None",
+      "personality": "Resilient, quiet, deeply protective, warm and dignified",
+      "signature_gestures": "Gentle paw on son's shoulder, quiet determined gaze",
+      "immutable_traits": [
+        "Ginger tabby coat with white muzzle, chin, chest patch, and white paw tips",
+        "Warm amber eyes and wet pink nose",
+        "Authentic furry cat paws (strictly no human fingers)",
+        "Dark navy knit cardigan over cream shirt and beige linen apron"
+      ],
+      "reference_images": [
+        "characters/CHAR_MOM_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_SON_CHILD",
+      "linked_character_id": "CHAR_SON_ADULT",
+      "name": "Little Son",
+      "name_zh": "年幼猫儿子",
+      "breed": "Ginger and white domestic shorthair kitten",
+      "age_stage": "6 years old (young kitten)",
+      "gender": "Male",
+      "family_role": "Son (childhood)",
+      "fur_color": "Soft warm ginger tabby with a distinct bright white triangle chest patch and white paws",
+      "tabby_pattern": "Fine orange tabby stripes on forehead and tail",
+      "facial_features": "Big round innocent hazel-amber eyes, tiny pink nose, distinct small V-notch on the left ear tip",
+      "eye_color": "Bright hazel-amber",
+      "ear_shape": "Upright kitten ears with a distinct small V-notch on the left ear tip",
+      "body_proportions": "Small anthropomorphic child kitten reaching adult waist height, tiny furry cat paws (no human fingers)",
+      "outfit": "Slightly oversized faded mustard-yellow knit sweater and dark brown corduroy pants",
+      "accessories": "None",
+      "personality": "Sensitive, observant, fiercely attached to his mother",
+      "signature_gestures": "Clinging tightly to doorframe or Mom's apron",
+      "immutable_traits": [
+        "Distinct small V-notch on left ear tip (carried into adulthood)",
+        "Bright white triangle chest patch",
+        "Bright hazel-amber eyes",
+        "Authentic small furry cat paws (no human fingers)",
+        "Faded mustard-yellow knit sweater"
+      ],
+      "reference_images": [
+        "characters/CHAR_SON_CHILD_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_SON_ADULT",
+      "linked_character_id": "CHAR_SON_CHILD",
+      "name": "Grown Son",
+      "name_zh": "成年猫儿子",
+      "breed": "Ginger and white domestic shorthair tabby",
+      "age_stage": "22 years old (young adult)",
+      "gender": "Male",
+      "family_role": "Son (adult, noodle shop owner)",
+      "fur_color": "Warm ginger tabby with the exact bright white triangle chest patch and white paw tips",
+      "tabby_pattern": "Clean orange-gold tabby forehead stripes matching childhood pattern",
+      "facial_features": "Calm determined feline jawline, steady hazel-amber eyes, distinct small V-notch on left ear tip",
+      "eye_color": "Bright hazel-amber",
+      "ear_shape": "Upright adult cat ears with the exact small V-notch on the left ear tip",
+      "body_proportions": "Tall broad-shouldered upright young adult cat, realistic furry cat paws (no human fingers)",
+      "outfit": "Clean charcoal canvas shop apron over a warm oatmeal crew-neck sweater with rolled sleeves and dark trousers",
+      "accessories": "Carries Dad's repaired brass-rimmed wooden wristwatch in shot_07",
+      "personality": "Steady, mature, deeply protective of his mother, quietly compassionate with firm boundaries",
+      "signature_gestures": "Calm steady eye contact, gentle protective movements",
+      "immutable_traits": [
+        "Exact small V-notch on left ear tip inherited from CHAR_SON_CHILD",
+        "Exact bright white triangle chest patch and hazel-amber eyes",
+        "Authentic furry cat paws (no human fingers)",
+        "Charcoal canvas shop apron over warm oatmeal sweater"
+      ],
+      "reference_images": [
+        "characters/CHAR_SON_ADULT_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_DAD",
+      "linked_character_id": null,
+      "name": "Cat Dad",
+      "name_zh": "猫爸爸",
+      "breed": "Gray-brown weathered domestic tabby",
+      "age_stage": "Late 30s in shot_01 -> Mid 50s in shot_05 to shot_08 (graying muzzle, silver whiskers, tired posture)",
+      "gender": "Male",
+      "family_role": "Estranged Father",
+      "fur_color": "Muted gray-brown tabby with darker charcoal stripes and silver-gray fur around muzzle in later scenes",
+      "tabby_pattern": "Heavy dark charcoal tabby stripes across cheeks and shoulders",
+      "facial_features": "Weathered tired feline brow, slightly drooped ears when ashamed, pale amber eyes",
+      "eye_color": "Pale amber",
+      "ear_shape": "Broad cat ears, slightly tilted down in guilt",
+      "body_proportions": "Tall slightly stooped upright anthropomorphic adult cat, worn furry cat paws (no human fingers)",
+      "outfit": "Rain-darkened faded olive-brown utility trench coat over a worn gray shirt and battered dark trousers",
+      "accessories": "Battered canvas duffel bag (shot_01); cracked brass-rimmed wooden wristwatch (left in shot_01, returned repaired in shot_07)",
+      "personality": "Burdened, remorseful, hesitant, humbled by time",
+      "signature_gestures": "Lowering gaze in shame, trembling paws clutching coat collar",
+      "immutable_traits": [
+        "Muted gray-brown tabby coat with dark charcoal stripes",
+        "Pale amber eyes and weathered tired brow",
+        "Authentic furry cat paws (no human fingers)",
+        "Faded olive-brown utility trench coat"
+      ],
+      "reference_images": [
+        "characters/CHAR_DAD_ref.jpg"
+      ]
+    }
+  ]
+}

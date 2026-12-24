@@ -1,0 +1,16 @@
+{
+  "library": "narrative_modes",
+  "schema_version": "0.1.0",
+  "default_id": "N1",
+  "modules": [
+    {
+      "id": "N1",
+      "name": "Visual-First Storytelling",
+      "name_zh": "弱对白视觉叙事",
+      "version": "0.1.0",
+      "path": "N1-visual-first",
+      "status": "implemented",
+      "entry_doc": "NARRATIVE.md"
+    }
+  ]
+}
