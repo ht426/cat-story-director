@@ -173,7 +173,7 @@ Resume my unfinished cat story project / Regenerate only shot_05 while keeping c
 ### 4-Layer Connected Architecture
 
 <p align="center">
-  <img src="docs/architecture_en.jpg" alt="Cat Story Director V0.1 System Architecture" width="100%" />
+  <img src="docs/architecture_en.jpg" alt="Cat Story Director System Architecture" width="100%" />
 </p>
 
 ### Architectural Breakdown

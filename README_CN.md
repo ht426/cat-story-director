@@ -173,7 +173,7 @@ git clone https://github.com/ht426/cat-story-director.git
 ### 四层连接架构图
 
 <p align="center">
-  <img src="docs/architecture_cn.jpg" alt="Cat Story Director V0.1 系统架构图" width="100%" />
+  <img src="docs/architecture_cn.jpg" alt="Cat Story Director 系统架构图" width="100%" />
 </p>
 
 ### 四层核心设计拆解
