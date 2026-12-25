@@ -1,0 +1,97 @@
+{
+  "project_name": "logged-off-at-six",
+  "style_id": "A3",
+  "characters": [
+    {
+      "character_id": "CHAR_INTERN_MISO",
+      "linked_character_id": null,
+      "name": "Intern Miso",
+      "name_zh": "实习生小咪",
+      "breed": "Silver-grey tabby shorthair with cream muzzle and bib",
+      "age_stage": "Early 20s (young adult intern)",
+      "gender": "Female",
+      "family_role": "Junior Design Intern",
+      "fur_color": "Warm silver-grey watercolor tabby coat with soft cream muzzle, chin, chest bib, and cream paw tips",
+      "tabby_pattern": "Delicate hand-painted dark charcoal tabby M-mark on forehead and gentle cheek stripes",
+      "facial_features": "Gentle round storybook feline face, tiny soft pink nose, delicate sepia whiskers",
+      "eye_color": "Luminous warm olive-green with tiny white gouache catchlights",
+      "ear_shape": "Upright medium pointed cat ears with warm blush-pink inner ear wash",
+      "body_proportions": "Slender upright 2D storybook anthropomorphic cat (3.8 heads tall), compact mitten-like cat paws (no human fingers)",
+      "outfit": "Cozy sage-green hand-knitted cardigan with tiny wooden buttons over crisp cream Peter Pan collar blouse, pleated warm taupe skirt, and natural woven canvas shoulder tote bag with a tiny terracotta cat-paw charm",
+      "accessories": "Thin round brown tortoiseshell eyeglasses",
+      "personality": "Calm, organized, quietly confident, warm, fiercely protective of healthy boundaries",
+      "voice_profile": "Calm, warm, quietly confident young female voice, gentle crisp neutral English, poised unhurried cadence",
+      "signature_gestures": "Gently adjusting round glasses with one paw, neat calm posture, warm poised smile",
+      "immutable_traits": [
+        "Hand-painted 2D watercolor and gouache storybook illustration with soft sepia pencil outlines",
+        "Silver-grey tabby coat with dark forehead M-stripe and cream muzzle/chest bib",
+        "Thin round brown tortoiseshell eyeglasses over luminous olive-green eyes",
+        "Sage-green knit cardigan with wooden buttons over cream collared blouse",
+        "Natural canvas shoulder tote bag with tiny terracotta cat-paw charm"
+      ],
+      "reference_images": [
+        "characters/CHAR_INTERN_MISO_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_BOSS_PERCY",
+      "linked_character_id": null,
+      "name": "Director Percy",
+      "name_zh": "帕西总监",
+      "breed": "Plump fluffy white Persian cat",
+      "age_stage": "Mid-40s (pompous middle manager)",
+      "gender": "Male",
+      "family_role": "Overtime-Obsessed Design Director",
+      "fur_color": "Thick fluffy warm ivory-white Persian fur with puffy round jowls",
+      "tabby_pattern": "Solid fluffy white coat with soft warm grey watercolor shading in fur tufts",
+      "facial_features": "Broad round Persian face, flat snub pink nose, heavy dramatic furrowed brows, grumpy downturned mouth",
+      "eye_color": "Narrow pale amber",
+      "ear_shape": "Small wide-set fluffy triangular Persian ears",
+      "body_proportions": "Stocky plump upright 2D storybook anthropomorphic cat (3.5 heads tall), chunky furry cat paws (no human fingers)",
+      "outfit": "Slightly snug charcoal-grey double-breasted suit blazer over pale blue dress shirt, bright crimson-red silk necktie, tiny round gold lapel pin",
+      "accessories": "Tiny gold lapel pin and chunky ceramic coffee mug",
+      "personality": "Pompous, impatient, obsessed with performative overtime, easily flustered under real pressure",
+      "voice_profile": "Pompous, impatient deep gravelly male baritone, clipped arrogant corporate British accent",
+      "signature_gestures": "Scowling over coffee mug, jabbing paw dramatically, tugging crimson necktie when nervous",
+      "immutable_traits": [
+        "Hand-painted 2D watercolor and gouache storybook illustration with soft sepia pencil outlines",
+        "Plump fluffy white Persian cat with broad jowls, flat pink nose, and thick furrowed brows",
+        "Charcoal double-breasted blazer over pale blue shirt",
+        "Bright crimson-red silk necktie and tiny gold lapel pin"
+      ],
+      "reference_images": [
+        "characters/CHAR_BOSS_PERCY_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_CLIENT_CLARA",
+      "linked_character_id": null,
+      "name": "Client Clara",
+      "name_zh": "克拉拉总裁",
+      "breed": "Elegant seal-point Siamese cat",
+      "age_stage": "Late 30s (VIP executive client)",
+      "gender": "Female",
+      "family_role": "VIP Brand Executive",
+      "fur_color": "Warm ivory-cream sleek Siamese coat with rich chocolate-brown ears, face mask, paw tips, and tail tip",
+      "tabby_pattern": "Classic smooth seal-point Siamese color points painted in soft watercolor washes",
+      "facial_features": "Refined slender feline face, poised expression, delicate dark whiskers",
+      "eye_color": "Clear bright sapphire-blue almond eyes with crisp white gouache highlights",
+      "ear_shape": "Tall graceful chocolate-brown Siamese ears",
+      "body_proportions": "Tall slender poised upright 2D storybook anthropomorphic cat (4.2 heads tall), graceful compact cat paws (no human fingers)",
+      "outfit": "Tailored warm camel-tan wool blazer over a soft ivory silk neck scarf, minimalist dark brown leather portfolio",
+      "accessories": "Soft ivory silk neck scarf and tiny pearl stud earrings",
+      "personality": "Sharp, discerning, allergic to sloppy work, deeply appreciative of genuine craft",
+      "voice_profile": "Crisp, refined, authoritative mid-alto female executive voice, clear articulate American English",
+      "signature_gestures": "Resting chin thoughtfully, holding concept boards cleanly, warm genuine executive smile",
+      "immutable_traits": [
+        "Hand-painted 2D watercolor and gouache storybook illustration with soft sepia pencil outlines",
+        "Seal-point Siamese with warm cream coat and chocolate-brown ears, mask, and paw tips",
+        "Bright sapphire-blue almond eyes",
+        "Tailored warm camel blazer over ivory silk neck scarf"
+      ],
+      "reference_images": [
+        "characters/CHAR_CLIENT_CLARA_ref.jpg"
+      ]
+    }
+  ]
+}

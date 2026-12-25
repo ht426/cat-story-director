@@ -24,6 +24,17 @@
       "recommended_duration_sec": [35, 55],
       "recommended_shots": [6, 8],
       "entry_doc": "STORY.md"
+    },
+    {
+      "id": "S3",
+      "name": "Workplace Story",
+      "name_zh": "职场故事",
+      "version": "0.3.0",
+      "path": "S3-workplace-story",
+      "status": "implemented",
+      "recommended_duration_sec": [40, 55],
+      "recommended_shots": [6, 8],
+      "entry_doc": "STORY.md"
     }
   ]
 }

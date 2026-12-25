@@ -560,6 +560,134 @@ class CatStoryDirectorPipelineTests(unittest.TestCase):
             self.assertTrue(meta_m["has_audio"])
             self.assertGreaterEqual(meta_m["duration_sec"], 5.8)
 
+    def test_09_v03_modules_a3_s3_n3_and_dialogue_manifest(self) -> None:
+        for combo in (("A3", "S3", "N3"), ("A3", "S1", "N1"), ("A1", "S3", "N3"), ("A2", "S3", "N2")):
+            res = _common.resolve_modules(*combo)
+            self.assertTrue(res["valid"], f"Combo {combo} failed: {res['errors']}")
+
+        ffmpeg_bin, _ = _common.check_ffmpeg()
+
+        def make_wav(path: Path, freq: int, dur: float) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            r = subprocess.run(
+                [ffmpeg_bin, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency={freq}:duration={dur}", "-ac", "2", "-ar", "48000", str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+        with tempfile.TemporaryDirectory(prefix="cat-test-v03-") as td:
+            res_init = run_script(
+                "init_project.py",
+                "cozy-workplace-demo",
+                "--projects-root",
+                td,
+                "--style",
+                "A3",
+                "--story",
+                "S3",
+                "--narrative",
+                "N3",
+                "--aspect-ratio",
+                "16:9",
+                "--fps",
+                "24",
+                "--duration",
+                "42",
+            )
+            self.assertEqual(res_init.returncode, 0, res_init.stderr)
+            proj_dir = Path(td) / "cozy-workplace-demo"
+            cfg = _common.load_json(proj_dir / "project.json")
+            self.assertEqual(cfg["style_id"], "A3")
+            self.assertEqual(cfg["story_type_id"], "S3")
+            self.assertEqual(cfg["narrative_mode_id"], "N3")
+            self.assertEqual(cfg["video"]["width"], 1920)
+            self.assertEqual(cfg["video"]["height"], 1080)
+            self.assertEqual(cfg["video"]["fps"], 24)
+            self.assertEqual(cfg["audio"]["dialogue_mode"], "dialogue")
+            self.assertEqual(cfg["audio"]["dialogue_lang"], "en")
+
+            story_text = (proj_dir / "story.md").read_text(encoding="utf-8")
+            self.assertIn("Triumph", story_text)
+
+            cb = _common.load_json(proj_dir / "character_bible.json")
+            base_ch = cb["characters"][0]
+            boss = json.loads(json.dumps(base_ch))
+            boss["character_id"] = "CHAR_BOSS"
+            boss["name"] = "Boss Percy"
+            boss["name_zh"] = "帕西主管"
+            boss["voice_profile"] = "Pompous deep gravelly male baritone, clipped corporate British accent"
+            intern = json.loads(json.dumps(base_ch))
+            intern["character_id"] = "CHAR_INTERN"
+            intern["name"] = "Intern Miso"
+            intern["name_zh"] = "实习生小咪"
+            intern["voice_profile"] = "Calm, warm, quietly confident young female voice, crisp neutral English"
+            cb["characters"] = [boss, intern]
+            _common.save_json(proj_dir / "character_bible.json", cb)
+
+            sb = _common.load_json(proj_dir / "storyboard.json")
+            base_shot = sb["shots"][0]
+            shots = []
+            for sid, beat, spk, line_en, line_zh in (
+                ("shot_01", "pressure", "CHAR_BOSS", "Leaving at six sharp? Real winners stay till midnight.", "六点准时走？真正想出头的人都熬到半夜。"),
+                ("shot_02", "triumph", "CHAR_INTERN", "All three backup decks were ready at five fifty.", "三套备用方案，五点五十就全部做完了。"),
+            ):
+                sh = json.loads(json.dumps(base_shot))
+                sh["shot_id"] = sid
+                sh["story_beat"] = beat
+                sh["estimated_duration_sec"] = 3.0
+                sh["characters"] = [spk]
+                sh["clip_file"] = f"clips/{sid}.mp4"
+                sh["dialogue"] = {
+                    "speaker_id": spk,
+                    "language": "en",
+                    "line": line_en,
+                    "timing": "0.4s - 2.5s",
+                }
+                sh["subtitle_zh"] = line_zh
+                sh["subtitle_en"] = line_en
+                sh["image_prompt"] = f"Hand-painted watercolor cozy illustration 16:9 frame for {sid}."
+                sh["video_prompt"] = f"Subject: {spk}.\nAudio Direction: STRICTLY NO background music. {spk} says \"{line_en}\"."
+                shots.append(sh)
+            sb["shots"] = shots
+            _common.save_json(proj_dir / "storyboard.json", sb)
+
+            res_cfg = run_script("validate_config.py", str(proj_dir))
+            self.assertEqual(res_cfg.returncode, 0, res_cfg.stdout + res_cfg.stderr)
+            self.assertTrue(json.loads(res_cfg.stdout)["valid"])
+
+            res_ren = run_script("render_storyboard.py", str(proj_dir))
+            self.assertEqual(res_ren.returncode, 0, res_ren.stderr)
+            dlg_manifest = _common.load_json(proj_dir / "prompts" / "dialogue_manifest.json")
+            self.assertEqual(dlg_manifest["narrative_mode_id"], "N3")
+            self.assertEqual(dlg_manifest["shots"][0]["speaker_id"], "CHAR_BOSS")
+            self.assertEqual(dlg_manifest["shots"][1]["speaker_id"], "CHAR_INTERN")
+            self.assertIn("CHAR_BOSS", dlg_manifest["cast_voices"])
+            self.assertTrue((proj_dir / "prompts" / "dialogue_script.txt").exists())
+            bgm_txt = (proj_dir / "prompts" / "bgm_score.txt").read_text(encoding="utf-8")
+            self.assertIn("lo-fi jazz", bgm_txt.lower())
+            html_text = (proj_dir / "storyboard.html").read_text(encoding="utf-8")
+            self.assertIn("Copy Dialogue Script", html_text)
+            self.assertIn("beat-triumph", html_text)
+
+            make_clip(proj_dir / "clips" / "shot_01.mp4", 1280, 720, 24, 3.0, with_audio=True, freq=360)
+            make_clip(proj_dir / "clips" / "shot_02.mp4", 1280, 720, 24, 3.0, with_audio=True, freq=520)
+            make_wav(proj_dir / "audio" / "bgm.wav", 240, 6.0)
+            cfg["audio"]["background_music"] = True
+            cfg["audio"]["bgm_file"] = "audio/bgm.wav"
+            _common.save_json(proj_dir / "project.json", cfg)
+
+            res_exp = run_script("export_project.py", str(proj_dir))
+            self.assertEqual(res_exp.returncode, 0, res_exp.stdout + res_exp.stderr)
+            bi_meta = _common.probe_media(proj_dir / "output" / "final_bilingual.mp4")
+            self.assertEqual(bi_meta["width"], 1920)
+            self.assertEqual(bi_meta["height"], 1080)
+            self.assertAlmostEqual(bi_meta["fps"], 24.0, delta=0.5)
+            pub_text = (proj_dir / "output" / "publishing.md").read_text(encoding="utf-8")
+            self.assertIn("#CozyIllustration", pub_text)
+            self.assertIn("治愈系手绘绘本", pub_text)
+
 
 if __name__ == "__main__":
     unittest.main()

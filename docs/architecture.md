@@ -43,7 +43,7 @@ User Idea
   -> init_project.py        (project.json, story.md, character_bible.json, storyboard.json)
   -> Gemini + Style/Story/Narrative modules (author story, Character Bible, Storyboard)
   -> Built-in image-generator (characters/*.jpg, frames/shot_XX.png)
-  -> render_storyboard.py   (storyboard.md, storyboard.html workbench, prompts/*.txt, prompts/narration_manifest.json)
+  -> render_storyboard.py   (storyboard.md, storyboard.html workbench, prompts/*.txt, narration/dialogue_manifest.json)
   -> Google Flow            (clips/shot_XX.mp4 with native audio; optional audio/bgm.* and audio/narration.* or vo_shot_XX.*)
   -> validate_assets.py / inspect_audio.py (verify real files & native audio)
   -> export_project.py      (compose_video [3-stem mix] -> generate_subtitles -> burn_subtitles -> validate_video)
@@ -56,7 +56,7 @@ Every shot tracks its own lifecycle state (`planned -> image_pending -> image_ge
 
 When adding a new Visual Style (e.g., `<style-id>-<slug>`), Story Type (`<story-id>-<slug>`), or Narrative Mode (`<narrative-id>-<slug>`):
 
-1. Create a self-contained directory inside `styles/`, `stories/`, or `narratives/` following the structure of `A1-photorealistic/` / `A2-clay-animation/`, `S1-family-drama/` / `S2-comedy-daily/`, or `N1-visual-first/` / `N2-narrated-story/`.
+1. Create a self-contained directory inside `styles/`, `stories/`, or `narratives/` following the structure of `A1-photorealistic/`–`A3-cozy-illustration/`, `S1-family-drama/`–`S3-workplace-story/`, or `N1-visual-first/`–`N3-dialogue-story/`.
 2. Include independent spec docs, prompt/story templates, and `quality-rules.md`.
 3. Register the module in the corresponding `registry.json` with `id`, `name`, `version`, `path`, `status: "implemented"`, and verified compatibility lists (`compatible_stories`, `compatible_narratives`).
 4. Add unit test coverage in `tests/test_pipeline.py` verifying registry resolution and project initialization.

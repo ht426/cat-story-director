@@ -10,8 +10,8 @@
       "version": "0.1.0",
       "path": "A1-photorealistic",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2"],
-      "compatible_narratives": ["N1", "N2"],
+      "compatible_stories": ["S1", "S2", "S3"],
+      "compatible_narratives": ["N1", "N2", "N3"],
       "entry_doc": "STYLE.md"
     },
     {
@@ -21,8 +21,19 @@
       "version": "0.2.0",
       "path": "A2-clay-animation",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2"],
-      "compatible_narratives": ["N1", "N2"],
+      "compatible_stories": ["S1", "S2", "S3"],
+      "compatible_narratives": ["N1", "N2", "N3"],
+      "entry_doc": "STYLE.md"
+    },
+    {
+      "id": "A3",
+      "name": "Cozy Illustration",
+      "name_zh": "治愈系手绘绘本",
+      "version": "0.3.0",
+      "path": "A3-cozy-illustration",
+      "status": "implemented",
+      "compatible_stories": ["S1", "S2", "S3"],
+      "compatible_narratives": ["N1", "N2", "N3"],
       "entry_doc": "STYLE.md"
     }
   ]

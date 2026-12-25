@@ -68,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(characters, list) or len(characters) == 0:
         errors.append("character_bible.json must contain a non-empty 'characters' list.")
     char_ids: set[str] = set()
+    char_map: dict[str, dict] = {}
     for idx, ch in enumerate(characters):
         cid = ch.get("character_id")
         if not cid or not isinstance(cid, str):
@@ -76,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         if cid in char_ids:
             errors.append(f"Duplicate character_id '{cid}' in character_bible.json.")
         char_ids.add(cid)
+        char_map[cid] = ch
         for field in ("name", "breed", "fur_color", "outfit", "immutable_traits"):
             if not ch.get(field):
                 errors.append(f"Character '{cid}' missing required field '{field}'.")
@@ -87,7 +89,9 @@ def main(argv: list[str] | None = None) -> int:
     shot_ids: set[str] = set()
     total_est = 0.0
     narrated_count = 0
+    dialogue_count = 0
     is_narrated_mode = str(cfg.get("narrative_mode_id") or "") == "N2"
+    is_dialogue_mode = str(cfg.get("narrative_mode_id") or "") == "N3"
     audio_cfg = cfg.get("audio", {})
     narration_source = str(audio_cfg.get("narration_source") or "flow_native")
     global_voice_profile = str(audio_cfg.get("narrator_voice_profile") or "").strip()
@@ -141,8 +145,28 @@ def main(argv: list[str] | None = None) -> int:
         elif isinstance(narr, str) and narr.strip():
             narrated_count += 1
 
+        dlg = sh.get("dialogue")
+        if isinstance(dlg, dict):
+            dlg_text = str(dlg.get("line") or dlg.get("text") or "").strip()
+            speaker_id = str(dlg.get("speaker_id") or "").strip()
+            if speaker_id and speaker_id not in char_ids:
+                errors.append(f"Shot '{sid}' dialogue references unknown speaker_id '{speaker_id}'.")
+            if dlg_text:
+                dialogue_count += 1
+                if is_dialogue_mode and narration_source == "flow_native":
+                    ch_vp = str(char_map.get(speaker_id, {}).get("voice_profile") or "").strip() if speaker_id else ""
+                    dlg_vp = str(dlg.get("voice_profile") or ch_vp).strip()
+                    if not dlg_vp:
+                        warnings.append(
+                            f"Shot '{sid}' dialogue speaker '{speaker_id or 'unspecified'}' lacks a locked voice_profile (recommended for N3 multi-character voice separation)."
+                        )
+        elif isinstance(dlg, str) and dlg.strip():
+            dialogue_count += 1
+
     if is_narrated_mode and narrated_count == 0:
         warnings.append("Narrative mode is N2 (Narrated Storytelling) but no shots contain a 'narration' field.")
+    if is_dialogue_mode and dialogue_count == 0:
+        warnings.append("Narrative mode is N3 (Dialogue Story) but no shots contain a 'dialogue' field.")
 
     target_dur = float(video.get("target_duration_seconds", 55) or 55)
     min_rec = 4 if target_dur <= 35 else 6

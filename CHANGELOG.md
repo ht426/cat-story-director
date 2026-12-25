@@ -4,6 +4,20 @@ All notable changes to **Cat Story Director** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [0.3.0] - 2026-12-25
+
+### Added
+- **Three New Orthogonal Creative Modules** (unlocking `3 × 3 × 3 = 27` mix-and-match combinations with zero architectural rewrites):
+  - **Visual Style `A3`** (`styles/A3-cozy-illustration/`): Cozy Illustration — hand-painted 2D watercolor & gouache storybook aesthetic on cold-press cotton paper, soft sepia pencil linework, luminous painted eyes, and strict anti-3D/anti-photorealistic drift rules.
+  - **Story Type `S3`** (`stories/S3-workplace-story/`): Workplace Story — 5-beat office dignity & reversal arc (`Hook -> Pressure -> Humiliation -> Turnaround -> Triumph`), relatable anti-overtime/credit-stealing templates, and workplace QC rules.
+  - **Narrative Mode `N3`** (`narratives/N3-dialogue-story/`): Dialogue Story — **English (`en`) multi-character shot-reverse-shot dialogue** (`1 Speaker Per Shot` rule for crisp 6s Flow lip-sync and voice separation), locked per-character `voice_profile` in `character_bible.json`, and open BYO multi-voice dubbing support.
+- **Multi-Character Dialogue Workbench & BYO Multi-Voice Plug-in (`N3`)**:
+  - `render_storyboard.py` now renders a dedicated `#dialogue` **Dialogue Workbench** card for `N3` projects, exports human-readable `prompts/dialogue_script.txt` and machine-readable `prompts/dialogue_manifest.json` (mapping every `shot_id` to `speaker_id`, `voice_profile`, `line`, timing, and `audio/vo_shot_XX.wav` drop-in targets), adds `S3` beat chip CSS, and auto-generates cozy lo-fi jazz BGM prompts for `A3`/`S3`.
+  - `validate_config.py` validates `N3` dialogue `speaker_id` references against `character_bible.json` and checks locked per-character `voice_profile` entries.
+  - `init_project.py` adds `--dialogue-mode dialogue` and auto-applies `N3` English dialogue defaults + `S3` workplace beat arc.
+- **First Verified `16:9` Widescreen `24 FPS` Cinema Demo** (`examples/logged-off-at-six/`): *The Intern Who Logged Off at Six* / 《六点准时下班的实习猫》 (`A3 + S3 + N3`) — 3 locked Nano Banana watercolor portraits (Intern Miso · Director Percy · Client Clara) + 7 `16:9` frames, 7 Google Flow `Veo 3.1 - Lite` (`16:9`, `720p`, `6s`, `x1`) English dialogue clips (`35 Flow credits total`, 7/7 verbatim listen-verified across 3 distinct character voices with pure 2D watercolor retention), `60.1s` Google Lyria lo-fi jazz score (*Notebook Sketches*, `soft_dip` overnight cut, `-20.0 dB` mean / `-0.8 dB` peak), `42.1s` `1920×1080 @ 24 FPS` final bilingual + clean masters, plus `docs/demo_v03_preview.gif` and `docs/demo_v03_showcase.jpg`.
+- **Expanded Automated Integration Test Suite** (`tests/test_pipeline.py`): Expanded from `8` to `9` tests covering `A3/S3/N3` registries, cross-combinations, `16:9 @ 24 FPS` initialization, `N3` speaker/voice validation, `prompts/dialogue_manifest.json` + `#dialogue` workbench generation, and full `1920×1080 @ 24 FPS` export.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

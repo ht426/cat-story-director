@@ -13,7 +13,7 @@ This guide defines the exact purpose, ownership, and lifecycle of every director
 | `.agents/skills.json` | Antigravity skill discovery manifest pointing to `skills/`. Lets Antigravity auto-discover `directing-cat-stories` upon opening the repo. / Antigravity Skill 自动发现注册表，打开仓库即可自动加载核心 Skill。 | Yes |
 | `.gitignore` | Excludes Python caches (`__pycache__/`), virtualenvs, temp files, and local generated projects (`projects/`). / 忽略 Python 缓存、临时文件与本地生成的大体积项目目录 `projects/`。 | Yes |
 | `LICENSE` | MIT open-source license. / MIT 开源许可证。 | Yes |
-| `README.md` | Primary English open-source homepage (overview, verified V0.1 & V0.2 demos, `2×2×2` module gallery, installation, usage, FAQ). / 英文开源主文档。 | Yes |
+| `README.md` | Primary English open-source homepage (overview, verified V0.1–V0.3 demos, `3×3×3 = 27` module gallery, installation, usage, FAQ). / 英文开源主文档。 | Yes |
 | `README_CN.md` | Primary Simplified Chinese open-source homepage. / 简体中文开源主文档。 | Yes |
 | `ROADMAP.md` | Versioned release milestones and planned expansion across Visual Styles, Story Types, and Narrative Modes. / 版本迭代路线图与后续规划。 | Yes |
 | `CHANGELOG.md` | Chronological release log of implemented features and verified production boundaries. / 版本更新日志。 | Yes |
@@ -31,11 +31,14 @@ This guide defines the exact purpose, ownership, and lifecycle of every director
 | `docs/demo_showcase.jpg` | 2-row visual showcase wall pairing the 4 locked Character Bible portraits with 4 burned-subtitle final frames (V0.1). / V0.1 4 角色定妆一致性 + 4 帧双语字幕成片展示墙。 |
 | `docs/demo_v02_preview.gif` | 5.45s auto-playing vertical highlight GIF extracted from the verified V0.2 clay comedy cut for README showcase. / 从 V0.2 黏土搞笑真实成片剪辑的 5.45 秒预览动图。 |
 | `docs/demo_v02_showcase.jpg` | 2×4 visual showcase wall pairing 2 locked clay puppet states + 2 frames with 4 burned-subtitle final frames (V0.2). / V0.2 黏土角色状态一致性 + 双语字幕成片展示墙。 |
+| `docs/demo_v03_preview.gif` | 5.45s auto-playing `16:9` widescreen highlight GIF extracted from the verified V0.3 cozy watercolor workplace cut. / 从 V0.3 治愈手绘 `16:9` 职场短片剪辑的 5.45 秒预览动图。 |
+| `docs/demo_v03_showcase.jpg` | Visual showcase wall pairing 3 locked watercolor character portraits with 4 burned-subtitle `16:9 @ 24 FPS` final frames (V0.3). / V0.3 三角色水彩定妆一致性 + `16:9` 双语字幕成片展示墙。 |
 | `docs/architecture.md` | System architecture, 3-dimension decoupling design, data flow, and contributor guide for adding new modules. / 系统架构与模块扩展开发指南。 |
 | `docs/file-guide.md` | This canonical file-by-file responsibility reference. / 本文档：全仓库及项目文件职责规范。 |
-| `examples/he-left-his-family/` | Clean reproducible V0.1 premiere demo (`A1 + S1 + N1`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json` with `status: "planned"`). / V0.1 首发案例干净复现配置。 |
-| `examples/chef-orange-noodles/` | Clean reproducible V0.2 premiere demo (`A2 + S2 + N2`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json` with `status: "planned"`). / V0.2 黏土搞笑旁白案例干净复现配置。 |
-| `tests/test_pipeline.py` | 8 end-to-end automated unit & integration tests (A1/A2/S1/S2/N1/N2 registries, rejection of unimplemented modules, FFmpeg assembly, silent-clip protection, 16:9 support, bilingual ASS burning, relative BGM mix, `N2` narration manifest & 3-stem custom voiceover export). / 8 项端到端自动化集成测试套件。 |
+| `examples/he-left-his-family/` | Clean reproducible V0.1 premiere demo (`A1 + S1 + N1`, `9:16 30fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.1 首发案例干净复现配置。 |
+| `examples/chef-orange-noodles/` | Clean reproducible V0.2 premiere demo (`A2 + S2 + N2`, `9:16 30fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.2 黏土搞笑旁白案例干净复现配置。 |
+| `examples/logged-off-at-six/` | Clean reproducible V0.3 premiere demo (`A3 + S3 + N3`, `16:9 24fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.3 治愈手绘职场对白案例干净复现配置。 |
+| `tests/test_pipeline.py` | 9 end-to-end automated unit & integration tests (`A1`–`A3`, `S1`–`S3`, `N1`–`N3` registries, cross-combos, FFmpeg assembly, silent-clip protection, `16:9 @ 24 FPS`, bilingual ASS burning, relative BGM mix, `N2`/`N3` voice manifests & 3-stem custom voiceover export). / 9 项端到端自动化集成测试套件。 |
 
 ---
 
@@ -59,11 +62,11 @@ This guide defines the exact purpose, ownership, and lifecycle of every director
 
 ### 3.2 Three Independent Extensible Libraries / 三大独立可扩展维度库
 
-| Directory | Registry File | Implemented Modules & Files (V0.1–V0.2) | Purpose / 职责 |
+| Directory | Registry File | Implemented Modules & Files (V0.1–V0.3) | Purpose / 职责 |
 | :--- | :--- | :--- | :--- |
-| `styles/` | `styles/registry.json` | `A1-photorealistic/` & `A2-clay-animation/` (`STYLE.md`, `image-prompts.md`, `video-prompts.md`, `quality-rules.md`) | Controls **how the video looks** (`A1` photorealistic cats or `A2` handmade stop-motion clay animation). / 视觉风格库：决定画面质感、角色解剖/泥塑工艺与生图/视频视觉规则。 |
-| `stories/` | `stories/registry.json` | `S1-family-drama/` & `S2-comedy-daily/` (`STORY.md`, `templates.md`, `examples.md`, `quality-rules.md`) | Controls **what story is told** (`S1` Family Drama & Emotional Twist or `S2` Comedy & Daily Antics). / 故事题材库：决定剧情结构、情绪/喜剧节奏与反转设计。 |
-| `narratives/` | `narratives/registry.json` | `N1-visual-first/` & `N2-narrated-story/` (`NARRATIVE.md`, `audio-rules.md`, `subtitle-rules.md`, `editing-rules.md`) | Controls **how the story is communicated** (`N1` Visual-First sparse dialogue or `N2` Narrated Storytelling with English default & BYO custom dubbing). / 叙事方式库：决定对白/旁白密度、声画配合、字幕与剪辑节奏。 |
+| `styles/` | `styles/registry.json` | `A1-photorealistic/`, `A2-clay-animation/`, & `A3-cozy-illustration/` (`STYLE.md`, `image-prompts.md`, `video-prompts.md`, `quality-rules.md`) | Controls **how the video looks** (`A1` photorealistic cats, `A2` handmade stop-motion clay animation, or `A3` cozy hand-painted watercolor illustration). / 视觉风格库：决定画面质感、角色风格与生图/视频视觉规则。 |
+| `stories/` | `stories/registry.json` | `S1-family-drama/`, `S2-comedy-daily/`, & `S3-workplace-story/` (`STORY.md`, `templates.md`, `examples.md`, `quality-rules.md`) | Controls **what story is told** (`S1` Family Drama & Emotional Twist, `S2` Comedy & Daily Antics, or `S3` Workplace Story). / 故事题材库：决定剧情结构、情绪/喜剧/职场节奏与反转设计。 |
+| `narratives/` | `narratives/registry.json` | `N1-visual-first/`, `N2-narrated-story/`, & `N3-dialogue-story/` (`NARRATIVE.md`, `audio-rules.md`, `subtitle-rules.md`, `editing-rules.md`) | Controls **how the story is communicated** (`N1` Visual-First sparse dialogue, `N2` Narrated Storytelling, or `N3` Multi-Character Dialogue Story with BYO multi-voice dubbing). / 叙事方式库：决定对白/旁白密度、声画配合、字幕与剪辑节奏。 |
 
 ### 3.3 Templates & Shared Assets / 模板与共享资产
 
@@ -84,8 +87,8 @@ All scripts use Python 3.10+ standard library only (zero `pip install`) plus loc
 | :--- | :--- | :--- | :--- |
 | `_common.py` | Shared library (not run directly) | Registry loader, BOM-safe JSON I/O, FFmpeg/FFprobe wrappers, CJK font detection, path helpers. / 公共工具库（注册表解析、UTF-8 BOM 兼容读写、FFmpeg 封装、系统字体检测）。 | Imported by all scripts |
 | `init_project.py` | `<project_name>`, `--style`, `--story`, `--narrative`, `--aspect-ratio`, `--fps`, `--duration`, `--dialogue-mode`, `--dialogue-lang`, `--subtitle-mode`, `--subtitle-style`, `--cut-style`, `--cover-mode`, `--flow-mode` | Creates `projects/<name>/` directory tree and starter JSON/Markdown files configured with all user choices (auto-applies `N2` English narration defaults when `--narrative N2`). / 按用户选定的模块组合、画幅、帧率、对白/旁白、字幕样式、转场和封面策略初始化标准项目目录。 | Stage 1 (after Gate 1) |
-| `validate_config.py` | `<project_dir>` | Validates `project.json`, module registries/compatibility, `character_bible.json`, `storyboard.json`, and `N2` narration/voice_profile rules. / 校验模块兼容性、角色引用、分镜数据结构与 `N2` 旁白配置。 | Stage 3 (before Gate 3) |
-| `render_storyboard.py` | `<project_dir>` | Generates `storyboard.md`, standalone `storyboard.html` workbench (with Optional BGM Card + `N2` Narration Workbench card), `prompts/*.txt`, and (for `N2`) `prompts/narration_script.txt` + `prompts/narration_manifest.json`. / 生成 Markdown 分镜、可视化 HTML 工作台、纯文本提示词及 `N2` 外部配音标准清单。 | Stage 3 & after any image/clip/BGM/VO update |
+| `validate_config.py` | `<project_dir>` | Validates `project.json`, module registries/compatibility, `character_bible.json`, `storyboard.json`, `N2` narration rules, and `N3` speaker_id/voice_profile rules. / 校验模块兼容性、角色引用、分镜数据结构与 `N2`/`N3` 声音配置。 | Stage 3 (before Gate 3) |
+| `render_storyboard.py` | `<project_dir>` | Generates `storyboard.md`, standalone `storyboard.html` workbench (with Optional BGM Card + `N2` Narration / `N3` Dialogue Workbench cards), `prompts/*.txt`, and `prompts/narration_manifest.json` (`N2`) / `prompts/dialogue_manifest.json` (`N3`). / 生成 Markdown 分镜、可视化 HTML 工作台、纯文本提示词及外部配音标准清单。 | Stage 3 & after any image/clip/BGM/VO update |
 | `validate_assets.py` | `<project_dir>`, optional `--sync-state` | Checks all character refs, storyboard frames, and Flow clips on disk; syncs shot statuses & `project.json`. / 盘点角色图、分镜图与视频片段完整度并同步项目状态。 | Stage 4, Stage 5, or resuming any project |
 | `extract_frame.py` | `<video>`, `<out_image>`, `--at <sec\|last>` | Extracts an exact frame (e.g., cover hook or previous shot's last frame for continuity). / 从视频抽取指定秒数或最后一帧（用于封面或镜头接续）。 | Stage 5 / Stage 6 |
 | `inspect_audio.py` | `<project_dir>` | Verifies every clip has a real non-silent native audio stream (`mean_volume`, `max_volume`, sample rate). / 检测全部 Flow 视频是否含有效立体声原生音轨。 | Stage 5 (once clips are saved) |
@@ -103,14 +106,14 @@ All scripts use Python 3.10+ standard library only (zero `pip install`) plus loc
 
 | Path inside `projects/<name>/` | Category / 分类 | Purpose & Lifecycle / 用途与维护说明 |
 | :--- | :--- | :--- |
-| `project.json` | Source Config / 核心配置 | Project settings (resolution, FPS, active modules `A1/A2` · `S1/S2` · `N1/N2`, optional BGM & BYO voiceover settings, subtitle styling, state machine). Edit here to tune global settings. |
+| `project.json` | Source Config / 核心配置 | Project settings (resolution, FPS, active modules `A1–A3` · `S1–S3` · `N1–N3`, optional BGM & BYO voiceover settings, subtitle styling, state machine). Edit here to tune global settings. |
 | `story.md` | Source Script / 原创剧本 | Full 5-beat story outline, symbolic props, and emotional arc. |
 | `character_bible.json` | Source Config / 角色档案 | Immutable character traits, outfits, age stages, and reference image paths (`characters/*`). |
 | `storyboard.json` | Source Script / 分镜主数据 | Single source of truth for all shots: prompts, durations, dialogue, bilingual subtitles, statuses, trim points. |
 | `quality_report.json` | State / 质检报告 | Machine- and human-verified status for all 5 QC gates (`script`, `images`, `videos`, `subtitles`, `final_cut`). |
 | `storyboard.html` | Auto-Generated / 可视化工作台 | Standalone local browser workbench (rebuilt anytime via `render_storyboard.py`). |
 | `storyboard.md` | Auto-Generated / 文本分镜表 | Readable Markdown summary of the storyboard (rebuilt via `render_storyboard.py`). |
-| `prompts/` | Auto-Generated / 纯文本提示词 | Per-shot `shot_XX_image.txt`, `shot_XX_video.txt`, `bgm_score.txt`, plus (for `N2`) `narration_script.txt` and machine-readable `narration_manifest.json` (rebuilt via `render_storyboard.py`). |
+| `prompts/` | Auto-Generated / 纯文本提示词 | Per-shot `shot_XX_image.txt`, `shot_XX_video.txt`, `bgm_score.txt`, plus `narration_script.txt`/`narration_manifest.json` (`N2`) or `dialogue_script.txt`/`dialogue_manifest.json` (`N3`) (rebuilt via `render_storyboard.py`). |
 | `characters/` | Generated Media / 角色定妆图 | Verified character reference portraits (`CHAR_*_ref.jpg`) generated via built-in `image-generator`. |
 | `frames/` | Generated Media / 分镜起始帧 | Verified 9:16 (or 16:9) storyboard starting frames (`shot_01.jpg`–`shot_XX.jpg`) for Google Flow. |
 | `clips/` | Generated Media / Flow 原声视频 | Downloaded Google Flow native audio-video clips (`shot_01.mp4`–`shot_XX.mp4`). |

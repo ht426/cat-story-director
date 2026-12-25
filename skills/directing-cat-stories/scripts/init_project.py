@@ -31,8 +31,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--duration", type=int, default=55, help="Target duration in seconds (default: 55)")
     p.add_argument("--aspect-ratio", choices=("9:16", "16:9"), default="9:16", help="Video aspect ratio: 9:16 (vertical) or 16:9 (horizontal)")
     p.add_argument("--fps", type=int, choices=(24, 30), default=30, help="Target frame rate: 30 (default) or 24 (cinema look)")
-    p.add_argument("--dialogue-mode", choices=("sparse", "silent", "narrated"), default=None, help="Dialogue strategy: sparse (1-2 key lines), silent (visual-only), or narrated (N2 off-screen narrator)")
-    p.add_argument("--dialogue-lang", choices=("zh-CN", "en"), default=None, help="Spoken dialogue or narration language (defaults to en for N2, zh-CN for N1)")
+    p.add_argument("--dialogue-mode", choices=("sparse", "silent", "narrated", "dialogue"), default=None, help="Dialogue strategy: sparse (N1), silent (visual-only), narrated (N2 off-screen narrator), or dialogue (N3 multi-character dialogue)")
+    p.add_argument("--dialogue-lang", choices=("zh-CN", "en"), default=None, help="Spoken dialogue or narration language (defaults to en for N2/N3, zh-CN for N1)")
     p.add_argument("--narration-source", choices=("flow_native", "voiceover_track"), default="flow_native", help="N2 narration audio source: flow_native (default zero-tool English) or voiceover_track (plug in custom recording/TTS)")
     p.add_argument("--subtitle-mode", choices=("bilingual", "zh", "en", "none"), default="bilingual", help="Subtitle output mode")
     p.add_argument("--subtitle-style", choices=("cinema", "warm_gold", "compact"), default="cinema", help="Subtitle visual preset")
@@ -93,8 +93,11 @@ def main(argv: list[str] | None = None) -> int:
         project_cfg["subtitles"]["margin_v"] = 260
     project_cfg["video"]["fps"] = args.fps
     project_cfg["video"]["target_duration_seconds"] = args.duration
-    dialogue_mode = args.dialogue_mode or ("narrated" if args.narrative == "N2" else "sparse")
-    dialogue_lang = args.dialogue_lang or ("en" if args.narrative == "N2" else "zh-CN")
+    default_dialogue_mode = (
+        "narrated" if args.narrative == "N2" else ("dialogue" if args.narrative == "N3" else "sparse")
+    )
+    dialogue_mode = args.dialogue_mode or default_dialogue_mode
+    dialogue_lang = args.dialogue_lang or ("en" if args.narrative in ("N2", "N3") else "zh-CN")
     narration_source = args.narration_source or "flow_native"
     project_cfg["audio"]["dialogue_mode"] = dialogue_mode
     project_cfg["audio"]["dialogue_lang"] = dialogue_lang
@@ -120,11 +123,11 @@ def main(argv: list[str] | None = None) -> int:
 
     story_path = project_dir / "story.md"
     if args.force or not story_path.exists():
-        beat_arc = (
-            "Hook -> Setup -> Escalation -> Chaos -> Punchline"
-            if args.story == "S2"
-            else "Hook -> Conflict -> Struggle -> Twist -> Payoff"
-        )
+        beat_arc_map = {
+            "S2": "Hook -> Setup -> Escalation -> Chaos -> Punchline",
+            "S3": "Hook -> Pressure -> Humiliation -> Turnaround -> Triumph",
+        }
+        beat_arc = beat_arc_map.get(args.story, "Hook -> Conflict -> Struggle -> Twist -> Payoff")
         story_path.write_text(
             f"# {args.project_name}\n\n"
             f"- **Visual Style**: {args.style} ({resolved['style']['name']})\n"

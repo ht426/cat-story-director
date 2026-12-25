@@ -149,6 +149,102 @@ def _build_narration_manifest(cfg: dict, sb_doc: dict) -> dict:
     }
 
 
+def _build_dialogue_script_text(cfg: dict, chars: list[dict], sb_doc: dict) -> str:
+    shots = sb_doc.get("shots", [])
+    char_map = {str(c.get("character_id")): c for c in chars if c.get("character_id")}
+    lines = [
+        f"# Dialogue Script — {sb_doc.get('title_zh') or cfg.get('project_name')} / {sb_doc.get('title_en') or ''}",
+        f"Voice Source: {cfg.get('audio', {}).get('narration_source') or 'flow_native'}",
+        "",
+        "## Cast Voice Bible",
+    ]
+    for c in chars:
+        cid = c.get("character_id", "")
+        vp = str(c.get("voice_profile") or "Distinct natural animated character voice").strip()
+        lines.append(f"- {cid} ({c.get('name_zh', '')} / {c.get('name', '')}): {vp}")
+    lines.append("")
+    lines.append("## Per-Shot Spoken Lines")
+    for sh in shots:
+        sid = sh.get("shot_id", "")
+        dlg = sh.get("dialogue")
+        if isinstance(dlg, dict):
+            spk = str(dlg.get("speaker_id") or "").strip()
+            spk_name = char_map.get(spk, {}).get("name") or spk or "Speaker"
+            txt = str(dlg.get("line") or dlg.get("text") or "").strip()
+            timing = str(dlg.get("timing") or "0.4s - 4.4s").strip()
+            if txt:
+                lines.append(f"[{sid} | {spk_name} ({spk}) | {timing}] \"{txt}\"")
+            else:
+                lines.append(f"[{sid} | silent visual reaction]")
+        elif isinstance(dlg, str) and dlg.strip():
+            lines.append(f"[{sid}] \"{dlg.strip()}\"")
+        else:
+            lines.append(f"[{sid} | silent visual reaction]")
+    return "\n".join(lines)
+
+
+def _build_dialogue_manifest(cfg: dict, chars: list[dict], sb_doc: dict) -> dict:
+    shots = sb_doc.get("shots", [])
+    audio_cfg = cfg.get("audio", {})
+    default_lang = str(audio_cfg.get("dialogue_lang") or "en")
+    char_map = {str(c.get("character_id")): c for c in chars if c.get("character_id")}
+    cast_voices = {
+        str(c.get("character_id")): {
+            "name": c.get("name", ""),
+            "name_zh": c.get("name_zh", ""),
+            "voice_profile": str(c.get("voice_profile") or "").strip(),
+        }
+        for c in chars
+        if c.get("character_id")
+    }
+    manifest_shots = []
+    for sh in shots:
+        sid = str(sh.get("shot_id") or "")
+        est_dur = float(sh.get("estimated_duration_sec") or 6.0)
+        start_off = float(sh.get("narration_start_offset_sec") if sh.get("narration_start_offset_sec") is not None else 0.4)
+        dlg = sh.get("dialogue")
+        if isinstance(dlg, dict):
+            spk = str(dlg.get("speaker_id") or "").strip()
+            txt = str(dlg.get("line") or dlg.get("text") or "").strip()
+            lang = str(dlg.get("language") or default_lang)
+            timing = str(dlg.get("timing") or "0.4s - 4.4s").strip()
+            vp = str(dlg.get("voice_profile") or char_map.get(spk, {}).get("voice_profile") or "").strip()
+        elif isinstance(dlg, str):
+            spk = ""
+            txt = dlg.strip()
+            lang = default_lang
+            timing = "0.4s - 4.4s"
+            vp = ""
+        else:
+            spk = ""
+            txt = ""
+            lang = default_lang
+            timing = ""
+            vp = ""
+        manifest_shots.append(
+            {
+                "shot_id": sid,
+                "speaker_id": spk,
+                "speaker_name": char_map.get(spk, {}).get("name", "") if spk else "",
+                "voice_profile": vp,
+                "language": lang,
+                "line": txt,
+                "timing": timing,
+                "start_offset_sec": start_off,
+                "max_duration_sec": round(max(1.0, est_dur - start_off - 0.3), 2),
+                "output_path": f"audio/vo_{sid}.wav",
+            }
+        )
+    return {
+        "project_name": cfg.get("project_name"),
+        "narrative_mode_id": str(cfg.get("narrative_mode_id") or "N3"),
+        "default_language": default_lang,
+        "voice_source": str(audio_cfg.get("narration_source") or "flow_native"),
+        "cast_voices": cast_voices,
+        "shots": manifest_shots,
+    }
+
+
 def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
     custom = str(cfg.get("audio", {}).get("bgm_prompt") or "").strip()
     if custom:
@@ -157,6 +253,16 @@ def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
     title = sb_doc.get("title_en") or sb_doc.get("title_zh") or cfg.get("project_name") or "cat short drama"
     story_id = str(cfg.get("story_type_id") or "S1")
     style_id = str(cfg.get("style_id") or "A1")
+    if story_id == "S3" or style_id == "A3":
+        return (
+            f"Create a {max(dur, 60)}-second strictly instrumental warm cozy storybook lo-fi jazz and chamber acoustic score "
+            f"(NO vocals, NO lyrics, NO singing) for the {dur}-second hand-painted workplace cat short '{title}'. "
+            "Instrumentation: warm felt upright piano, mellow fingerpicked acoustic guitar, soft Rhodes electric piano chords, "
+            "gentle brushed snare rhythm, and warm upright bass at 88 BPM. "
+            "Emotional arc: start with crisp confident golden-hour evening groove, tighten slightly with playful walking bass tension during the office conflict, "
+            "and bloom into an uplifting, breezy sunlit major-key turnaround and warm triumphant resolution. "
+            "Clean transparent midrange mix leaving generous space for spoken character dialogue."
+        )
     if story_id == "S2":
         vibe = "whimsical handcrafted stop-motion comedy" if style_id == "A2" else "playful comedic"
         return (
@@ -307,6 +413,31 @@ def _render_html(
         narration_nav_html = ""
         narration_section_html = ""
 
+    has_dialogue_mode = str(cfg.get("narrative_mode_id") or "") == "N3"
+    if has_dialogue_mode:
+        dlg_src = str(cfg.get("audio", {}).get("narration_source") or "flow_native")
+        dlg_script_text = _build_dialogue_script_text(cfg, chars, sb_doc)
+        dialogue_nav_html = '<a href="#dialogue">对白脚本</a>'
+        dialogue_section_html = f"""
+  <details id="dialogue" class="accordion">
+    <summary><span>N3 多角色对白脚本与配音台（Dialogue Workbench）</span><span class="chip subtle">N3 模式 · {_esc(dlg_src)}</span></summary>
+    <div class="accordion-body">
+      <div class="steps-grid" style="margin-bottom:12px;">
+        <div class="step-item"><span class="step-num">1</span><strong>默认英文多角色原生对白（flow_native · 1 镜 1 人正反打）</strong>：每个镜头锁定 1 位主说话角色（6–10 词精炼英文短台词 + 角色专属声线描述 + 严禁自带配乐），保证口型与角色音色分离清晰。</div>
+        <div class="step-item"><span class="step-num">2</span><strong>多角色自定义配音接入（voiceover_track · BYO Multi-Voice）</strong>：读取 <code>prompts/dialogue_manifest.json</code>（含每位角色 <code>speaker_id</code> 与声线档案），用任意配音工具/真人录制按镜导出 <code>audio/vo_shot_XX.wav|.mp3</code>，运行 <code>export_project.py --mute-clip-audio</code> 即可自动对齐并混音。</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--muted);">已同步写入 <code>prompts/dialogue_script.txt</code> 与 <code>prompts/dialogue_manifest.json</code></span>
+        <button class="btn primary" style="padding:7px 14px;font-size:12px;" onclick="copyText('dialogue-script-text', this)">Copy Dialogue Script</button>
+      </div>
+      <pre class="prompt-pre" id="dialogue-script-text">{_esc(dlg_script_text)}</pre>
+    </div>
+  </details>
+"""
+    else:
+        dialogue_nav_html = ""
+        dialogue_section_html = ""
+
     # Character Cards (vertical 3:4 portrait framing with top focus so cat ears & eyes are never cropped)
     char_cards_html: list[str] = []
     for ch in chars:
@@ -347,6 +478,7 @@ def _render_html(
                 <div class="char-age">{_esc(ch.get("age_stage", ""))}</div>
                 <p class="meta-line"><span>毛色</span>{_esc(ch.get("fur_color", ""))}</p>
                 <p class="meta-line"><span>服装</span>{_esc(ch.get("outfit", ""))}</p>
+                {(f'<p class="meta-line"><span>声线</span>{_esc(ch.get("voice_profile", ""))}</p>') if ch.get("voice_profile") else ""}
                 <details class="traits-box">
                   <summary>不可变视觉特征 · Immutable Traits ({len(ch.get("immutable_traits", []))})</summary>
                   <ul>{traits}</ul>
@@ -476,6 +608,7 @@ def _render_html(
                     <div><strong>动作 Action：</strong>{_esc(sh.get("action", ""))}</div>
                     <div><strong>原生音频 Audio：</strong>{_esc(sh.get("audio_direction", ""))}</div>
                     {(f'<div><strong>旁白 Narration：</strong>{_esc(sh["narration"].get("text", "") if isinstance(sh.get("narration"), dict) else sh.get("narration", ""))}</div>') if sh.get("narration") else ""}
+                    {(f'<div><strong>对白 Dialogue：</strong>{_esc((sh["dialogue"].get("speaker_id", "") + ": " + (sh["dialogue"].get("line") or sh["dialogue"].get("text") or "")) if isinstance(sh.get("dialogue"), dict) else sh.get("dialogue", ""))}</div>') if sh.get("dialogue") else ""}
                     <div><strong>承接上镜：</strong>{_esc(sh.get("prev_shot_end_state", ""))}</div>
                     <div><strong>衔接下镜：</strong>{_esc(sh.get("next_shot_continuity", ""))}</div>
                   </div>
@@ -643,6 +776,10 @@ def _render_html(
   .chip.beat-escalation {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
   .chip.beat-chaos {{ background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.42); color: #fecaca; }}
   .chip.beat-punchline {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
+  .chip.beat-pressure {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
+  .chip.beat-humiliation, .chip.beat-crisis {{ background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.42); color: #fecaca; }}
+  .chip.beat-turnaround {{ background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.42); color: #e9d5ff; }}
+  .chip.beat-triumph {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
   .chip.st-image_approved, .chip.st-video_approved, .chip.st-completed {{
     background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #bbf7d0;
   }}
@@ -1000,6 +1137,7 @@ def _render_html(
       <a href="#guide">Flow 操作步骤</a>
       <a href="#bgm">配乐 BGM</a>
       {narration_nav_html}
+      {dialogue_nav_html}
       <a href="#story">完整剧本</a>
       <a href="#characters">角色档案 ({len(chars)})</a>
       <a href="#storyboard">分镜板 ({total_shots})</a>
@@ -1073,6 +1211,7 @@ def _render_html(
     </div>
   </details>
 {narration_section_html}
+{dialogue_section_html}
   <details id="story" class="accordion">
     <summary><span>完整故事剧本（story.md）</span><span class="hint">点击展开 / 收起</span></summary>
     <div class="accordion-body">
@@ -1198,6 +1337,12 @@ def main(argv: list[str] | None = None) -> int:
     if has_narr:
         (prompts_dir / "narration_script.txt").write_text(_build_narration_script_text(cfg, sb_doc) + "\n", encoding="utf-8")
         save_json(prompts_dir / "narration_manifest.json", _build_narration_manifest(cfg, sb_doc))
+
+    has_dlg = str(cfg.get("narrative_mode_id") or "") == "N3"
+    if has_dlg:
+        chars_list = chars_doc.get("characters", [])
+        (prompts_dir / "dialogue_script.txt").write_text(_build_dialogue_script_text(cfg, chars_list, sb_doc) + "\n", encoding="utf-8")
+        save_json(prompts_dir / "dialogue_manifest.json", _build_dialogue_manifest(cfg, chars_list, sb_doc))
 
     md_path = project_dir / "storyboard.md"
     md_path.write_text(_render_markdown(cfg, story_text, chars_doc.get("characters", []), sb_doc.get("shots", [])), encoding="utf-8")

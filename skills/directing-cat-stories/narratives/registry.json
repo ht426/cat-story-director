@@ -20,6 +20,15 @@
       "path": "N2-narrated-story",
       "status": "implemented",
       "entry_doc": "NARRATIVE.md"
+    },
+    {
+      "id": "N3",
+      "name": "Dialogue Story",
+      "name_zh": "角色对白叙事",
+      "version": "0.3.0",
+      "path": "N3-dialogue-story",
+      "status": "implemented",
+      "entry_doc": "NARRATIVE.md"
     }
   ]
 }
