@@ -97,7 +97,7 @@
       <sub><b>Verified V0.3 Premiere Cut (16:9 · 24 FPS · 5.45s Loop)</b><br/><i>The Intern Who Logged Off at Six</i></sub>
     </td>
     <td valign="top">
-      <h3>Verified V0.3 End-to-End Production Report (`16:9` Widescreen Cinema)</h3>
+      <h3>Verified V0.3 End-to-End Production Report (<code>16:9</code> Widescreen Cinema)</h3>
       <p>Third verified short film showcasing V0.3's hand-painted watercolor style, relatable workplace anti-overtime reversal, and 3-character English shot-reverse-shot dialogue in <code>16:9</code> <code>24 FPS</code> cinema format. Reproducible configs live in <a href="examples/logged-off-at-six/"><code>examples/logged-off-at-six/</code></a>:</p>
       <ul>
         <li><b>Modules Loaded</b>: <code>A3</code> Cozy Illustration + <code>S3</code> Workplace Story + <code>N3</code> Dialogue Story (English multi-character default)</li>
