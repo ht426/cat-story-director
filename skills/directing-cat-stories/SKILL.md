@@ -15,22 +15,25 @@ description: >-
 
 Produce end-to-end 9:16 vertical AI cat short dramas for TikTok, YouTube Shorts, and Instagram Reels using Google Antigravity's built-in image generator, Google Flow native audio-video generation, zero-dependency Python 3.10+ scripts, and FFmpeg.
 
-## Available Modules & Default Configuration (V0.3)
+## Available Modules & Default Configuration (V0.4)
 
-Three orthogonal creative libraries are resolved dynamically from `registry.json` and can be freely cross-combined (`3 × 3 × 3 = 27` combinations):
+Three orthogonal creative libraries are resolved dynamically from `registry.json` and can be freely cross-combined (`4 × 4 × 4 = 64` combinations):
 
 - **Visual Styles** ([styles/registry.json](./styles/registry.json)):
   - `A1` — Cinematic Photorealistic Cats (`电影级超写实拟人猫咪`, default)
   - `A2` — Clay Animation (`手工定格黏土动画`, stop-motion plasticine & miniature dioramas)
   - `A3` — Cozy Illustration (`治愈系手绘绘本`, warm watercolor & gouache hand-painted storybook animation)
+  - `A4` — Pixel Art (`复古 16-bit 像素动画`, crisp SNES/indie 16-bit pixel diorama cinema)
 - **Story Types** ([stories/registry.json](./stories/registry.json)):
   - `S1` — Family Drama & Emotional Twist (`家庭情感与反转`, default)
   - `S2` — Comedy & Daily Antics (`搞笑日常`, high-contrast visual gags & punchlines)
   - `S3` — Workplace Story (`职场故事`, relatable office dignity, hustle-culture tension & satisfying reversals)
+  - `S4` — Holiday Special (`节日限定故事`, heartwarming seasonal/holiday twists & cozy homecoming arcs)
 - **Narrative Modes** ([narratives/registry.json](./narratives/registry.json)):
   - `N1` — Visual-First Storytelling (`弱对白视觉叙事`, default)
   - `N2` — Narrated Storytelling (`旁白解说叙事`, continuous off-screen narrator via `flow_native` or 3-stem `voiceover_track`)
   - `N3` — Dialogue Story (`角色对白叙事`, multi-character shot-reverse-shot English dialogue with per-character voice profiles + BYO multi-voice `prompts/dialogue_manifest.json`)
+  - `N4` — Hybrid Story (`混合叙事`, off-screen English narrator framing + character spoken English dialogue climax, 1 voice role per shot + BYO multi-role `prompts/hybrid_voice_manifest.json`)
 - **Video Format**: `9:16`, `1080x1920`, `30 FPS`, `35–60 seconds`, `6–10 shots` (also supports `16:9` widescreen `1920x1080` and `24 FPS`)
 - **Audio**: Google Flow native audio (`flow_native`, no mandatory third-party TTS/SFX/BGM APIs); `N2` additionally supports optional external narrator voiceover (`audio/narration.*` or per-shot `audio/vo_shot_XX.*`) mixed with attenuated foley; optional single full-length instrumental BGM (`audio/bgm.mp3`) mixed cleanly with fade-in/out & voice ducking
 - **Subtitles**: Bilingual Simplified Chinese (top) + English (bottom), exporting both `final_bilingual.mp4` and `final_clean.mp4`
@@ -52,9 +55,9 @@ See [docs/file-guide.md](../../docs/file-guide.md) for the complete file-by-file
 ## Modular Loading Protocol
 
 Before authoring creative files, resolve the active module folder paths dynamically via `registry.json`:
-- Visual Style: [styles/registry.json](./styles/registry.json) -> `styles/<active_style_path>/` (`A1-photorealistic`, `A2-clay-animation`, or `A3-cozy-illustration`)
-- Story Type: [stories/registry.json](./stories/registry.json) -> `stories/<active_story_path>/` (`S1-family-drama`, `S2-comedy-daily`, or `S3-workplace-story`)
-- Narrative Mode: [narratives/registry.json](./narratives/registry.json) -> `narratives/<active_narrative_path>/` (`N1-visual-first`, `N2-narrated-story`, or `N3-dialogue-story`)
+- Visual Style: [styles/registry.json](./styles/registry.json) -> `styles/<active_style_path>/` (`A1-photorealistic`, `A2-clay-animation`, `A3-cozy-illustration`, or `A4-pixel-art`)
+- Story Type: [stories/registry.json](./stories/registry.json) -> `stories/<active_story_path>/` (`S1-family-drama`, `S2-comedy-daily`, `S3-workplace-story`, or `S4-holiday-special`)
+- Narrative Mode: [narratives/registry.json](./narratives/registry.json) -> `narratives/<active_narrative_path>/` (`N1-visual-first`, `N2-narrated-story`, `N3-dialogue-story`, or `N4-hybrid-story`)
 
 Read reference guides **on demand** as you enter each stage:
 - [Workflow & State Machine](./references/workflow.md)
@@ -74,10 +77,10 @@ All stages support independent execution, breakpoint resumption, and single-shot
 
 ### Stage 1 — Brief Confirmation (Director Gate 1) & Project Initialization
 - **New project — Director Gate 1 (Brief, Module Selection & Dynamic Format Choices)**: Before writing the script, present a compact choice check (always marking recommended defaults first so users can accept in one reply or override anything):
-  1. **Creative modules (if not already stated)**: Visual Style (`A1` Photorealistic, `A2` Clay Animation, or `A3` Cozy Illustration), Story Type (`S1` Family Drama, `S2` Comedy & Daily Antics, or `S3` Workplace Story), Narrative Mode (`N1` Visual-First, `N2` Narrated Storytelling, or `N3` Dialogue Story),
+  1. **Creative modules (if not already stated)**: Visual Style (`A1` Photorealistic, `A2` Clay Animation, `A3` Cozy Illustration, or `A4` Pixel Art), Story Type (`S1` Family Drama, `S2` Comedy & Daily Antics, `S3` Workplace Story, or `S4` Holiday Special), Narrative Mode (`N1` Visual-First, `N2` Narrated Storytelling, `N3` Dialogue Story, or `N4` Hybrid Story),
   2. **Aspect ratio & FPS**: `9:16` vertical (`1080×1920`, recommended for TikTok / Shorts / Reels) vs `16:9` horizontal widescreen (`1920×1080`); frame rate `30 FPS` (recommended smooth social) vs `24 FPS` (cinema film look),
-  3. **Target duration & pacing**: `55–60s` (`8–10` shots, recommended for `S1` drama) / `42–50s` (`6–8` shots, recommended for `S2` comedy & `S3` workplace) / `30s` (`4–5` tight shots) / custom seconds,
-  4. **Dialogue / narration strategy**: for `N1`, `sparse` (`1–2` key lines in `zh-CN` or `en`) vs `silent`; for `N2`, `narrated` defaulting to **English (`en`) + `flow_native`** OR BYO `voiceover_track` (`prompts/narration_manifest.json`); for `N3`, `dialogue` defaulting to **English (`en`) + `flow_native`** (1 speaking character per shot, locked per-character `voice_profile` in `character_bible.json`) OR BYO multi-character dubbing (`prompts/dialogue_manifest.json` + per-shot `audio/vo_shot_XX.*` + `--mute-clip-audio`),
+  3. **Target duration & pacing**: `55–60s` (`8–10` shots, recommended for `S1` drama) / `42–50s` (`6–8` shots, recommended for `S2`–`S4`) / `30s` (`4–5` tight shots) / custom seconds,
+  4. **Dialogue / narration strategy**: `N1` (`sparse`/`silent`); `N2` (English narrator + `prompts/narration_manifest.json`); `N3` (multi-character English dialogue + `prompts/dialogue_manifest.json`); `N4` (**Hybrid English narrator + character dialogue**, strictly 1 voice role per shot + BYO multi-role `prompts/hybrid_voice_manifest.json` + `--mute-clip-audio`),
   5. **Subtitle mode & style preset**: `bilingual` (default `zh+en`) / `zh` (Chinese only) / `en` (English only) / `none` (clean subtitle-free); style preset `cinema` (classic white + dark outline, default) / `warm_gold` (warm champagne gold) / `compact` (smaller clean type),
   6. **Optional BGM preference**: `pure Flow native audio` (default, ideal for adding trending platform music) vs `full-length instrumental BGM` (Lyria / local MP3 mixed with fade-in/out & voice ducking).
   Once confirmed, run [init_project.py](./scripts/init_project.py) with the chosen flags (`--style`, `--story`, `--narrative`, `--aspect-ratio`, `--fps`, `--duration`, `--dialogue-mode`, `--dialogue-lang`, `--narration-source`, `--subtitle-mode`, `--subtitle-style`, `--cut-style`, `--cover-mode`) and record `state.user_confirmed_brief = true`.

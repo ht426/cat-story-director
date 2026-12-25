@@ -29,6 +29,15 @@
       "path": "N3-dialogue-story",
       "status": "implemented",
       "entry_doc": "NARRATIVE.md"
+    },
+    {
+      "id": "N4",
+      "name": "Hybrid Story",
+      "name_zh": "混合叙事",
+      "version": "0.4.0",
+      "path": "N4-hybrid-story",
+      "status": "implemented",
+      "entry_doc": "NARRATIVE.md"
     }
   ]
 }

@@ -35,6 +35,17 @@
       "recommended_duration_sec": [40, 55],
       "recommended_shots": [6, 8],
       "entry_doc": "STORY.md"
+    },
+    {
+      "id": "S4",
+      "name": "Holiday Special",
+      "name_zh": "节日限定故事",
+      "version": "0.4.0",
+      "path": "S4-holiday-special",
+      "status": "implemented",
+      "recommended_duration_sec": [40, 55],
+      "recommended_shots": [6, 8],
+      "entry_doc": "STORY.md"
     }
   ]
 }

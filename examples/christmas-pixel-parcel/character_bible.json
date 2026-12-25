@@ -1,0 +1,68 @@
+{
+  "project_name": "christmas-pixel-parcel",
+  "style_id": "A4",
+  "characters": [
+    {
+      "character_id": "CHAR_KITTEN_PIP",
+      "linked_character_id": null,
+      "name": "Kitten Pip",
+      "name_zh": "小橘猫皮普",
+      "breed": "Tiny orange-and-white tabby kitten (16-bit pixel art)",
+      "age_stage": "Young kitten (~6 months old)",
+      "gender": "Male",
+      "family_role": "Kind-hearted stray kitten",
+      "fur_color": "Warm bright ginger-orange pixel fur with crisp white muzzle, white chest bib, white belly, and tiny white pixel paws",
+      "tabby_pattern": "Three crisp dark-terracotta pixel tabby stripes on forehead and curved orange tail",
+      "facial_features": "Oversized gleaming hazel-amber pixel eyes with crisp 2-pixel white catchlights, tiny pink pixel nose, innocent wide-eyed expression",
+      "eye_color": "Warm gleaming hazel-amber",
+      "ear_shape": "Oversized pointed orange pixel ears lightly dusted with white snow pixels",
+      "body_proportions": "Small compact upright 16-bit pixel storybook kitten (3.0 heads tall), tiny rounded pixel mitten paws (no human fingers)",
+      "outfit": "Slightly oversized cozy faded crimson-red knitted pixel scarf wrapped twice around his neck with fringed ends",
+      "accessories": "Small wrapped kraft-brown paper parcel tied neatly with a thin red pixel ribbon (containing a gleaming golden brass shop key)",
+      "personality": "Shy, honest, tender-hearted, brave in the cold",
+      "voice_profile": "Soft, sweet, earnest young childlike English voice, gentle trembling warmth",
+      "signature_gestures": "Clutching the small parcel close to his chest, lifting both tiny paws shyly upward",
+      "immutable_traits": [
+        "Crisp 16-bit retro pixel art with sharp uniform square pixels and hand-dithered shading",
+        "Tiny bright orange-and-white tabby kitten with white muzzle, chest bib, and paws",
+        "Slightly oversized faded crimson-red knitted pixel scarf",
+        "Oversized expressive gleaming pixel eyes with crisp white catchlights",
+        "No game UI, no HUD, no dialogue boxes, no human fingers"
+      ],
+      "reference_images": [
+        "characters/CHAR_KITTEN_PIP_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_BAKER_ARTHUR",
+      "linked_character_id": null,
+      "name": "Baker Arthur",
+      "name_zh": "老黑猫店主亚瑟",
+      "breed": "Older sleek tuxedo-black shorthair baker cat (16-bit pixel art)",
+      "age_stage": "Late 50s (elderly bakery owner)",
+      "gender": "Male",
+      "family_role": "Corner Bakery Owner",
+      "fur_color": "Deep charcoal-black pixel coat with crisp white muzzle, white chest patch, white paw tips, and gentle silver-white pixel whiskers and eyebrow tufts",
+      "tabby_pattern": "Solid sleek tuxedo-black coat with subtle midnight-blue pixel dithering highlights",
+      "facial_features": "Wise narrow-to-warm golden-amber pixel eyes, bushy silver pixel brows, faint silver whiskers, gruff-yet-kind demeanor",
+      "eye_color": "Warm golden-amber",
+      "ear_shape": "Tall sturdy black pixel cat ears peeking beneath a knit woolen beanie",
+      "body_proportions": "Tall slightly broad-shouldered upright 16-bit pixel anthropomorphic cat (3.8 heads tall), compact black-and-white pixel mitten paws (no human fingers)",
+      "outfit": "Thick chunky cream cable-knit pixel sweater under a flour-dusted dark forest-green canvas bakery apron, paired with a folded dark navy woolen pixel beanie",
+      "accessories": "Dark navy woolen beanie and small brass pocket watch chain on apron",
+      "personality": "Weary and guarded at first, deeply generous and tender-hearted once touched",
+      "voice_profile": "Warm, deep older British male voice, stern-turned-tender comforting tone",
+      "signature_gestures": "Adjusting his forest-green apron, tilting head gently down toward Pip, holding warm mugs carefully",
+      "immutable_traits": [
+        "Crisp 16-bit retro pixel art with sharp uniform square pixels and hand-dithered shading",
+        "Older tuxedo-black cat with crisp white muzzle, silver pixel whiskers, and golden-amber eyes",
+        "Dark navy woolen beanie with tall black cat ears peeking out",
+        "Thick cream knit sweater under dark forest-green bakery apron",
+        "No game UI, no HUD, no dialogue boxes, no human fingers"
+      ],
+      "reference_images": [
+        "characters/CHAR_BAKER_ARTHUR_ref.jpg"
+      ]
+    }
+  ]
+}

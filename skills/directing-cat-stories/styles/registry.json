@@ -10,8 +10,8 @@
       "version": "0.1.0",
       "path": "A1-photorealistic",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3"],
-      "compatible_narratives": ["N1", "N2", "N3"],
+      "compatible_stories": ["S1", "S2", "S3", "S4"],
+      "compatible_narratives": ["N1", "N2", "N3", "N4"],
       "entry_doc": "STYLE.md"
     },
     {
@@ -21,8 +21,8 @@
       "version": "0.2.0",
       "path": "A2-clay-animation",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3"],
-      "compatible_narratives": ["N1", "N2", "N3"],
+      "compatible_stories": ["S1", "S2", "S3", "S4"],
+      "compatible_narratives": ["N1", "N2", "N3", "N4"],
       "entry_doc": "STYLE.md"
     },
     {
@@ -32,8 +32,19 @@
       "version": "0.3.0",
       "path": "A3-cozy-illustration",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3"],
-      "compatible_narratives": ["N1", "N2", "N3"],
+      "compatible_stories": ["S1", "S2", "S3", "S4"],
+      "compatible_narratives": ["N1", "N2", "N3", "N4"],
+      "entry_doc": "STYLE.md"
+    },
+    {
+      "id": "A4",
+      "name": "Pixel Art",
+      "name_zh": "复古 16-bit 像素动画",
+      "version": "0.4.0",
+      "path": "A4-pixel-art",
+      "status": "implemented",
+      "compatible_stories": ["S1", "S2", "S3", "S4"],
+      "compatible_narratives": ["N1", "N2", "N3", "N4"],
       "entry_doc": "STYLE.md"
     }
   ]

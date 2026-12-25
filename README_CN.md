@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
-  <img src="https://img.shields.io/badge/V0.3-A1--A3%20%C2%B7%20S1--S3%20%C2%B7%20N1--N3-a78bfa.svg?style=flat-square" alt="V0.3 Modules"/>
-  <img src="https://img.shields.io/badge/Tests-9%2F9%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/V0.4-A1--A4%20%C2%B7%20S1--S4%20%C2%B7%20N1--N4-a78bfa.svg?style=flat-square" alt="V0.4 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-10%2F10%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 **Cat Story Director**（`directing-cat-stories`）把你的一个主题或故事创意，直接拍成一条可直接发 TikTok、YouTube Shorts、Instagram Reels、抖音与视频号的完整 AI 猫咪短剧（默认 `9:16` 竖屏 `1080×1920`，支持 `16:9` 横屏宽银幕 `1920×1080` 与 `24/30 FPS`）。
 
-**零额外 API Key · 零 `pip install` · 3 道交互式导演确认关卡 · 三维自由混搭（`3×3×3 = 27` 种组合）· Flow 原生音效 / 英文旁白 / 多角色英文对白 / 自由接入外部配音 · `9:16` & `16:9 @ 24/30 FPS` · 可选全片配乐 · 中英双语电影字幕一键导出。**
+**零额外 API Key · 零 `pip install` · 3 道交互式导演确认关卡 · 三维自由混搭（`4×4×4 = 64` 种组合）· Flow 原生音效 / 英文旁白 / 多角色对白 / 混合叙事 / 自由接入外部配音 · `9:16` & `16:9 @ 24/30 FPS` · 可选全片配乐 · 中英双语电影字幕一键导出。**
 
 ---
 
@@ -117,16 +117,46 @@
 </p>
 <p align="center"><sub>上排：3 张 Nano Banana 水彩定妆参考图（实习生小咪 · 帕西总监 · 克拉拉总裁） ｜ 下排：V0.3 真实 <code>16:9 @ 24 FPS</code> 成片帧与烧录的中英文双语字幕</sub></p>
 
-### 风格与模块画廊（V0.3 · 支持 `3 × 3 × 3 = 27` 种自由混搭）
+---
 
-> 本项目坚持**“每上线一个新模块，实测跑通一条真实短剧再点亮一张卡片”**，不提前画饼剧透。三大维度彼此完全解耦，`A1`–`A3`、`S1`–`S3`、`N1`–`N3` 可自由交叉组合为 **27 种可用玩法**（例如 `A3 + S1 + N1` 手绘催泪家庭剧，或 `A2 + S3 + N3` 黏土职场对白剧）。
+<table>
+  <tr>
+    <td width="290" align="center" valign="top">
+      <img src="docs/demo_v04_preview.gif" alt="V0.4 复古 16-bit 像素圣诞短剧 5.4 秒预览动图" width="260" /><br/>
+      <sub><b>V0.4 实测成片节选（9:16 · 24 FPS · 5.4s 循环）</b><br/>《雪夜最后一个圣诞包裹》</sub>
+    </td>
+    <td valign="top">
+      <h3>V0.4 真实成片实测数据（复古 16-bit 像素 + 圣诞限定 + 旁白与对白混合叙事）</h3>
+      <p>第四条全链路实测短剧，验证 V0.4 新增的 16-bit 复古像素风、圣诞温情反转题材与“温情旁白 + 角色对白”混合叙事，复现剧本与分镜见 <a href="examples/christmas-pixel-parcel/"><code>examples/christmas-pixel-parcel/</code></a>：</p>
+      <ul>
+        <li><b>加载组合</b>：<code>A4</code> 复古 16-bit 像素动画 + <code>S4</code> 节日限定故事（圣诞节） + <code>N4</code> 混合叙事（开场/结尾英文旁白 + 高潮角色英文对白）</li>
+        <li><b>16-bit 像素角色与分镜</b>：内置 Nano Banana 生成 2 张 SNES 级像素定妆图（小橘猫皮普 · 老黑猫店主亚瑟）+ 7 张 <code>9:16</code> 圣诞雪夜像素帧（<code>shot_01</code> 门外守候与 <code>shot_07</code> 窗内碰杯同款面包房首尾呼应）</li>
+        <li><b>英文混合叙事音视频</b>：Google Flow <code>Veo 3.1 - Lite</code>（<code>9:16</code> · <code>720p</code> · <code>6s</code> · <code>x1</code>）一次跑通全部 7 条 48kHz 立体声片段（<b>累计消耗 35 Flow 点数</b>，7/7 首遍零报错，实听 100% 逐词贴合字幕，旁白/老店主/小橘猫三声部清晰分离且像素格无平滑飘移）</li>
+        <li><b>圣诞八音盒纯器乐配乐</b>：Google Lyria <code>60.1s</code> 纯器乐配乐（<i>The Unopened Gift</i>），经 <code>compose_video.py</code> 自动响度平衡与人声闪避混音（实测 <code>-19.8 dB</code> 均值 / <code>-1.1 dB</code> 峰值无破音）</li>
+        <li><b>最终交付</b>：<code>42.1 秒</code> <code>1080×1920 @ 24 FPS</code> 双语字幕成片 + 无字幕纯净母带 + 独立 SRT/ASS + 封面图 + 发布文案包 + 离线 HTML 工作台（含多声部自定义配音清单 <code>prompts/hybrid_voice_manifest.json</code>）</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### V0.4 复古 16-bit 像素一致性 & 混合叙事双语字幕展示墙
+
+<p align="center">
+  <img src="docs/demo_v04_showcase.jpg" alt="V0.4 16-bit 像素角色定妆与双语字幕成片展示墙" width="100%" />
+</p>
+<p align="center"><sub>上排：2 张 Nano Banana 16-bit 像素定妆图（小橘猫皮普 · 老黑猫亚瑟）+ 2 张像素分镜帧 ｜ 下排：V0.4 真实成片帧与烧录的中英文双语字幕</sub></p>
+
+### 风格与模块画廊（V0.4 · 支持 `4 × 4 × 4 = 64` 种自由混搭）
+
+> 本项目坚持**“每上线一个新模块，实测跑通一条真实短剧再点亮一张卡片”**，不提前画饼剧透。三大维度彼此完全解耦，`A1`–`A4`、`S1`–`S4`、`N1`–`N4` 可自由交叉组合为 **64 种可用玩法**（例如 `A4 + S3 + N3` 像素职场对白，或 `A3 + S4 + N4` 手绘节日温情剧）。
 
 | 模块组合 | 视觉风格 | 故事类型 | 叙事方式 | 状态 | 实测案例 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **`A1 + S1 + N1`** | `A1` 电影级超写实拟人猫咪 | `S1` 家庭情感与反转 | `N1` 弱对白视觉叙事 | **V0.1 已验证** | [examples/he-left-his-family/](examples/he-left-his-family/) |
 | **`A2 + S2 + N2`** | `A2` 手工定格黏土动画 | `S2` 搞笑日常 | `N2` 旁白解说叙事（默认英文 + 自由接配音） | **V0.2 已验证** | [examples/chef-orange-noodles/](examples/chef-orange-noodles/) |
 | **`A3 + S3 + N3`** | `A3` 治愈系手绘绘本 | `S3` 职场故事 | `N3` 角色对白叙事（多角色英文 + BYO 多声线配音） | **V0.3 已验证** | [examples/logged-off-at-six/](examples/logged-off-at-six/) |
-| *交叉混搭组合* | `A1` / `A2` / `A3` | `S1` / `S2` / `S3` | `N1` / `N2` / `N3` | **已支持（27 种组合）** | 立项第 1 关自由指定 |
+| **`A4 + S4 + N4`** | `A4` 复古 16-bit 像素动画 | `S4` 节日限定故事（圣诞节） | `N4` 混合叙事（旁白 + 对白 + BYO 多声部配音） | **V0.4 已验证** | [examples/christmas-pixel-parcel/](examples/christmas-pixel-parcel/) |
+| *交叉混搭组合* | `A1` / `A2` / `A3` / `A4` | `S1` / `S2` / `S3` / `S4` | `N1` / `N2` / `N3` / `N4` | **已支持（64 种组合）** | 立项第 1 关自由指定 |
 | *后续新模块* | *通过 `styles/registry.json` 扩展* | *通过 `stories/registry.json` 扩展* | *通过 `narratives/registry.json` 扩展* | *随版本陆续点亮* | *每发布一个新增真实预览* |
 
 ---
@@ -162,7 +192,10 @@ git clone https://github.com/ht426/cat-story-director.git
 # 4. 制作一条 V0.3 16:9 24 FPS 治愈系手绘绘本职场反内卷 + 多角色英文对白短片
 帮我用治愈系手绘绘本风格（A3）拍一条 16:9 横屏 24 FPS 的 42 秒职场故事（S3），配多角色英文对白（N3）：一只每天六点准时合电脑下班的实习猫，面对内卷总监的嘲讽从容反转。
 
-# 5. 断点续作 / 单镜头返工 / 0 成本改字幕 / 接入自己的配音音轨
+# 5. 制作一条 V0.4 复古 16-bit 像素风圣诞温情 + 英文旁白与对白混合叙事短剧
+帮我用复古 16-bit 像素动画（A4）拍一条 9:16 竖屏 24 FPS 的 42 秒圣诞温情故事（S4），用英文旁白加角色对白混合叙事（N4）：平安夜小橘猫冒雪归还冷面老黑猫面包房店主遗失的铜钥匙，最终被收留共度圣诞。
+
+# 6. 断点续作 / 单镜头返工 / 0 成本改字幕 / 接入自己的配音音轨
 继续上次没完成的猫咪短剧项目 / 只重新生成第 5 个镜头保持角色不变 / 把字幕改成仅中文暖金样式重新导出 / 把我自己配好的 audio/narration.mp3 或 audio/vo_shot_XX.wav 混进成片。
 ```
 
@@ -194,10 +227,10 @@ git clone https://github.com/ht426/cat-story-director.git
 
 | 确认关卡 | 可动态选择的项目 | 可选范围（推荐默认值在前） |
 | :--- | :--- | :--- |
-| **第 1 关：立项规格** | 风格 / 题材 / 叙事模块 | 视觉 `A1` 超写实 / `A2` 定格黏土 / `A3` 治愈手绘；题材 `S1` 家庭情感 / `S2` 搞笑日常 / `S3` 职场故事；叙事 `N1` 弱对白 / `N2` 旁白解说 / `N3` 角色对白（共 27 种组合） |
+| **第 1 关：立项规格** | 风格 / 题材 / 叙事模块 | 视觉 `A1`–`A4`（超写实/黏土/手绘/16-bit 像素）；题材 `S1`–`S4`（家庭/搞笑/职场/节日）；叙事 `N1`–`N4`（弱对白/旁白/对白/混合）— **共 64 种组合** |
 | **第 1 关：立项规格** | 画面比例 & 帧率 | `9:16` 竖屏（`1080×1920`） / `16:9` 横屏（`1920×1080`）；`30 FPS` / `24 FPS` 电影感 |
 | **第 1 关：立项规格** | 目标时长与节奏 | `55–60s`（8–10 镜） / `42–45s`（6–7 镜） / `30s`（4–5 镜） / 自定义秒数 |
-| **第 1 关：立项规格** | 对白与旁白配音方式 | `N1`：`sparse` / `silent`；`N2`：**默认英文旁白**（`flow_native`）或 BYO `voiceover_track`（`prompts/narration_manifest.json`）；`N3`：**默认多角色英文正反打对白**（1 镜 1 人 + 锁定角色声线）或 BYO 多角色自定义配音（`prompts/dialogue_manifest.json` + `audio/vo_shot_XX.*`） |
+| **第 1 关：立项规格** | 对白与旁白配音方式 | `N1`：`sparse`/`silent`；`N2`：英文旁白（`narration_manifest.json`）；`N3`：多角色英文对白（`dialogue_manifest.json`）；`N4`：**英文旁白+角色对白混合叙事**（每镜单声部 + BYO 多声部清单 `prompts/hybrid_voice_manifest.json`） |
 | **第 1 关：立项规格** | 字幕语种 & 视觉样式 | `bilingual` 中英双语 / `zh` 仅中文 / `en` 仅英文 / `none` 无字幕；样式预设 `cinema` 经典白 / `warm_gold` 暖金 / `compact` 精致小号 |
 | **第 1 关：立项规格** | 全片配乐 BGM 方案 | 纯 Flow 原生音效（发平台再套热门曲） / 加全片纯器乐 BGM（自动淡入淡出 + 对白压低） |
 | **第 2 关：剧本方向** | 情绪基调与反转走向 | 启动宽泛主题时提供 2–3 个不同反转/结局方向，拍板后定稿剧本与角色档案 |
@@ -216,15 +249,16 @@ cat-story-director/
 ├── examples/
 │   ├── he-left-his-family/             # V0.1 实测演示配置 (A1 + S1 + N1，9:16 30fps)
 │   ├── chef-orange-noodles/            # V0.2 实测演示配置 (A2 + S2 + N2，9:16 30fps)
-│   └── logged-off-at-six/              # V0.3 实测演示配置 (A3 + S3 + N3，16:9 24fps)
-├── tests/test_pipeline.py              # 9 项端到端自动化集成测试 (unittest)
+│   ├── logged-off-at-six/              # V0.3 实测演示配置 (A3 + S3 + N3，16:9 24fps)
+│   └── christmas-pixel-parcel/         # V0.4 实测演示配置 (A4 + S4 + N4，9:16 24fps)
+├── tests/test_pipeline.py              # 10 项端到端自动化集成测试 (unittest)
 ├── projects/<项目名>/                  # 本地生成工作区 (已入 .gitignore，不进 Git)
 └── skills/directing-cat-stories/       # 核心开源 Skill 目录
     ├── SKILL.md                        # 核心导演调度入口
     ├── references/                     # 10 份按需加载制作手册
-    ├── styles/                         # 视觉风格库 (A1-photorealistic/ · A2-clay-animation/ · A3-cozy-illustration/)
-    ├── stories/                        # 故事类型库 (S1-family-drama/ · S2-comedy-daily/ · S3-workplace-story/)
-    ├── narratives/                     # 叙事方式库 (N1-visual-first/ · N2-narrated-story/ · N3-dialogue-story/)
+    ├── styles/                         # 视觉风格库 (A1 · A2 · A3 · A4)
+    ├── stories/                        # 故事类型库 (S1 · S2 · S3 · S4)
+    ├── narratives/                     # 叙事方式库 (N1 · N2 · N3 · N4)
     ├── templates/                      # 项目/角色/分镜/字幕样式/视频提示词模板
     ├── assets/                         # 共享资产合规说明
     └── scripts/                        # 12 个零第三方依赖 Python + FFmpeg 自动化脚本
@@ -253,7 +287,7 @@ cat-story-director/
 3. **Google Flow 出原生音视频（+ 可选全片 BGM）**：
    - 打开 `projects/<项目名>/storyboard.html`，点击 **Copy Video Prompt** 粘贴到 [Google Flow](https://flow.google.com/)（选 `视频` · `帧` · `Veo 3.1 - Lite`），下载存入 `clips/<shot_id>.mp4`；
    - *(可选)* 在工作台顶部 **配乐 BGM** 卡片一键复制纯器乐 Prompt，用 Gemini（制作音乐 · 纯音乐）/ Flow Music / Suno 生成并保存至 `audio/bgm.mp3`；
-   - *(可选 · `N2`/`N3` 自由接入外部配音)* 打开工作台顶部的 **旁白配音（`N2`）** 或 **多角色对白配音（`N3`）** 卡片（或读取标准化清单 `prompts/narration_manifest.json` / `prompts/dialogue_manifest.json`），使用任意配音工具（ElevenLabs、Edge-TTS、CosyVoice、Fish Speech、Gemini TTS 或真人分角色录制）生成整条 `audio/narration.mp3` 或逐镜 `audio/vo_shot_01.wav`–`vo_shot_XX.wav` 放入 `audio/`，执行 `export_project.py` 即可自动完成「人声 + 自动衰减的 Flow 音效 + 自动闪避 BGM」三轨混音；若要覆盖 Flow 已有声音，加 `--mute-clip-audio` 即可。
+   - *(可选 · `N2`/`N3`/`N4` 自由接入外部配音)* 打开工作台顶部的 **旁白配音（`N2`）**、**多角色对白配音（`N3`）** 或 **混合配音（`N4`）** 卡片（或读取标准化清单 `prompts/narration_manifest.json` / `prompts/dialogue_manifest.json` / `prompts/hybrid_voice_manifest.json`），使用任意配音工具（ElevenLabs、Edge-TTS、CosyVoice、Fish Speech、Gemini TTS 或真人分声部录制）生成整条 `audio/narration.mp3` 或逐镜 `audio/vo_shot_01.wav`–`vo_shot_XX.wav` 放入 `audio/`，执行 `export_project.py` 即可自动完成「人声 + 自动衰减的 Flow 音效 + 自动闪避 BGM」三轨混音；若要覆盖 Flow 已有声音，加 `--mute-clip-audio` 即可。
 4. **一键合成与验收**：
 
 ```bash
@@ -266,7 +300,7 @@ python skills/directing-cat-stories/scripts/export_project.py projects/<项目�
 # 仅修改字幕文案/字号/暖金样式，基于 final_clean.mp4 秒级重烧（0 Flow 点数）
 python skills/directing-cat-stories/scripts/export_project.py projects/<项目名> --only-subtitles
 
-# 运行 9 项全链路自动化集成测试
+# 运行 10 项全链路自动化集成测试
 python -m unittest discover -s tests -v
 ```
 

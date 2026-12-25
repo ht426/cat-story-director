@@ -245,6 +245,116 @@ def _build_dialogue_manifest(cfg: dict, chars: list[dict], sb_doc: dict) -> dict
     }
 
 
+def _build_hybrid_voice_script_text(cfg: dict, chars: list[dict], sb_doc: dict) -> str:
+    shots = sb_doc.get("shots", [])
+    char_map = {str(c.get("character_id")): c for c in chars if c.get("character_id")}
+    narr_vp = str(cfg.get("audio", {}).get("narrator_voice_profile") or "").strip()
+    lines = [
+        f"# Hybrid Voice Script (Narrator + Dialogue) — {sb_doc.get('title_zh') or cfg.get('project_name')} / {sb_doc.get('title_en') or ''}",
+        f"Voice Source: {cfg.get('audio', {}).get('narration_source') or 'flow_native'}",
+        "",
+        "## Voice Bible",
+        f"- NARRATOR: {narr_vp or 'Warm nostalgic storybook narrator, gentle unhurried neutral English'}",
+    ]
+    for c in chars:
+        cid = c.get("character_id", "")
+        vp = str(c.get("voice_profile") or "Distinct natural character voice").strip()
+        lines.append(f"- {cid} ({c.get('name_zh', '')} / {c.get('name', '')}): {vp}")
+    lines.append("")
+    lines.append("## Per-Shot Voice Cue Sheet")
+    for sh in shots:
+        sid = sh.get("shot_id", "")
+        narr = sh.get("narration")
+        dlg = sh.get("dialogue")
+        narr_txt = str(narr.get("text") or "").strip() if isinstance(narr, dict) else (narr.strip() if isinstance(narr, str) else "")
+        dlg_txt = str(dlg.get("line") or dlg.get("text") or "").strip() if isinstance(dlg, dict) else (dlg.strip() if isinstance(dlg, str) else "")
+        if narr_txt:
+            timing = str(narr.get("timing") or "0.5s - 4.2s").strip() if isinstance(narr, dict) else "0.5s - 4.2s"
+            lines.append(f"[{sid} | NARRATOR | {timing}] \"{narr_txt}\"")
+        elif dlg_txt:
+            spk = str(dlg.get("speaker_id") or "").strip() if isinstance(dlg, dict) else ""
+            spk_name = char_map.get(spk, {}).get("name") or spk or "Character"
+            timing = str(dlg.get("timing") or "0.5s - 4.2s").strip() if isinstance(dlg, dict) else "0.5s - 4.2s"
+            lines.append(f"[{sid} | CHARACTER: {spk_name} ({spk}) | {timing}] \"{dlg_txt}\"")
+        else:
+            lines.append(f"[{sid} | SILENT VISUAL BEAT]")
+    return "\n".join(lines)
+
+
+def _build_hybrid_voice_manifest(cfg: dict, chars: list[dict], sb_doc: dict) -> dict:
+    shots = sb_doc.get("shots", [])
+    audio_cfg = cfg.get("audio", {})
+    default_lang = str(audio_cfg.get("dialogue_lang") or "en")
+    narr_vp = str(audio_cfg.get("narrator_voice_profile") or "").strip()
+    char_map = {str(c.get("character_id")): c for c in chars if c.get("character_id")}
+    cast_voices = {
+        str(c.get("character_id")): {
+            "name": c.get("name", ""),
+            "name_zh": c.get("name_zh", ""),
+            "voice_profile": str(c.get("voice_profile") or "").strip(),
+        }
+        for c in chars
+        if c.get("character_id")
+    }
+    manifest_shots = []
+    for sh in shots:
+        sid = str(sh.get("shot_id") or "")
+        est_dur = float(sh.get("estimated_duration_sec") or 6.0)
+        start_off = float(sh.get("narration_start_offset_sec") if sh.get("narration_start_offset_sec") is not None else 0.45)
+        narr = sh.get("narration")
+        dlg = sh.get("dialogue")
+        narr_txt = str(narr.get("text") or "").strip() if isinstance(narr, dict) else (narr.strip() if isinstance(narr, str) else "")
+        dlg_txt = str(dlg.get("line") or dlg.get("text") or "").strip() if isinstance(dlg, dict) else (dlg.strip() if isinstance(dlg, str) else "")
+        if narr_txt:
+            role = "narrator"
+            spk = "NARRATOR"
+            spk_name = "Narrator"
+            txt = narr_txt
+            lang = str(narr.get("language") or default_lang) if isinstance(narr, dict) else default_lang
+            timing = str(narr.get("timing") or "0.5s - 4.2s").strip() if isinstance(narr, dict) else "0.5s - 4.2s"
+            vp = str(narr.get("voice_profile") or narr_vp).strip() if isinstance(narr, dict) else narr_vp
+        elif dlg_txt:
+            role = "character"
+            spk = str(dlg.get("speaker_id") or "").strip() if isinstance(dlg, dict) else ""
+            spk_name = char_map.get(spk, {}).get("name", "") if spk else ""
+            txt = dlg_txt
+            lang = str(dlg.get("language") or default_lang) if isinstance(dlg, dict) else default_lang
+            timing = str(dlg.get("timing") or "0.5s - 4.2s").strip() if isinstance(dlg, dict) else "0.5s - 4.2s"
+            vp = str(dlg.get("voice_profile") or char_map.get(spk, {}).get("voice_profile") or "").strip() if isinstance(dlg, dict) else ""
+        else:
+            role = "silent"
+            spk = ""
+            spk_name = ""
+            txt = ""
+            lang = default_lang
+            timing = ""
+            vp = ""
+        manifest_shots.append(
+            {
+                "shot_id": sid,
+                "voice_role": role,
+                "speaker_id": spk,
+                "speaker_name": spk_name,
+                "voice_profile": vp,
+                "language": lang,
+                "text": txt,
+                "timing": timing,
+                "start_offset_sec": start_off,
+                "max_duration_sec": round(max(1.0, est_dur - start_off - 0.3), 2),
+                "output_path": f"audio/vo_{sid}.wav",
+            }
+        )
+    return {
+        "project_name": cfg.get("project_name"),
+        "narrative_mode_id": str(cfg.get("narrative_mode_id") or "N4"),
+        "default_language": default_lang,
+        "voice_source": str(audio_cfg.get("narration_source") or "flow_native"),
+        "narrator_voice_profile": narr_vp,
+        "cast_voices": cast_voices,
+        "shots": manifest_shots,
+    }
+
+
 def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
     custom = str(cfg.get("audio", {}).get("bgm_prompt") or "").strip()
     if custom:
@@ -253,6 +363,17 @@ def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
     title = sb_doc.get("title_en") or sb_doc.get("title_zh") or cfg.get("project_name") or "cat short drama"
     story_id = str(cfg.get("story_type_id") or "S1")
     style_id = str(cfg.get("style_id") or "A1")
+    if story_id == "S4" or style_id == "A4":
+        retro_hint = "nostalgic warm 16-bit retro music-box and acoustic chamber" if style_id == "A4" else "warm cozy festive storybook chamber"
+        return (
+            f"Create a {max(dur, 60)}-second strictly instrumental {retro_hint} Christmas film score piece "
+            f"(NO vocals, NO lyrics, NO singing, NO choir) for the {dur}-second holiday cat short '{title}'. "
+            "Instrumentation: delicate twinkling celesta music-box bells, warm intimate felt upright piano, soft pizzicato strings, "
+            "gentle acoustic harp arpeggios, and subtle warm sleigh-bell shimmer at 84 BPM. "
+            "Emotional arc: begin quiet, frosty, and tender in snowy dusk, pause delicately through a wistful misunderstanding, "
+            "bloom warmly during the heartfelt key reveal, and glow into a cozy fireside Christmas homecoming cadence fading softly out. "
+            "Clean transparent midrange mix leaving generous space for spoken English narration and character dialogue."
+        )
     if story_id == "S3" or style_id == "A3":
         return (
             f"Create a {max(dur, 60)}-second strictly instrumental warm cozy storybook lo-fi jazz and chamber acoustic score "
@@ -373,7 +494,8 @@ def _render_html(
         bgm_status_html = '<span class="chip subtle">可选 · 默认仅使用 Flow 原生音效</span>'
         bgm_player_html = ""
 
-    has_narration_mode = str(cfg.get("narrative_mode_id") or "") == "N2" or any(sh.get("narration") for sh in shots)
+    active_narr_id = str(cfg.get("narrative_mode_id") or "")
+    has_narration_mode = active_narr_id == "N2" or (active_narr_id != "N4" and any(sh.get("narration") for sh in shots))
     narration_script_text = _build_narration_script_text(cfg, sb_doc) if has_narration_mode else ""
     narration_file = _resolve_narration_file(project_dir, cfg) if has_narration_mode else None
     if has_narration_mode:
@@ -437,6 +559,31 @@ def _render_html(
     else:
         dialogue_nav_html = ""
         dialogue_section_html = ""
+
+    has_hybrid_mode = active_narr_id == "N4"
+    if has_hybrid_mode:
+        hyb_src = str(cfg.get("audio", {}).get("narration_source") or "flow_native")
+        hyb_script_text = _build_hybrid_voice_script_text(cfg, chars, sb_doc)
+        hybrid_nav_html = '<a href="#hybrid">混合配音</a>'
+        hybrid_section_html = f"""
+  <details id="hybrid" class="accordion">
+    <summary><span>N4 混合叙事脚本与配音台（Hybrid Narrator + Dialogue Workbench）</span><span class="chip subtle">N4 模式 · {_esc(hyb_src)}</span></summary>
+    <div class="accordion-body">
+      <div class="steps-grid" style="margin-bottom:12px;">
+        <div class="step-item"><span class="step-num">1</span><strong>默认英文混合原生人声（flow_native · 每镜单声部）</strong>：开场/转折/结尾用温情英文画外旁白，冲突高潮切角色英文对白（严格遵守 1 镜 1 声部，避免 6s 串音）。</div>
+        <div class="step-item"><span class="step-num">2</span><strong>自定义多角色+旁白配音接入（voiceover_track · BYO Multi-Role）</strong>：读取 <code>prompts/hybrid_voice_manifest.json</code>（逐镜标记 <code>voice_role: narrator | character</code> 与声线），按镜导出 <code>audio/vo_shot_XX.wav|.mp3</code>，运行 <code>export_project.py --mute-clip-audio</code> 自动三轨混音。</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--muted);">已同步写入 <code>prompts/hybrid_voice_script.txt</code> 与 <code>prompts/hybrid_voice_manifest.json</code></span>
+        <button class="btn primary" style="padding:7px 14px;font-size:12px;" onclick="copyText('hybrid-script-text', this)">Copy Hybrid Script</button>
+      </div>
+      <pre class="prompt-pre" id="hybrid-script-text">{_esc(hyb_script_text)}</pre>
+    </div>
+  </details>
+"""
+    else:
+        hybrid_nav_html = ""
+        hybrid_section_html = ""
 
     # Character Cards (vertical 3:4 portrait framing with top focus so cat ears & eyes are never cropped)
     char_cards_html: list[str] = []
@@ -780,6 +927,10 @@ def _render_html(
   .chip.beat-humiliation, .chip.beat-crisis {{ background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.42); color: #fecaca; }}
   .chip.beat-turnaround {{ background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.42); color: #e9d5ff; }}
   .chip.beat-triumph {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
+  .chip.beat-chill {{ background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.38); color: #bae6fd; }}
+  .chip.beat-misunderstanding {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
+  .chip.beat-reveal {{ background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.42); color: #e9d5ff; }}
+  .chip.beat-warmth {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
   .chip.st-image_approved, .chip.st-video_approved, .chip.st-completed {{
     background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #bbf7d0;
   }}
@@ -1138,6 +1289,7 @@ def _render_html(
       <a href="#bgm">配乐 BGM</a>
       {narration_nav_html}
       {dialogue_nav_html}
+      {hybrid_nav_html}
       <a href="#story">完整剧本</a>
       <a href="#characters">角色档案 ({len(chars)})</a>
       <a href="#storyboard">分镜板 ({total_shots})</a>
@@ -1212,6 +1364,7 @@ def _render_html(
   </details>
 {narration_section_html}
 {dialogue_section_html}
+{hybrid_section_html}
   <details id="story" class="accordion">
     <summary><span>完整故事剧本（story.md）</span><span class="hint">点击展开 / 收起</span></summary>
     <div class="accordion-body">
@@ -1333,16 +1486,21 @@ def main(argv: list[str] | None = None) -> int:
     if bgm_prompt_text:
         (prompts_dir / "bgm_score.txt").write_text(bgm_prompt_text + "\n", encoding="utf-8")
 
-    has_narr = str(cfg.get("narrative_mode_id") or "") == "N2" or any(sh.get("narration") for sh in sb_doc.get("shots", []))
+    active_narr_id = str(cfg.get("narrative_mode_id") or "")
+    has_narr = active_narr_id == "N2" or (active_narr_id != "N4" and any(sh.get("narration") for sh in sb_doc.get("shots", [])))
     if has_narr:
         (prompts_dir / "narration_script.txt").write_text(_build_narration_script_text(cfg, sb_doc) + "\n", encoding="utf-8")
         save_json(prompts_dir / "narration_manifest.json", _build_narration_manifest(cfg, sb_doc))
 
-    has_dlg = str(cfg.get("narrative_mode_id") or "") == "N3"
-    if has_dlg:
+    if active_narr_id == "N3":
         chars_list = chars_doc.get("characters", [])
         (prompts_dir / "dialogue_script.txt").write_text(_build_dialogue_script_text(cfg, chars_list, sb_doc) + "\n", encoding="utf-8")
         save_json(prompts_dir / "dialogue_manifest.json", _build_dialogue_manifest(cfg, chars_list, sb_doc))
+
+    if active_narr_id == "N4":
+        chars_list = chars_doc.get("characters", [])
+        (prompts_dir / "hybrid_voice_script.txt").write_text(_build_hybrid_voice_script_text(cfg, chars_list, sb_doc) + "\n", encoding="utf-8")
+        save_json(prompts_dir / "hybrid_voice_manifest.json", _build_hybrid_voice_manifest(cfg, chars_list, sb_doc))
 
     md_path = project_dir / "storyboard.md"
     md_path.write_text(_render_markdown(cfg, story_text, chars_doc.get("characters", []), sb_doc.get("shots", [])), encoding="utf-8")

@@ -4,6 +4,21 @@ All notable changes to **Cat Story Director** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [0.4.0] - 2026-12-26
+
+### Added
+- **Three New Orthogonal Creative Modules** (unlocking `4 × 4 × 4 = 64` mix-and-match combinations with zero architectural rewrites):
+  - **Visual Style `A4`** (`styles/A4-pixel-art/`): Retro 16-Bit Pixel Art Cinema — crisp uniform SNES/indie square pixel grid, hand-dithered lighting, blocky falling snow/sparkles, strict anti-UI/anti-HUD and anti-3D-smoothing rules.
+  - **Story Type `S4`** (`stories/S4-holiday-special/`): Holiday Special — seasonal festive storytelling (`Hook -> Chill -> Misunderstanding -> Reveal -> Warmth`) premiered with a Christmas Eve heartwarming twist.
+  - **Narrative Mode `N4`** (`narratives/N4-hybrid-story/`): Hybrid Story — warm off-screen English narrator framing + character spoken English dialogue climax, strictly enforcing **`1 Voice Role Per Shot`** plus open BYO multi-role dubbing.
+- **Hybrid Voice Workbench & BYO Multi-Role Plug-in (`N4`)**:
+  - `render_storyboard.py` renders a unified `#hybrid` **Hybrid Voice Workbench** card for `N4` projects, exports human-readable `prompts/hybrid_voice_script.txt` and machine-readable `prompts/hybrid_voice_manifest.json` (tagging every shot with `voice_role: "narrator" | "character" | "silent"`, `speaker_id`, `voice_profile`, timing, and `audio/vo_shot_XX.wav` drop-in targets), adds `S4` beat chip CSS, and auto-generates festive 16-bit music-box BGM prompts for `A4`/`S4`.
+  - `validate_config.py` validates `N4` projects for both narrated and dialogue shots and warns if a single shot combines both simultaneously.
+  - `init_project.py` adds `--dialogue-mode hybrid` and auto-applies `N4` English hybrid defaults + `S4` holiday beat arc.
+- **Verified V0.4 Christmas Special Demo** (`examples/christmas-pixel-parcel/`): *The Last Christmas Parcel* / 《雪夜最后一个圣诞包裹》 (`A4 + S4 + N4`) — 2 locked Nano Banana 16-bit pixel portraits (Kitten Pip · Baker Arthur) + 7 vertical `9:16` pixel frames, 7 Google Flow `Veo 3.1 - Lite` (`9:16`, `720p`, `6s`, `x1`) clips (`35 Flow credits total`, 7/7 first-try zero errors, verified 7/7 verbatim English speech across Narrator + Arthur + Pip with crisp 16-bit pixel retention), `60.1s` Google Lyria Christmas score (*The Unopened Gift*, `-19.8 dB` mean / `-1.1 dB` peak), `42.1s` `1080×1920 @ 24 FPS` final bilingual + clean masters, plus `docs/demo_v04_preview.gif` (`1.79 MB`) and `docs/demo_v04_showcase.jpg`.
+- **Expanded Automated Integration Test Suite** (`tests/test_pipeline.py`): Expanded from `9` to `10` tests covering `A4/S4/N4` registries, cross-combinations, `9:16 @ 24 FPS` initialization, `N4` hybrid validation, `prompts/hybrid_voice_manifest.json` + `#hybrid` workbench generation, and full `1080×1920 @ 24 FPS` export.
+- **Evergreen Modular Architecture Diagrams**: Updated `docs/architecture_en.jpg` and `docs/architecture_cn.jpg` to remove hardcoded release/module codes so the 4-tier diagram stays accurate across all future releases.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added

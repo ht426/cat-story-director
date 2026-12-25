@@ -92,6 +92,7 @@ def main(argv: list[str] | None = None) -> int:
     dialogue_count = 0
     is_narrated_mode = str(cfg.get("narrative_mode_id") or "") == "N2"
     is_dialogue_mode = str(cfg.get("narrative_mode_id") or "") == "N3"
+    is_hybrid_mode = str(cfg.get("narrative_mode_id") or "") == "N4"
     audio_cfg = cfg.get("audio", {})
     narration_source = str(audio_cfg.get("narration_source") or "flow_native")
     global_voice_profile = str(audio_cfg.get("narrator_voice_profile") or "").strip()
@@ -131,20 +132,24 @@ def main(argv: list[str] | None = None) -> int:
         if sub_mode == "bilingual" and bool(sub_zh) != bool(sub_en):
             warnings.append(f"Shot '{sid}' has only one language subtitle populated (expected bilingual pair or both empty).")
 
+        shot_has_narr = False
         narr = sh.get("narration")
         if isinstance(narr, dict):
             narr_text = str(narr.get("text") or "").strip()
             if narr_text:
+                shot_has_narr = True
                 narrated_count += 1
-                if is_narrated_mode and narration_source == "flow_native":
+                if (is_narrated_mode or is_hybrid_mode) and narration_source == "flow_native":
                     vp = str(narr.get("voice_profile") or global_voice_profile).strip()
                     if not vp:
-                        warnings.append(f"Shot '{sid}' narration lacks a locked voice_profile (recommended for N2 flow_native consistency).")
+                        warnings.append(f"Shot '{sid}' narration lacks a locked voice_profile (recommended for N2/N4 flow_native consistency).")
             else:
                 warnings.append(f"Shot '{sid}' has a narration object with empty 'text'.")
         elif isinstance(narr, str) and narr.strip():
+            shot_has_narr = True
             narrated_count += 1
 
+        shot_has_dlg = False
         dlg = sh.get("dialogue")
         if isinstance(dlg, dict):
             dlg_text = str(dlg.get("line") or dlg.get("text") or "").strip()
@@ -152,21 +157,30 @@ def main(argv: list[str] | None = None) -> int:
             if speaker_id and speaker_id not in char_ids:
                 errors.append(f"Shot '{sid}' dialogue references unknown speaker_id '{speaker_id}'.")
             if dlg_text:
+                shot_has_dlg = True
                 dialogue_count += 1
-                if is_dialogue_mode and narration_source == "flow_native":
+                if (is_dialogue_mode or is_hybrid_mode) and narration_source == "flow_native":
                     ch_vp = str(char_map.get(speaker_id, {}).get("voice_profile") or "").strip() if speaker_id else ""
                     dlg_vp = str(dlg.get("voice_profile") or ch_vp).strip()
                     if not dlg_vp:
                         warnings.append(
-                            f"Shot '{sid}' dialogue speaker '{speaker_id or 'unspecified'}' lacks a locked voice_profile (recommended for N3 multi-character voice separation)."
+                            f"Shot '{sid}' dialogue speaker '{speaker_id or 'unspecified'}' lacks a locked voice_profile (recommended for N3/N4 multi-character voice separation)."
                         )
         elif isinstance(dlg, str) and dlg.strip():
+            shot_has_dlg = True
             dialogue_count += 1
+
+        if is_hybrid_mode and shot_has_narr and shot_has_dlg:
+            warnings.append(
+                f"Shot '{sid}' has both narration and dialogue simultaneously (N4 Hybrid recommends 1 voice role per 6s shot for clean Flow audio)."
+            )
 
     if is_narrated_mode and narrated_count == 0:
         warnings.append("Narrative mode is N2 (Narrated Storytelling) but no shots contain a 'narration' field.")
     if is_dialogue_mode and dialogue_count == 0:
         warnings.append("Narrative mode is N3 (Dialogue Story) but no shots contain a 'dialogue' field.")
+    if is_hybrid_mode and (narrated_count == 0 or dialogue_count == 0):
+        warnings.append("Narrative mode is N4 (Hybrid Story) but expected both narrated shots and dialogue shots.")
 
     target_dur = float(video.get("target_duration_seconds", 55) or 55)
     min_rec = 4 if target_dur <= 35 else 6

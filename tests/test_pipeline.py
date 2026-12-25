@@ -688,6 +688,137 @@ class CatStoryDirectorPipelineTests(unittest.TestCase):
             self.assertIn("#CozyIllustration", pub_text)
             self.assertIn("治愈系手绘绘本", pub_text)
 
+    def test_10_v04_modules_a4_s4_n4_and_hybrid_manifest(self) -> None:
+        for combo in (("A4", "S4", "N4"), ("A4", "S1", "N1"), ("A1", "S4", "N4"), ("A3", "S4", "N4")):
+            res = _common.resolve_modules(*combo)
+            self.assertTrue(res["valid"], f"Combo {combo} failed: {res['errors']}")
+
+        ffmpeg_bin, _ = _common.check_ffmpeg()
+
+        def make_wav(path: Path, freq: int, dur: float) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            r = subprocess.run(
+                [ffmpeg_bin, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency={freq}:duration={dur}", "-ac", "2", "-ar", "48000", str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+        with tempfile.TemporaryDirectory(prefix="cat-test-v04-") as td:
+            res_init = run_script(
+                "init_project.py",
+                "pixel-christmas-demo",
+                "--projects-root",
+                td,
+                "--style",
+                "A4",
+                "--story",
+                "S4",
+                "--narrative",
+                "N4",
+                "--aspect-ratio",
+                "9:16",
+                "--fps",
+                "24",
+                "--duration",
+                "42",
+            )
+            self.assertEqual(res_init.returncode, 0, res_init.stderr)
+            proj_dir = Path(td) / "pixel-christmas-demo"
+            cfg = _common.load_json(proj_dir / "project.json")
+            self.assertEqual(cfg["style_id"], "A4")
+            self.assertEqual(cfg["story_type_id"], "S4")
+            self.assertEqual(cfg["narrative_mode_id"], "N4")
+            self.assertEqual(cfg["video"]["width"], 1080)
+            self.assertEqual(cfg["video"]["height"], 1920)
+            self.assertEqual(cfg["video"]["fps"], 24)
+            self.assertEqual(cfg["audio"]["dialogue_mode"], "hybrid")
+            self.assertEqual(cfg["audio"]["dialogue_lang"], "en")
+            cfg["audio"]["narrator_voice_profile"] = "Warm nostalgic Christmas storybook female narrator, neutral English"
+            _common.save_json(proj_dir / "project.json", cfg)
+
+            story_text = (proj_dir / "story.md").read_text(encoding="utf-8")
+            self.assertIn("Warmth", story_text)
+
+            cb = _common.load_json(proj_dir / "character_bible.json")
+            base_ch = cb["characters"][0]
+            pip = json.loads(json.dumps(base_ch))
+            pip["character_id"] = "CHAR_KITTEN_PIP"
+            pip["name"] = "Kitten Pip"
+            pip["name_zh"] = "小橘猫皮普"
+            pip["voice_profile"] = "Soft earnest young childlike English voice"
+            cb["characters"] = [pip]
+            _common.save_json(proj_dir / "character_bible.json", cb)
+
+            sb = _common.load_json(proj_dir / "storyboard.json")
+            base_shot = sb["shots"][0]
+            s1 = json.loads(json.dumps(base_shot))
+            s1["shot_id"] = "shot_01"
+            s1["story_beat"] = "hook"
+            s1["estimated_duration_sec"] = 3.0
+            s1["characters"] = ["CHAR_KITTEN_PIP"]
+            s1["clip_file"] = "clips/shot_01.mp4"
+            s1["dialogue"] = None
+            s1["narration"] = {"language": "en", "text": "Christmas Eve snow fell hard, and one kitten waited.", "timing": "0.4s - 2.5s"}
+            s1["subtitle_zh"] = "平安夜大雪纷飞，一只小猫静静守在门外。"
+            s1["subtitle_en"] = "Christmas Eve snow fell hard, and one kitten waited."
+            s1["image_prompt"] = "Crisp 16-bit pixel art Christmas Eve snowy street frame."
+            s1["video_prompt"] = "Subject: Pixel kitten.\nAudio Direction: STRICTLY NO background music. Off-screen narrator speaks."
+
+            s2 = json.loads(json.dumps(base_shot))
+            s2["shot_id"] = "shot_02"
+            s2["story_beat"] = "warmth"
+            s2["estimated_duration_sec"] = 3.0
+            s2["characters"] = ["CHAR_KITTEN_PIP"]
+            s2["clip_file"] = "clips/shot_02.mp4"
+            s2["narration"] = None
+            s2["dialogue"] = {"speaker_id": "CHAR_KITTEN_PIP", "language": "en", "line": "You dropped your bakery key in yesterday's snow.", "timing": "0.4s - 2.5s"}
+            s2["subtitle_zh"] = "你昨天把面包房的钥匙，掉在雪地里了。"
+            s2["subtitle_en"] = "You dropped your bakery key in yesterday's snow."
+            s2["image_prompt"] = "Crisp 16-bit pixel art reveal frame."
+            s2["video_prompt"] = "Subject: Pixel kitten.\nAudio Direction: STRICTLY NO background music. Pip speaks."
+
+            sb["shots"] = [s1, s2]
+            _common.save_json(proj_dir / "storyboard.json", sb)
+
+            res_cfg = run_script("validate_config.py", str(proj_dir))
+            self.assertEqual(res_cfg.returncode, 0, res_cfg.stdout + res_cfg.stderr)
+            cfg_val = json.loads(res_cfg.stdout)
+            self.assertTrue(cfg_val["valid"])
+            self.assertFalse(any("both narration and dialogue" in w for w in cfg_val["warnings"]))
+
+            res_ren = run_script("render_storyboard.py", str(proj_dir))
+            self.assertEqual(res_ren.returncode, 0, res_ren.stderr)
+            hyb_manifest = _common.load_json(proj_dir / "prompts" / "hybrid_voice_manifest.json")
+            self.assertEqual(hyb_manifest["narrative_mode_id"], "N4")
+            self.assertEqual(hyb_manifest["shots"][0]["voice_role"], "narrator")
+            self.assertEqual(hyb_manifest["shots"][1]["voice_role"], "character")
+            self.assertEqual(hyb_manifest["shots"][1]["speaker_id"], "CHAR_KITTEN_PIP")
+            self.assertTrue((proj_dir / "prompts" / "hybrid_voice_script.txt").exists())
+            bgm_txt = (proj_dir / "prompts" / "bgm_score.txt").read_text(encoding="utf-8")
+            self.assertIn("music-box", bgm_txt.lower())
+            html_text = (proj_dir / "storyboard.html").read_text(encoding="utf-8")
+            self.assertIn("Copy Hybrid Script", html_text)
+            self.assertIn("beat-warmth", html_text)
+
+            make_clip(proj_dir / "clips" / "shot_01.mp4", 720, 1280, 24, 3.0, with_audio=True, freq=420)
+            make_clip(proj_dir / "clips" / "shot_02.mp4", 720, 1280, 24, 3.0, with_audio=True, freq=540)
+            make_wav(proj_dir / "audio" / "bgm.wav", 260, 6.0)
+            cfg["audio"]["background_music"] = True
+            cfg["audio"]["bgm_file"] = "audio/bgm.wav"
+            _common.save_json(proj_dir / "project.json", cfg)
+
+            res_exp = run_script("export_project.py", str(proj_dir))
+            self.assertEqual(res_exp.returncode, 0, res_exp.stdout + res_exp.stderr)
+            bi_meta = _common.probe_media(proj_dir / "output" / "final_bilingual.mp4")
+            self.assertEqual(bi_meta["width"], 1080)
+            self.assertEqual(bi_meta["height"], 1920)
+            self.assertAlmostEqual(bi_meta["fps"], 24.0, delta=0.5)
+            pub_text = (proj_dir / "output" / "publishing.md").read_text(encoding="utf-8")
+            self.assertIn("#PixelArt", pub_text)
+            self.assertIn("复古 16-bit 像素动画", pub_text)
+
 
 if __name__ == "__main__":
     unittest.main()

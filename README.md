@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
-  <img src="https://img.shields.io/badge/V0.3-A1--A3%20%C2%B7%20S1--S3%20%C2%B7%20N1--N3-a78bfa.svg?style=flat-square" alt="V0.3 Modules"/>
-  <img src="https://img.shields.io/badge/Tests-9%2F9%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/V0.4-A1--A4%20%C2%B7%20S1--S4%20%C2%B7%20N1--N4-a78bfa.svg?style=flat-square" alt="V0.4 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-10%2F10%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 **Cat Story Director** (`directing-cat-stories`) turns a single natural-language idea into a complete AI cat short drama ready for TikTok, YouTube Shorts, Instagram Reels, Douyin, or YouTube (`9:16` vertical `1080×1920` default, plus `16:9` widescreen `1920×1080` and `24/30 FPS`).
 
-**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · `3×3×3 = 27` Modular Combos · Native Flow Audio + English Narration & Multi-Character Dialogue + BYO Custom Dubbing · `9:16` & `16:9 @ 24/30 FPS` · Optional Cinema BGM · Bilingual ASS Subtitles.**
+**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · `4×4×4 = 64` Modular Combos · Native Flow Audio + Narration, Multi-Character Dialogue & Hybrid Voice + BYO Custom Dubbing · `9:16` & `16:9 @ 24/30 FPS` · Optional Cinema BGM · Bilingual ASS Subtitles.**
 
 ---
 
@@ -117,16 +117,46 @@
 </p>
 <p align="center"><sub>Top: 3 locked Nano Banana watercolor portraits (Intern Miso · Director Percy · Client Clara) ｜ Bottom: Real exported <code>16:9 @ 24 FPS</code> final frames with burned Chinese + English subtitles</sub></p>
 
-### Style & Module Gallery (V0.3 · `3 × 3 × 3 = 27` Mix-and-Match Combinations)
+---
 
-> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified. Because all three dimensions are decoupled, `A1`–`A3`, `S1`–`S3`, and `N1`–`N3` freely cross-combine into **27 verified combinations** (e.g., `A3 + S1 + N1` watercolor family drama or `A2 + S3 + N3` claymation office comedy).
+<table>
+  <tr>
+    <td width="290" align="center" valign="top">
+      <img src="docs/demo_v04_preview.gif" alt="V0.4 16-Bit Pixel Christmas Demo 5.4s Highlight Preview GIF" width="260" /><br/>
+      <sub><b>Verified V0.4 Premiere Cut (9:16 · 24 FPS · 5.4s Loop)</b><br/><i>The Last Christmas Parcel</i></sub>
+    </td>
+    <td valign="top">
+      <h3>Verified V0.4 End-to-End Production Report (<code>16-Bit Pixel</code> Christmas Special)</h3>
+      <p>Fourth verified short drama showcasing V0.4's retro 16-bit pixel art cinema, heartwarming Christmas twist, and hybrid narrator-plus-dialogue storytelling. Reproducible configs live in <a href="examples/christmas-pixel-parcel/"><code>examples/christmas-pixel-parcel/</code></a>:</p>
+      <ul>
+        <li><b>Modules Loaded</b>: <code>A4</code> Pixel Art (16-Bit) + <code>S4</code> Holiday Special (Christmas) + <code>N4</code> Hybrid Story (English narrator framing + character dialogue climax)</li>
+        <li><b>16-Bit Pixel Cast &amp; Frames</b>: Built-in Nano Banana generated 2 locked SNES-grade pixel portraits (Kitten Pip · Baker Arthur) + 7 vertical <code>9:16</code> pixel frames (bookending the exact same snowy corner bakery exterior in <code>shot_01</code> and <code>shot_07</code>)</li>
+        <li><b>Hybrid English Audio-Video</b>: Google Flow <code>Veo 3.1 - Lite</code> (<code>9:16</code> · <code>720p</code> · <code>6s</code> · <code>x1</code>) rendered all 7 stereo 48kHz clips (<b>35 Flow credits total</b>, 7/7 first-try zero errors, verified 7/7 verbatim English sync across Narrator, Arthur, and Pip with crisp 16-bit pixel retention)</li>
+        <li><b>Holiday Music-Box BGM</b>: <code>60.1s</code> Google Lyria pure instrumental Christmas score (<i>The Unopened Gift</i>) mixed via <code>compose_video.py</code> (EBU R128 loudnorm, fade-in/out, voice ducking, measured <code>-19.8 dB</code> mean / <code>-1.1 dB</code> peak)</li>
+        <li><b>Deliverables</b>: <code>42.1s</code> <code>1080×1920 @ 24 FPS</code> bilingual MP4 + clean master MP4 + SRT/ASS + cover + publishing pack + offline HTML workbench (including multi-role <code>prompts/hybrid_voice_manifest.json</code> for BYO custom dubbing)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### V0.4 16-Bit Pixel Consistency & Hybrid Voice Subtitle Wall
+
+<p align="center">
+  <img src="docs/demo_v04_showcase.jpg" alt="V0.4 16-Bit Pixel Cast and Burned Bilingual Final Cut Showcase" width="100%" />
+</p>
+<p align="center"><sub>Top: 2 locked Nano Banana 16-bit pixel portraits (Kitten Pip · Baker Arthur) + 2 storyboard frames ｜ Bottom: Real exported V0.4 final frames with burned Chinese + English subtitles</sub></p>
+
+### Style & Module Gallery (V0.4 · `4 × 4 × 4 = 64` Mix-and-Match Combinations)
+
+> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified. Because all three dimensions are decoupled, `A1`–`A4`, `S1`–`S4`, and `N1`–`N4` freely cross-combine into **64 verified combinations** (e.g., `A4 + S3 + N3` pixel-art workplace comedy or `A3 + S4 + N4` watercolor holiday special).
 
 | Module Combo | Visual Style | Story Type | Narrative Mode | Status | Verified Demo |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **`A1 + S1 + N1`** | `A1` Cinematic Photorealistic Cats | `S1` Family Drama & Emotional Twist | `N1` Visual-First Storytelling | **V0.1 Verified** | [examples/he-left-his-family/](examples/he-left-his-family/) |
 | **`A2 + S2 + N2`** | `A2` Clay Animation (Stop-Motion) | `S2` Comedy & Daily Antics | `N2` Narrated Storytelling (English default + BYO dubbing) | **V0.2 Verified** | [examples/chef-orange-noodles/](examples/chef-orange-noodles/) |
 | **`A3 + S3 + N3`** | `A3` Cozy Illustration (Watercolor) | `S3` Workplace Story | `N3` Dialogue Story (Multi-Character English + BYO multi-voice) | **V0.3 Verified** | [examples/logged-off-at-six/](examples/logged-off-at-six/) |
-| *Cross-Combos* | `A1` / `A2` / `A3` | `S1` / `S2` / `S3` | `N1` / `N2` / `N3` | **Supported (`27` combos)** | Select any mix at Gate 1 |
+| **`A4 + S4 + N4`** | `A4` Pixel Art (16-Bit Retro) | `S4` Holiday Special (Christmas) | `N4` Hybrid Story (Narrator + Dialogue + BYO multi-role) | **V0.4 Verified** | [examples/christmas-pixel-parcel/](examples/christmas-pixel-parcel/) |
+| *Cross-Combos* | `A1` / `A2` / `A3` / `A4` | `S1` / `S2` / `S3` / `S4` | `N1` / `N2` / `N3` / `N4` | **Supported (`64` combos)** | Select any mix at Gate 1 |
 | *Upcoming Modules* | *Extensible via `styles/registry.json`* | *Extensible via `stories/registry.json`* | *Extensible via `narratives/registry.json`* | *Added per release* | *Published with real preview* |
 
 ---
@@ -162,7 +192,10 @@ Make a 45-second vertical Clay Animation (A2) comedy short (S2) with deadpan Eng
 # 4. Create a V0.3 16:9 24 FPS Watercolor Workplace Drama with multi-character English dialogue
 Make a 42-second 16:9 widescreen 24 FPS Cozy Illustration (A3) workplace story (S3) with multi-character English dialogue (N3) about a calm intern cat who logs off at six sharp and outshines her overtime-obsessed boss.
 
-# 5. Resume / Single-shot fix / Zero-credit subtitle edit / Plug in your own custom dubbing
+# 5. Create a V0.4 16-bit Pixel Art Christmas Special with hybrid English narration + dialogue
+Make a 42-second 9:16 vertical 24 FPS 16-bit Pixel Art (A4) Christmas holiday special (S4) with hybrid English narration and character dialogue (N4) about a shivering kitten returning a grumpy baker cat's lost shop key on Christmas Eve.
+
+# 6. Resume / Single-shot fix / Zero-credit subtitle edit / Plug in your own custom dubbing
 Resume my unfinished cat story project / Regenerate only shot_05 while keeping character identity locked / Switch subtitles to warm_gold Chinese-only and re-export / Mix my custom voiceover audio/narration.mp3 or audio/vo_shot_XX.wav into the final cut.
 ```
 
@@ -194,10 +227,10 @@ Every option provides a smart recommended default for one-click approval while r
 
 | Confirmation Gate | Configurable Option | Choices (Recommended Default First) |
 | :--- | :--- | :--- |
-| **Gate 1: Brief & Format** | Visual / Story / Narrative Modules | `A1` Photorealistic / `A2` Clay Animation / `A3` Cozy Illustration; `S1` Family Drama / `S2` Comedy & Daily Antics / `S3` Workplace Story; `N1` Visual-First / `N2` Narrated / `N3` Dialogue Story (`27` combos) |
+| **Gate 1: Brief & Format** | Visual / Story / Narrative Modules | `A1`–`A4` (Photorealistic / Clay / Watercolor / 16-Bit Pixel); `S1`–`S4` (Family / Comedy / Workplace / Holiday); `N1`–`N4` (Visual-First / Narrated / Dialogue / Hybrid) — **`64` combos** |
 | **Gate 1: Brief & Format** | Aspect Ratio & FPS | `9:16` vertical (`1080×1920`) / `16:9` widescreen (`1920×1080`); `30 FPS` / `24 FPS` cinema look |
 | **Gate 1: Brief & Format** | Target Duration & Pacing | `55–60s` (`8–10` shots) / `42–45s` (`6–7` shots) / `30s` (`4–5` shots) / custom |
-| **Gate 1: Brief & Format** | Dialogue & Narration Voice Plan | `N1`: `sparse` (`zh-CN`/`en`) or `silent`; `N2`: **English (`en`) narrator** (`flow_native`) or BYO `voiceover_track` (`prompts/narration_manifest.json`); `N3`: **Multi-character English (`en`) shot-reverse-shot dialogue** (`flow_native`, per-character `voice_profile`) or BYO multi-voice (`prompts/dialogue_manifest.json` + `audio/vo_shot_XX.*`) |
+| **Gate 1: Brief & Format** | Dialogue & Narration Voice Plan | `N1`: `sparse`/`silent`; `N2`: English narrator (`narration_manifest.json`); `N3`: Multi-character English dialogue (`dialogue_manifest.json`); `N4`: **Hybrid English narrator + dialogue** (1 voice role per shot + BYO multi-role `prompts/hybrid_voice_manifest.json`) |
 | **Gate 1: Brief & Format** | Subtitle Mode & Style Preset | `bilingual` (`zh+en`) / `zh` / `en` / `none`; visual presets `cinema` / `warm_gold` / `compact` |
 | **Gate 1: Brief & Format** | Optional Full-Length BGM | Pure Flow native audio (add trending platform music later) / Full-length instrumental BGM (fade-in/out + dialogue ducking) |
 | **Gate 2: Story & Cast** | Tone & Twist Direction | Presents 2–3 distinct emotional/twist directions for broad themes before locking `story.md` & `character_bible.json` |
@@ -216,15 +249,16 @@ cat-story-director/
 ├── examples/
 │   ├── he-left-his-family/             # V0.1 verified demo configs (A1 + S1 + N1, 9:16 30fps)
 │   ├── chef-orange-noodles/            # V0.2 verified demo configs (A2 + S2 + N2, 9:16 30fps)
-│   └── logged-off-at-six/              # V0.3 verified demo configs (A3 + S3 + N3, 16:9 24fps)
-├── tests/test_pipeline.py              # 9 end-to-end automated integration tests (unittest)
+│   ├── logged-off-at-six/              # V0.3 verified demo configs (A3 + S3 + N3, 16:9 24fps)
+│   └── christmas-pixel-parcel/         # V0.4 verified demo configs (A4 + S4 + N4, 9:16 24fps)
+├── tests/test_pipeline.py              # 10 end-to-end automated integration tests (unittest)
 ├── projects/<project_name>/            # Local per-drama workspaces (gitignored)
 └── skills/directing-cat-stories/       # Core Antigravity Skill package
     ├── SKILL.md                        # Core director orchestrator entry point
     ├── references/                     # 10 on-demand stage manuals
-    ├── styles/                         # Visual Style library (A1-photorealistic/ · A2-clay-animation/ · A3-cozy-illustration/)
-    ├── stories/                        # Story Type library (S1-family-drama/ · S2-comedy-daily/ · S3-workplace-story/)
-    ├── narratives/                     # Narrative Mode library (N1-visual-first/ · N2-narrated-story/ · N3-dialogue-story/)
+    ├── styles/                         # Visual Style library (A1 · A2 · A3 · A4)
+    ├── stories/                        # Story Type library (S1 · S2 · S3 · S4)
+    ├── narratives/                     # Narrative Mode library (N1 · N2 · N3 · N4)
     ├── templates/                      # Starter project/character/storyboard/ASS/video-prompt templates
     ├── assets/                         # Shared-asset licensing policy
     └── scripts/                        # 12 zero-dependency Python 3.10+ & FFmpeg automation scripts
@@ -253,7 +287,7 @@ See [docs/architecture.md](docs/architecture.md) for contributor module guidelin
 3. **Google Flow Clips (+ Optional BGM)**:
    - Open `projects/<name>/storyboard.html`, click **Copy Video Prompt**, paste into [Google Flow](https://flow.google.com/) (`Video` · `Frames` · `Veo 3.1 - Lite`), and save clips to `clips/<shot_id>.mp4`.
    - *(Optional)* Copy the tailored instrumental prompt from the **BGM** card in `storyboard.html`, generate via Gemini Music / Flow Music / Suno, and save as `audio/bgm.mp3`.
-   - *(Optional · `N2`/`N3` BYO Custom Dubbing)* Open the **Narration Workbench** (`N2`) or **Dialogue Workbench** (`N3`) card in `storyboard.html` (or read `prompts/narration_manifest.json` / `prompts/dialogue_manifest.json`), generate your own voiceover or multi-character dubs with any TTS/voice-acting tool or microphone, drop either a full `audio/narration.mp3` or per-shot `audio/vo_shot_01.wav`–`vo_shot_XX.wav` into `audio/`, and `export_project.py` automatically mixes 3 stems (Voiceover + attenuated Flow foley + ducked BGM). Use `--mute-clip-audio` if replacing already-spoken Flow clips.
+   - *(Optional · `N2`/`N3`/`N4` BYO Custom Dubbing)* Open the **Narration** (`N2`), **Dialogue** (`N3`), or **Hybrid Voice** (`N4`) workbench card in `storyboard.html` (or read `prompts/narration_manifest.json` / `prompts/dialogue_manifest.json` / `prompts/hybrid_voice_manifest.json`), generate your own voiceover or multi-role dubs with any TTS/voice-acting tool or microphone, drop either a full `audio/narration.mp3` or per-shot `audio/vo_shot_01.wav`–`vo_shot_XX.wav` into `audio/`, and `export_project.py` automatically mixes 3 stems (Voiceover + attenuated Flow foley + ducked BGM). Use `--mute-clip-audio` if replacing already-spoken Flow clips.
 4. **One-Command Export & Tests**:
 
 ```bash
@@ -266,7 +300,7 @@ python skills/directing-cat-stories/scripts/export_project.py projects/<name> --
 # Instant subtitle-only re-burn on top of final_clean.mp4 (0 Flow credits)
 python skills/directing-cat-stories/scripts/export_project.py projects/<name> --only-subtitles
 
-# Run all 9 automated integration tests
+# Run all 10 automated integration tests
 python -m unittest discover -s tests -v
 ```
 
