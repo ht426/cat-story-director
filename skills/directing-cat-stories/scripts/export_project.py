@@ -52,7 +52,9 @@ def _ensure_publishing_pack(project_dir: Path, cfg: dict, sb_doc: dict) -> Path:
     narr_en = mods["narrative"]["name"] if mods["narrative"] else narrative_id
     orientation_zh = "横屏" if cfg.get("video", {}).get("aspect_ratio") == "16:9" else "竖屏"
     orientation_en = "Horizontal widescreen" if cfg.get("video", {}).get("aspect_ratio") == "16:9" else "Vertical"
-    if story_id == "S4" or style_id == "A4":
+    if story_id == "S5" or style_id == "A5":
+        hashtags = "`#CatStory` `#PaperCutout` `#ShadowBox` `#SilentShort` `#UnderdogCat` `#立体剪纸灯箱` `#无声动画短片` `#穷猫逆袭`"
+    elif story_id == "S4" or style_id == "A4":
         hashtags = "`#CatStory` `#PixelArt` `#ChristmasCat` `#16BitAnimation` `#HolidayShort` `#像素动画` `#圣诞猫咪短剧`"
     elif story_id == "S3" or style_id == "A3":
         hashtags = "`#CatStory` `#CozyIllustration` `#CatWorkplace` `#WatercolorAnimation` `#AICatShort` `#治愈系手绘` `#职场猫猫`"
@@ -60,6 +62,23 @@ def _ensure_publishing_pack(project_dir: Path, cfg: dict, sb_doc: dict) -> Path:
         hashtags = "`#CatStory` `#ClayAnimation` `#CatComedy` `#StopMotion` `#AICatShort` `#黏土动画` `#猫咪搞笑日常`"
     else:
         hashtags = "`#CatStory` `#AICatShort` `#CatDrama` `#ShortFilm` `#猫咪短剧` `#情感反转`"
+    sub_cfg = cfg.get("subtitles", {})
+    sub_mode = str(sub_cfg.get("mode") or "bilingual")
+    sub_enabled = bool(sub_cfg.get("enabled", True))
+    if not sub_enabled or sub_mode == "none":
+        deliverables_block = (
+            f"- Clean Silent Master MP4: `output/final_clean.mp4`\n"
+            f"- Cover: `output/cover.png`\n"
+            f"- Shot Count: {len(shots)}\n"
+        )
+    else:
+        deliverables_block = (
+            f"- Bilingual MP4: `output/final_bilingual.mp4`\n"
+            f"- Clean MP4: `output/final_clean.mp4`\n"
+            f"- Cover: `output/cover.png`\n"
+            f"- Subtitles: `subtitles/subtitles_zh.srt`, `subtitles/subtitles_en.srt`, `subtitles/subtitles_bilingual.srt`, `subtitles/subtitles_bilingual.ass`\n"
+            f"- Shot Count: {len(shots)}\n"
+        )
     content = (
         f"# Publishing Pack — {title_zh} / {title_en}\n\n"
         f"## Suggested Titles\n"
@@ -71,11 +90,7 @@ def _ensure_publishing_pack(project_dir: Path, cfg: dict, sb_doc: dict) -> Path:
         f"## Recommended Hashtags\n"
         f"{hashtags}\n\n"
         f"## Exported Deliverables\n"
-        f"- Bilingual MP4: `output/final_bilingual.mp4`\n"
-        f"- Clean MP4: `output/final_clean.mp4`\n"
-        f"- Cover: `output/cover.png`\n"
-        f"- Subtitles: `subtitles/subtitles_zh.srt`, `subtitles/subtitles_en.srt`, `subtitles/subtitles_bilingual.srt`, `subtitles/subtitles_bilingual.ass`\n"
-        f"- Shot Count: {len(shots)}\n"
+        f"{deliverables_block}"
     )
     pub_path.parent.mkdir(parents=True, exist_ok=True)
     pub_path.write_text(content, encoding="utf-8")

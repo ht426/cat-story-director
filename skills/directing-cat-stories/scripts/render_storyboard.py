@@ -355,6 +355,24 @@ def _build_hybrid_voice_manifest(cfg: dict, chars: list[dict], sb_doc: dict) -> 
     }
 
 
+def _build_foley_cuesheet_text(cfg: dict, sb_doc: dict) -> str:
+    shots = sb_doc.get("shots", [])
+    lines = [
+        f"# N5 Silent Visual Foley Cue Sheet — {sb_doc.get('title_zh') or cfg.get('project_name')} / {sb_doc.get('title_en') or ''}",
+        f"Style: {cfg.get('style_id')} | Story: {cfg.get('story_type_id')} | Narrative: N5 (Silent Visual Story)",
+        "Rule: ZERO spoken words, ZERO narration, ZERO dialogue — pure tactile ASMR Foley + full-dynamics instrumental score.",
+        "",
+        "## Per-Shot Foley Direction",
+    ]
+    for sh in shots:
+        sid = sh.get("shot_id", "")
+        beat = str(sh.get("story_beat") or "").upper()
+        dur = sh.get("estimated_duration_sec", 6.0)
+        foley = str(sh.get("audio_direction") or "Tactile ambient foley only, strictly no speech or music.").strip()
+        lines.append(f"[{sid} | {beat} | {dur}s] {foley}")
+    return "\n".join(lines)
+
+
 def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
     custom = str(cfg.get("audio", {}).get("bgm_prompt") or "").strip()
     if custom:
@@ -363,6 +381,16 @@ def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
     title = sb_doc.get("title_en") or sb_doc.get("title_zh") or cfg.get("project_name") or "cat short drama"
     story_id = str(cfg.get("story_type_id") or "S1")
     style_id = str(cfg.get("style_id") or "A1")
+    if story_id == "S5" or style_id == "A5":
+        return (
+            f"Create a {max(dur, 60)}-second strictly instrumental sweeping handcrafted shadow-box orchestral cinema score "
+            f"(NO vocals, NO lyrics, NO singing, NO choir) for the {dur}-second silent paper-cutout underdog cat short '{title}'. "
+            "Instrumentation: glistening celesta and acoustic harp arpeggios, expressive solo violin and warm legato cello, "
+            "subtle rhythmic wooden clockwork/scissor-like percussion ticks, and lush warm chamber strings swelling at 92 BPM. "
+            "Emotional arc: open delicate and wistful in rainy midnight blue melancholy, gather focused rhythmic momentum through midnight crafting, "
+            "drop into a brief hushed suspenseful shadow during the blackout, then soar into a luminous golden starlight orchestral bloom and warm triumphant curtain-call cadence fading cleanly out. "
+            "Full dynamic cinema expression designed to shine alongside crisp tactile paper-cut ASMR Foley with zero spoken dialogue."
+        )
     if story_id == "S4" or style_id == "A4":
         retro_hint = "nostalgic warm 16-bit retro music-box and acoustic chamber" if style_id == "A4" else "warm cozy festive storybook chamber"
         return (
@@ -584,6 +612,30 @@ def _render_html(
     else:
         hybrid_nav_html = ""
         hybrid_section_html = ""
+
+    has_silent_mode = active_narr_id == "N5"
+    if has_silent_mode:
+        foley_cuesheet_text = _build_foley_cuesheet_text(cfg, sb_doc)
+        silent_nav_html = '<a href="#silent">无声 Foley</a>'
+        silent_section_html = f"""
+  <details id="silent" class="accordion">
+    <summary><span>N5 纯无对白视觉与 Foley 音效台（Silent Visual &amp; Foley Cue Workbench）</span><span class="chip subtle">N5 纯无声模式 · 0 台词 0 字幕</span></summary>
+    <div class="accordion-body">
+      <div class="steps-grid" style="margin-bottom:12px;">
+        <div class="step-item"><span class="step-num">1</span><strong>0 对白 0 旁白 · 全球无障碍母版</strong>：所有镜头锁定无口型、无语言壁垒，纯靠肢体表演、光影反转与质感 Foley 讲故事，默认导出纯净无字幕母版 <code>output/final_clean.mp4</code>。</div>
+        <div class="step-item"><span class="step-num">2</span><strong>触感 ASMR Foley + 全动态交响配乐</strong>：Flow 专注输出精准物理音效（剪纸、雨滴、开关、掌声），后期叠加完整器乐配乐（推荐 <code>bgm_volume: 0.36</code>），无需人声压低即可拉满电影情绪。</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--muted);">已同步写入 <code>prompts/foley_cuesheet.txt</code></span>
+        <button class="btn primary" style="padding:7px 14px;font-size:12px;" onclick="copyText('foley-cuesheet-text', this)">Copy Foley Cue Sheet</button>
+      </div>
+      <pre class="prompt-pre" id="foley-cuesheet-text">{_esc(foley_cuesheet_text)}</pre>
+    </div>
+  </details>
+"""
+    else:
+        silent_nav_html = ""
+        silent_section_html = ""
 
     # Character Cards (vertical 3:4 portrait framing with top focus so cat ears & eyes are never cropped)
     char_cards_html: list[str] = []
@@ -931,6 +983,10 @@ def _render_html(
   .chip.beat-misunderstanding {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
   .chip.beat-reveal {{ background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.42); color: #e9d5ff; }}
   .chip.beat-warmth {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
+  .chip.beat-rejection {{ background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.42); color: #fecaca; }}
+  .chip.beat-craft {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
+  .chip.beat-darkness {{ background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.38); color: #bae6fd; }}
+  .chip.beat-radiance {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
   .chip.st-image_approved, .chip.st-video_approved, .chip.st-completed {{
     background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #bbf7d0;
   }}
@@ -1290,6 +1346,7 @@ def _render_html(
       {narration_nav_html}
       {dialogue_nav_html}
       {hybrid_nav_html}
+      {silent_nav_html}
       <a href="#story">完整剧本</a>
       <a href="#characters">角色档案 ({len(chars)})</a>
       <a href="#storyboard">分镜板 ({total_shots})</a>
@@ -1307,7 +1364,7 @@ def _render_html(
           <span class="chip id">{_esc(cfg["video"]["width"])}×{_esc(cfg["video"]["height"])} ({_esc(cfg["video"]["aspect_ratio"])})</span>
           <span class="chip subtle">{_esc(cfg["video"]["fps"])} FPS</span>
           <span class="chip subtle">预计时长 {total_est}s · {total_shots} 镜头</span>
-          <span class="chip subtle">原生音频 · 中英双语字幕</span>
+          <span class="chip subtle">{"纯无对白视觉 · 0 字幕全球母版" if cfg.get("subtitles", {}).get("mode") == "none" else "原生音频 · 中英双语字幕"}</span>
         </div>
       </div>
     </div>
@@ -1365,6 +1422,7 @@ def _render_html(
 {narration_section_html}
 {dialogue_section_html}
 {hybrid_section_html}
+{silent_section_html}
   <details id="story" class="accordion">
     <summary><span>完整故事剧本（story.md）</span><span class="hint">点击展开 / 收起</span></summary>
     <div class="accordion-body">
@@ -1501,6 +1559,9 @@ def main(argv: list[str] | None = None) -> int:
         chars_list = chars_doc.get("characters", [])
         (prompts_dir / "hybrid_voice_script.txt").write_text(_build_hybrid_voice_script_text(cfg, chars_list, sb_doc) + "\n", encoding="utf-8")
         save_json(prompts_dir / "hybrid_voice_manifest.json", _build_hybrid_voice_manifest(cfg, chars_list, sb_doc))
+
+    if active_narr_id == "N5":
+        (prompts_dir / "foley_cuesheet.txt").write_text(_build_foley_cuesheet_text(cfg, sb_doc) + "\n", encoding="utf-8")
 
     md_path = project_dir / "storyboard.md"
     md_path.write_text(_render_markdown(cfg, story_text, chars_doc.get("characters", []), sb_doc.get("shots", [])), encoding="utf-8")

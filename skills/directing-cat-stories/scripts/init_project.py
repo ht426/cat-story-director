@@ -31,10 +31,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--duration", type=int, default=55, help="Target duration in seconds (default: 55)")
     p.add_argument("--aspect-ratio", choices=("9:16", "16:9"), default="9:16", help="Video aspect ratio: 9:16 (vertical) or 16:9 (horizontal)")
     p.add_argument("--fps", type=int, choices=(24, 30), default=30, help="Target frame rate: 30 (default) or 24 (cinema look)")
-    p.add_argument("--dialogue-mode", choices=("sparse", "silent", "narrated", "dialogue", "hybrid"), default=None, help="Dialogue strategy: sparse (N1), silent (visual-only), narrated (N2), dialogue (N3), or hybrid (N4 narrator + dialogue)")
+    p.add_argument("--dialogue-mode", choices=("sparse", "silent", "narrated", "dialogue", "hybrid"), default=None, help="Dialogue strategy: sparse (N1), silent (N5 visual-only), narrated (N2), dialogue (N3), or hybrid (N4 narrator + dialogue)")
     p.add_argument("--dialogue-lang", choices=("zh-CN", "en"), default=None, help="Spoken dialogue or narration language (defaults to en for N2/N3/N4, zh-CN for N1)")
     p.add_argument("--narration-source", choices=("flow_native", "voiceover_track"), default="flow_native", help="N2 narration audio source: flow_native (default zero-tool English) or voiceover_track (plug in custom recording/TTS)")
-    p.add_argument("--subtitle-mode", choices=("bilingual", "zh", "en", "none"), default="bilingual", help="Subtitle output mode")
+    p.add_argument("--subtitle-mode", choices=("bilingual", "zh", "en", "none"), default=None, help="Subtitle output mode (defaults to none for N5, bilingual for N1-N4)")
     p.add_argument("--subtitle-style", choices=("cinema", "warm_gold", "compact"), default="cinema", help="Subtitle visual preset")
     p.add_argument("--cut-style", choices=("hard_cut", "soft_dip"), default="hard_cut", help="Scene cut style: hard_cut (default) or soft_dip")
     p.add_argument("--cover-mode", choices=("extract_frame", "ai_poster"), default="extract_frame", help="Cover strategy: extract_frame (default) or ai_poster")
@@ -93,11 +93,12 @@ def main(argv: list[str] | None = None) -> int:
         project_cfg["subtitles"]["margin_v"] = 260
     project_cfg["video"]["fps"] = args.fps
     project_cfg["video"]["target_duration_seconds"] = args.duration
-    mode_by_narrative = {"N2": "narrated", "N3": "dialogue", "N4": "hybrid"}
+    mode_by_narrative = {"N2": "narrated", "N3": "dialogue", "N4": "hybrid", "N5": "silent"}
     default_dialogue_mode = mode_by_narrative.get(args.narrative, "sparse")
     dialogue_mode = args.dialogue_mode or default_dialogue_mode
     dialogue_lang = args.dialogue_lang or ("en" if args.narrative in ("N2", "N3", "N4") else "zh-CN")
     narration_source = args.narration_source or "flow_native"
+    subtitle_mode = args.subtitle_mode or ("none" if args.narrative == "N5" else "bilingual")
     project_cfg["audio"]["dialogue_mode"] = dialogue_mode
     project_cfg["audio"]["dialogue_lang"] = dialogue_lang
     project_cfg["audio"]["narration_source"] = narration_source
@@ -105,11 +106,11 @@ def main(argv: list[str] | None = None) -> int:
     project_cfg["audio"]["narrator_voice_profile"] = ""
     project_cfg["audio"]["foley_duck_volume"] = 0.55
     project_cfg["audio"]["mute_clip_audio"] = False
-    project_cfg["subtitles"]["enabled"] = args.subtitle_mode != "none"
-    project_cfg["subtitles"]["mode"] = args.subtitle_mode
+    project_cfg["subtitles"]["enabled"] = subtitle_mode != "none"
+    project_cfg["subtitles"]["mode"] = subtitle_mode
     project_cfg["subtitles"]["style_preset"] = args.subtitle_style
     lang_map = {"bilingual": ["zh-CN", "en"], "zh": ["zh-CN"], "en": ["en"], "none": []}
-    project_cfg["subtitles"]["languages"] = lang_map[args.subtitle_mode]
+    project_cfg["subtitles"]["languages"] = lang_map[subtitle_mode]
     project_cfg.setdefault("editing", {})["cut_style"] = args.cut_style
     project_cfg["editing"]["cover_mode"] = args.cover_mode
     project_cfg["flow"]["mode"] = args.flow_mode
@@ -126,6 +127,7 @@ def main(argv: list[str] | None = None) -> int:
             "S2": "Hook -> Setup -> Escalation -> Chaos -> Punchline",
             "S3": "Hook -> Pressure -> Humiliation -> Turnaround -> Triumph",
             "S4": "Hook -> Chill -> Misunderstanding -> Reveal -> Warmth",
+            "S5": "Hook -> Rejection -> Craft -> Darkness -> Radiance",
         }
         beat_arc = beat_arc_map.get(args.story, "Hook -> Conflict -> Struggle -> Twist -> Payoff")
         story_path.write_text(

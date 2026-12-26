@@ -93,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     is_narrated_mode = str(cfg.get("narrative_mode_id") or "") == "N2"
     is_dialogue_mode = str(cfg.get("narrative_mode_id") or "") == "N3"
     is_hybrid_mode = str(cfg.get("narrative_mode_id") or "") == "N4"
+    is_silent_mode = str(cfg.get("narrative_mode_id") or "") == "N5"
     audio_cfg = cfg.get("audio", {})
     narration_source = str(audio_cfg.get("narration_source") or "flow_native")
     global_voice_profile = str(audio_cfg.get("narrator_voice_profile") or "").strip()
@@ -173,6 +174,10 @@ def main(argv: list[str] | None = None) -> int:
         if is_hybrid_mode and shot_has_narr and shot_has_dlg:
             warnings.append(
                 f"Shot '{sid}' has both narration and dialogue simultaneously (N4 Hybrid recommends 1 voice role per 6s shot for clean Flow audio)."
+            )
+        if is_silent_mode and (shot_has_narr or shot_has_dlg):
+            warnings.append(
+                f"Shot '{sid}' contains spoken dialogue or narration, but narrative mode is N5 (Silent Visual Story — keep dialogue and narration null)."
             )
 
     if is_narrated_mode and narrated_count == 0:

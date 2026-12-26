@@ -4,6 +4,24 @@ All notable changes to **Cat Story Director** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [0.5.0] - 2026-12-26
+
+### Added
+- **Three New Orthogonal Creative Modules** (completing all 5 core narrative modes `N1`–`N5` and unlocking **`5 × 5 × 5 = 125`** mix-and-match combinations with zero architectural rewrites):
+  - **Visual Style `A5`** (`styles/A5-paper-cutout/`): Paper Cutout (`立体剪纸灯箱动画`) — handcrafted multi-layered backlit shadow-box colored cardstock dioramas, physical drop shadows, golden LED backlight perforations, and strict anti-3D-inflation / zero-text rules.
+  - **Story Type `S5`** (`stories/S5-underdog-story/`): Underdog Story (`穷猫逆袭`) — 5-beat craft-driven triumph arc (`Hook -> Rejection -> Craft -> Darkness -> Radiance`) turning humble scraps into a breathtaking showcase reversal.
+  - **Narrative Mode `N5`** (`narratives/N5-silent-visual/`): Silent Visual Story (`纯无对白视觉叙事`) — borderless pure visual pantomime with zero spoken words, zero narration, zero lip-sync risk, crisp tactile ASMR Foley, sweeping full-dynamics instrumental score, and automatic `subtitle_mode = "none"` global silent master export.
+- **Silent Visual & Foley Cue Workbench (`N5`)**:
+  - `init_project.py` automatically defaults `--narrative N5` projects to `dialogue_mode = "silent"`, `subtitle_mode = "none"`, `subtitles.enabled = false`, and `languages = []`, and adds the `S5` beat arc (`Hook -> Rejection -> Craft -> Darkness -> Radiance`).
+  - `validate_config.py` validates `N5` projects and warns if any shot contains unintended spoken dialogue or narration.
+  - `render_storyboard.py` renders a dedicated `#silent` **Silent Visual & Foley Cue Workbench** card in `storyboard.html`, exports `prompts/foley_cuesheet.txt`, adds `S5` beat chip CSS (`beat-rejection`, `beat-craft`, `beat-darkness`, `beat-radiance`), and auto-generates sweeping shadow-box orchestral cinema score prompts for `A5`/`S5`.
+  - `export_project.py` adds `A5`/`S5` hashtags and lists `Clean Silent Master MP4: output/final_clean.mp4` accurately in `publishing.md` for `subtitle_mode = "none"` exports.
+- **Verified V0.5 Silent Paper-Cutout Demo** (`examples/scrap-paper-tailor/`): *The Scrap-Paper Tailor* / 《碎纸片小裁缝》 (`A5 + S5 + N5`) — 2 locked Nano Banana shadow-box cardstock portraits (Tailor Kip · Director Blanche) + 7 full-bleed `16:9` frames (`9/9` first-try zero regens), 7 Google Flow `Veo 3.1 - Lite` (`16:9`, `720p`, `6s`, `x1`) pure tactile ASMR Foley clips (`35 Flow credits total`, `7/7` first-try zero errors, zero accidental speech), `59.95s` Google Lyria orchestral score (*The Clockmaker's Quiet Hours*, `soft_dip` scene transitions, `-19.0 dB` mean / `-0.9 dB` peak at `48 kHz`), `42.2s` `1920×1080 @ 24 FPS` pure zero-subtitle global silent master (`output/final_clean.mp4`), plus `docs/demo_v05_preview.gif` (`1.91 MB`) and `docs/demo_v05_showcase.jpg`.
+- **Expanded Automated Integration Test Suite** (`tests/test_pipeline.py`): Expanded from `10` to `11` tests (`test_11_v05_modules_a5_s5_n5_silent_zero_subtitle_export`) verifying `A5/S5/N5` registries, cross-combinations, `16:9 @ 24 FPS` auto zero-subtitle initialization, `prompts/foley_cuesheet.txt` + `#silent` workbench, `gates.subtitles.status == "skipped"`, and clean `1920×1080 @ 24 FPS` silent export.
+
+### Fixed
+- **Broadcast True-Peak Limiting & Standard `48 kHz` AAC Output (`compose_video.py`)**: Disabled `alimiter` auto-makeup gain (`alimiter=limit=0.89:attack=5:release=50:level=disabled`) and added explicit post-`loudnorm` `aresample=48000` so mixed multi-stem exports maintain a strict `-1.0 dB` ceiling and standard `48 kHz` stereo AAC sample rate instead of `loudnorm`'s upsampled `96 kHz`.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added

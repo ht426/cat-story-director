@@ -1,0 +1,67 @@
+{
+  "project_name": "scrap-paper-tailor",
+  "style_id": "A5",
+  "characters": [
+    {
+      "character_id": "CHAR_TAILOR_KIP",
+      "linked_character_id": null,
+      "name": "Tailor Kip",
+      "name_zh": "小裁缝吉普",
+      "breed": "Hand-cut layered matte charcoal-black cardstock shorthair cat",
+      "age_stage": "Young adult (humble artisan)",
+      "gender": "Male",
+      "family_role": "Underdog Protagonist",
+      "fur_color": "Deep matte charcoal-black textured cotton cardstock with crisp hand-cut bevel edges and subtle pale parchment paper highlights on inner ears and chin",
+      "tabby_pattern": "Flat layered charcoal cardstock silhouette with fine paper fiber grain and crisp white paper whisker slivers",
+      "facial_features": "Round expressive layered paper face, oversized luminous golden-amber paper cutout eyes with tiny crisp white paper dot catchlights, tiny crimson paper triangle nose",
+      "eye_color": "Warm glowing golden-amber",
+      "ear_shape": "Alert pointed triangular charcoal cardstock ears with pale cream paper inner-ear cutouts",
+      "body_proportions": "Compact upright anthropomorphic layered paper-puppet cat (~3.3 heads tall), flat stacked cardstock planes casting real physical drop shadows, simple rounded black cardstock mitten paws (no human fingers)",
+      "outfit": "Humble patched warm kraft-paper waistcoat stitched with small cream and indigo scrap-paper patches over a muted slate-blue layered paper shirt with rolled sleeves",
+      "accessories": "Gleaming miniature metallic gold-foil tailor scissors tucked in waistcoat pocket or held in paws; carries a folded gold-foil starlight coat sketch",
+      "personality": "Earnest, patient, resilient, quietly brilliant craftsperson",
+      "voice_profile": "",
+      "signature_gestures": "Tilting head with bright hopeful eyes, snipping cardstock with steady delicate paw precision, bowing humbly with one paw over chest",
+      "immutable_traits": [
+        "Flat stacked matte charcoal-black cardstock cat (~3.3 heads tall) with real paper thickness and physical drop shadows",
+        "Oversized glowing golden-amber cutout eyes with crisp white dot highlights and tiny crimson paper nose",
+        "Humble patched warm kraft-paper waistcoat with cream and indigo scrap-paper patches over slate-blue paper shirt",
+        "Miniature metallic gold-foil tailor scissors accessory",
+        "Simple rounded cardstock mitten paws (zero human fingers, zero 3D CGI fur)"
+      ],
+      "reference_images": [
+        "characters/CHAR_TAILOR_KIP_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_DIRECTOR_BLANCHE",
+      "linked_character_id": null,
+      "name": "Director Blanche",
+      "name_zh": "总监布兰琪",
+      "breed": "Hand-cut layered ivory-white textured cardstock Persian cat",
+      "age_stage": "Mature adult (elite fashion house director)",
+      "gender": "Female",
+      "family_role": "Elite Rival Gatekeeper",
+      "fur_color": "Crisp multilayered ivory-white textured cotton cardstock with scalloped fluffy Persian paper cheek tufts and sculpted paper forehead crest",
+      "tabby_pattern": "Pristine layered ivory paper planes with delicate silver-cream paper edge bevels and soft physical shadows",
+      "facial_features": "Haughty angular layered Persian paper face, narrow icy-emerald cutout eyes with sharp dark paper lashes, petite blush-pink paper nose",
+      "eye_color": "Icy emerald green",
+      "ear_shape": "Small poised ivory cardstock Persian ears framed by scalloped layered paper tufts",
+      "body_proportions": "Tall regal upright anthropomorphic layered paper-puppet cat (~4.2 heads tall), towering slender aristocratic paper silhouette, simple rounded ivory cardstock mitten paws (no human fingers)",
+      "outfit": "Opulent pleated deep burgundy velvet-paper couture gown with towering crisp ivory pleated paper ruffle collar and metallic gold-foil cuff trim",
+      "accessories": "Delicate metallic gold-foil monocle on a fine gold thread resting over her right eye",
+      "personality": "Aloof, status-obsessed, dismissive at first, genuinely humbled by true artistry at the climax",
+      "voice_profile": "",
+      "signature_gestures": "Peering downward through gold-foil monocle, dismissing with a stiff upturned paper paw, lowering her monocle in speechless awe",
+      "immutable_traits": [
+        "Tall regal ivory-white layered cardstock Persian cat (~4.2 heads tall) with scalloped fluffy paper cheek tufts",
+        "Narrow icy-emerald cutout eyes with a delicate metallic gold-foil monocle over her right eye",
+        "Opulent pleated deep burgundy velvet-paper couture gown with towering ivory paper ruffle collar and gold-foil trim",
+        "Flat stacked paper-cutout relief with crisp scissor edges and real physical shadow-box drop shadows (zero 3D CGI fur)"
+      ],
+      "reference_images": [
+        "characters/CHAR_DIRECTOR_BLANCHE_ref.jpg"
+      ]
+    }
+  ]
+}

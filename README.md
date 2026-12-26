@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
-  <img src="https://img.shields.io/badge/V0.4-A1--A4%20%C2%B7%20S1--S4%20%C2%B7%20N1--N4-a78bfa.svg?style=flat-square" alt="V0.4 Modules"/>
-  <img src="https://img.shields.io/badge/Tests-10%2F10%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/V0.5-A1--A5%20%C2%B7%20S1--S5%20%C2%B7%20N1--N5-a78bfa.svg?style=flat-square" alt="V0.5 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-11%2F11%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 **Cat Story Director** (`directing-cat-stories`) turns a single natural-language idea into a complete AI cat short drama ready for TikTok, YouTube Shorts, Instagram Reels, Douyin, or YouTube (`9:16` vertical `1080×1920` default, plus `16:9` widescreen `1920×1080` and `24/30 FPS`).
 
-**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · `4×4×4 = 64` Modular Combos · Native Flow Audio + Narration, Multi-Character Dialogue & Hybrid Voice + BYO Custom Dubbing · `9:16` & `16:9 @ 24/30 FPS` · Optional Cinema BGM · Bilingual ASS Subtitles.**
+**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · `5×5×5 = 125` Modular Combos (All 5 Core Narrative Modes Complete) · Native Flow Audio + Narration, Multi-Character Dialogue, Hybrid Voice & Pure Silent ASMR Foley + BYO Custom Dubbing · `9:16` & `16:9 @ 24/30 FPS` · Optional Cinema BGM · Bilingual ASS or Pure 0-Subtitle Global Masters.**
 
 ---
 
@@ -146,9 +146,38 @@
 </p>
 <p align="center"><sub>Top: 2 locked Nano Banana 16-bit pixel portraits (Kitten Pip · Baker Arthur) + 2 storyboard frames ｜ Bottom: Real exported V0.4 final frames with burned Chinese + English subtitles</sub></p>
 
-### Style & Module Gallery (V0.4 · `4 × 4 × 4 = 64` Mix-and-Match Combinations)
+---
 
-> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified. Because all three dimensions are decoupled, `A1`–`A4`, `S1`–`S4`, and `N1`–`N4` freely cross-combine into **64 verified combinations** (e.g., `A4 + S3 + N3` pixel-art workplace comedy or `A3 + S4 + N4` watercolor holiday special).
+<table>
+  <tr>
+    <td width="380" align="center" valign="top">
+      <img src="docs/demo_v05_preview.gif" alt="V0.5 Paper Cutout Shadow-Box 16:9 Demo 5.5s Highlight Preview GIF" width="360" /><br/>
+      <sub><b>Verified V0.5 Premiere Cut (16:9 · 24 FPS · 5.5s Loop · 0 Subtitles)</b><br/><i>The Scrap-Paper Tailor</i></sub>
+    </td>
+    <td valign="top">
+      <h3>Verified V0.5 End-to-End Production Report (<code>16:9</code> Backlit Paper-Cutout Silent Cinema)</h3>
+      <p>Fifth verified short film showcasing V0.5's handcrafted multi-layered backlit shadow-box paper cutout style, underdog triumph arc, and borderless pure silent visual storytelling (completing all 5 core narrative modes <code>N1</code>–<code>N5</code>). Reproducible configs live in <a href="examples/scrap-paper-tailor/"><code>examples/scrap-paper-tailor/</code></a>:</p>
+      <ul>
+        <li><b>Modules Loaded</b>: <code>A5</code> Paper Cutout (Shadow-Box Diorama) + <code>S5</code> Underdog Story + <code>N5</code> Silent Visual Story (0 spoken words, 0 subtitles default)</li>
+        <li><b>Cardstock Cast &amp; Widescreen Frames</b>: Built-in Nano Banana generated 2 locked layered cardstock portraits (Tailor Kip · Director Blanche) + 7 full-bleed <code>16:9</code> shadow-box frames (<b>9/9 first-try verified</b>, zero outer mat borders, zero text on the Golden Scissors emblem)</li>
+        <li><b>Pure Tactile ASMR Foley Clips</b>: Google Flow <code>Veo 3.1 - Lite</code> (<code>16:9</code> · <code>720p</code> · <code>6s</code> · <code>x1</code>) rendered all 7 stereo 48kHz Foley clips (<b>35 Flow credits total</b>, 7/7 first-try zero errors: crisp atelier paper rustle, rainy door latch, rhythmic golden scissor snips, blackout relay clicks, brass toggle switch + awe crowd gasp, and warm curtain-call applause with zero unintended speech)</li>
+        <li><b>Sweeping Shadow-Box Orchestral Score</b>: <code>59.95s</code> Google Lyria pure instrumental orchestral score (<i>The Clockmaker's Quiet Hours</i>) mixed full-dynamics via <code>compose_video.py</code> with <code>soft_dip</code> scene transitions and broadcast <code>-1.0 dB</code> true-peak limiting (measured <code>-19.0 dB</code> mean / <code>-0.9 dB</code> peak at <code>48 kHz</code>)</li>
+        <li><b>Deliverables</b>: <code>42.2s</code> <code>1920×1080 @ 24 FPS</code> pure global silent master MP4 (<code>output/final_clean.mp4</code>) + cover + publishing pack + offline HTML workbench (including <code>prompts/foley_cuesheet.txt</code> &amp; <code>#silent</code> Foley workbench)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### V0.5 Paper-Cutout Cast Consistency & `16:9` Silent Cinema Wall
+
+<p align="center">
+  <img src="docs/demo_v05_showcase.jpg" alt="V0.5 Paper Cutout Shadow-Box Cast and 16:9 Silent Final Cut Showcase" width="100%" />
+</p>
+<p align="center"><sub>Top: 2 locked Nano Banana shadow-box portraits (Tailor Kip · Director Blanche) + Midnight Starlight Coat craft frame ｜ Bottom: Real exported V0.5 <code>16:9 @ 24 FPS</code> pure 0-subtitle silent cinema frames</sub></p>
+
+### Style & Module Gallery (V0.5 · `5 × 5 × 5 = 125` Mix-and-Match Combinations)
+
+> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified. Because all three dimensions are decoupled, `A1`–`A5`, `S1`–`S5`, and `N1`–`N5` (all 5 core narrative modes complete) freely cross-combine into **125 verified combinations** (e.g., `A5 + S1 + N5` silent paper-cutout family drama or `A3 + S5 + N2` narrated watercolor underdog story).
 
 | Module Combo | Visual Style | Story Type | Narrative Mode | Status | Verified Demo |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -156,7 +185,8 @@
 | **`A2 + S2 + N2`** | `A2` Clay Animation (Stop-Motion) | `S2` Comedy & Daily Antics | `N2` Narrated Storytelling (English default + BYO dubbing) | **V0.2 Verified** | [examples/chef-orange-noodles/](examples/chef-orange-noodles/) |
 | **`A3 + S3 + N3`** | `A3` Cozy Illustration (Watercolor) | `S3` Workplace Story | `N3` Dialogue Story (Multi-Character English + BYO multi-voice) | **V0.3 Verified** | [examples/logged-off-at-six/](examples/logged-off-at-six/) |
 | **`A4 + S4 + N4`** | `A4` Pixel Art (16-Bit Retro) | `S4` Holiday Special (Christmas) | `N4` Hybrid Story (Narrator + Dialogue + BYO multi-role) | **V0.4 Verified** | [examples/christmas-pixel-parcel/](examples/christmas-pixel-parcel/) |
-| *Cross-Combos* | `A1` / `A2` / `A3` / `A4` | `S1` / `S2` / `S3` / `S4` | `N1` / `N2` / `N3` / `N4` | **Supported (`64` combos)** | Select any mix at Gate 1 |
+| **`A5 + S5 + N5`** | `A5` Paper Cutout (Backlit Shadow-Box) | `S5` Underdog Story | `N5` Silent Visual Story (0 Speech · Tactile Foley · 0-Subtitle Master) | **V0.5 Verified** | [examples/scrap-paper-tailor/](examples/scrap-paper-tailor/) |
+| *Cross-Combos* | `A1` / `A2` / `A3` / `A4` / `A5` | `S1` / `S2` / `S3` / `S4` / `S5` | `N1` / `N2` / `N3` / `N4` / `N5` | **Supported (`125` combos)** | Select any mix at Gate 1 |
 | *Upcoming Modules* | *Extensible via `styles/registry.json`* | *Extensible via `stories/registry.json`* | *Extensible via `narratives/registry.json`* | *Added per release* | *Published with real preview* |
 
 ---
@@ -195,7 +225,10 @@ Make a 42-second 16:9 widescreen 24 FPS Cozy Illustration (A3) workplace story (
 # 5. Create a V0.4 16-bit Pixel Art Christmas Special with hybrid English narration + dialogue
 Make a 42-second 9:16 vertical 24 FPS 16-bit Pixel Art (A4) Christmas holiday special (S4) with hybrid English narration and character dialogue (N4) about a shivering kitten returning a grumpy baker cat's lost shop key on Christmas Eve.
 
-# 6. Resume / Single-shot fix / Zero-credit subtitle edit / Plug in your own custom dubbing
+# 6. Create a V0.5 16:9 24 FPS Backlit Paper-Cutout Underdog Silent Short (0 subtitles, global cinema)
+Make a 42-second 16:9 widescreen 24 FPS Paper Cutout shadow-box (A5) underdog triumph story (S5) using pure Silent Visual Storytelling (N5, zero dialogue, zero subtitles, tactile ASMR Foley + orchestral score) about a poor scrap-paper tailor cat whose backlit starlight coat saves a blacked-out fashion showcase.
+
+# 7. Resume / Single-shot fix / Zero-credit subtitle edit / Plug in your own custom dubbing
 Resume my unfinished cat story project / Regenerate only shot_05 while keeping character identity locked / Switch subtitles to warm_gold Chinese-only and re-export / Mix my custom voiceover audio/narration.mp3 or audio/vo_shot_XX.wav into the final cut.
 ```
 
@@ -227,10 +260,10 @@ Every option provides a smart recommended default for one-click approval while r
 
 | Confirmation Gate | Configurable Option | Choices (Recommended Default First) |
 | :--- | :--- | :--- |
-| **Gate 1: Brief & Format** | Visual / Story / Narrative Modules | `A1`–`A4` (Photorealistic / Clay / Watercolor / 16-Bit Pixel); `S1`–`S4` (Family / Comedy / Workplace / Holiday); `N1`–`N4` (Visual-First / Narrated / Dialogue / Hybrid) — **`64` combos** |
+| **Gate 1: Brief & Format** | Visual / Story / Narrative Modules | `A1`–`A5` (Photorealistic / Clay / Watercolor / 16-Bit Pixel / Paper Cutout); `S1`–`S5` (Family / Comedy / Workplace / Holiday / Underdog); `N1`–`N5` (Visual-First / Narrated / Dialogue / Hybrid / Silent Visual) — **`125` combos** |
 | **Gate 1: Brief & Format** | Aspect Ratio & FPS | `9:16` vertical (`1080×1920`) / `16:9` widescreen (`1920×1080`); `30 FPS` / `24 FPS` cinema look |
 | **Gate 1: Brief & Format** | Target Duration & Pacing | `55–60s` (`8–10` shots) / `42–45s` (`6–7` shots) / `30s` (`4–5` shots) / custom |
-| **Gate 1: Brief & Format** | Dialogue & Narration Voice Plan | `N1`: `sparse`/`silent`; `N2`: English narrator (`narration_manifest.json`); `N3`: Multi-character English dialogue (`dialogue_manifest.json`); `N4`: **Hybrid English narrator + dialogue** (1 voice role per shot + BYO multi-role `prompts/hybrid_voice_manifest.json`) |
+| **Gate 1: Brief & Format** | Dialogue & Narration Voice Plan | `N1`: `sparse`/`silent`; `N2`: English narrator (`narration_manifest.json`); `N3`: Multi-character English dialogue (`dialogue_manifest.json`); `N4`: Hybrid English narrator + dialogue (`hybrid_voice_manifest.json`); `N5`: **Pure Silent Visual** (0 speech, tactile ASMR Foley `prompts/foley_cuesheet.txt`, auto `subtitle_mode = "none"`) |
 | **Gate 1: Brief & Format** | Subtitle Mode & Style Preset | `bilingual` (`zh+en`) / `zh` / `en` / `none`; visual presets `cinema` / `warm_gold` / `compact` |
 | **Gate 1: Brief & Format** | Optional Full-Length BGM | Pure Flow native audio (add trending platform music later) / Full-length instrumental BGM (fade-in/out + dialogue ducking) |
 | **Gate 2: Story & Cast** | Tone & Twist Direction | Presents 2–3 distinct emotional/twist directions for broad themes before locking `story.md` & `character_bible.json` |
@@ -250,15 +283,16 @@ cat-story-director/
 │   ├── he-left-his-family/             # V0.1 verified demo configs (A1 + S1 + N1, 9:16 30fps)
 │   ├── chef-orange-noodles/            # V0.2 verified demo configs (A2 + S2 + N2, 9:16 30fps)
 │   ├── logged-off-at-six/              # V0.3 verified demo configs (A3 + S3 + N3, 16:9 24fps)
-│   └── christmas-pixel-parcel/         # V0.4 verified demo configs (A4 + S4 + N4, 9:16 24fps)
-├── tests/test_pipeline.py              # 10 end-to-end automated integration tests (unittest)
+│   ├── christmas-pixel-parcel/         # V0.4 verified demo configs (A4 + S4 + N4, 9:16 24fps)
+│   └── scrap-paper-tailor/             # V0.5 verified demo configs (A5 + S5 + N5, 16:9 24fps silent)
+├── tests/test_pipeline.py              # 11 end-to-end automated integration tests (unittest)
 ├── projects/<project_name>/            # Local per-drama workspaces (gitignored)
 └── skills/directing-cat-stories/       # Core Antigravity Skill package
     ├── SKILL.md                        # Core director orchestrator entry point
     ├── references/                     # 10 on-demand stage manuals
-    ├── styles/                         # Visual Style library (A1 · A2 · A3 · A4)
-    ├── stories/                        # Story Type library (S1 · S2 · S3 · S4)
-    ├── narratives/                     # Narrative Mode library (N1 · N2 · N3 · N4)
+    ├── styles/                         # Visual Style library (A1 · A2 · A3 · A4 · A5)
+    ├── stories/                        # Story Type library (S1 · S2 · S3 · S4 · S5)
+    ├── narratives/                     # Narrative Mode library (N1 · N2 · N3 · N4 · N5)
     ├── templates/                      # Starter project/character/storyboard/ASS/video-prompt templates
     ├── assets/                         # Shared-asset licensing policy
     └── scripts/                        # 12 zero-dependency Python 3.10+ & FFmpeg automation scripts
@@ -287,7 +321,7 @@ See [docs/architecture.md](docs/architecture.md) for contributor module guidelin
 3. **Google Flow Clips (+ Optional BGM)**:
    - Open `projects/<name>/storyboard.html`, click **Copy Video Prompt**, paste into [Google Flow](https://flow.google.com/) (`Video` · `Frames` · `Veo 3.1 - Lite`), and save clips to `clips/<shot_id>.mp4`.
    - *(Optional)* Copy the tailored instrumental prompt from the **BGM** card in `storyboard.html`, generate via Gemini Music / Flow Music / Suno, and save as `audio/bgm.mp3`.
-   - *(Optional · `N2`/`N3`/`N4` BYO Custom Dubbing)* Open the **Narration** (`N2`), **Dialogue** (`N3`), or **Hybrid Voice** (`N4`) workbench card in `storyboard.html` (or read `prompts/narration_manifest.json` / `prompts/dialogue_manifest.json` / `prompts/hybrid_voice_manifest.json`), generate your own voiceover or multi-role dubs with any TTS/voice-acting tool or microphone, drop either a full `audio/narration.mp3` or per-shot `audio/vo_shot_01.wav`–`vo_shot_XX.wav` into `audio/`, and `export_project.py` automatically mixes 3 stems (Voiceover + attenuated Flow foley + ducked BGM). Use `--mute-clip-audio` if replacing already-spoken Flow clips.
+   - *(Optional · `N2`/`N3`/`N4` BYO Custom Dubbing · `N5` Silent Foley)* Open the **Narration** (`N2`), **Dialogue** (`N3`), **Hybrid Voice** (`N4`), or **Silent Foley Cue** (`N5`, exporting `prompts/foley_cuesheet.txt`) workbench card in `storyboard.html` (or read `prompts/*_manifest.json`), plug in your own custom dubbing via `audio/narration.mp3` or per-shot `audio/vo_shot_01.wav`–`vo_shot_XX.wav`, and `export_project.py` automatically mixes 3 stems with broadcast `-1.0 dB` true-peak limiting. Use `--mute-clip-audio` if replacing already-spoken Flow clips.
 4. **One-Command Export & Tests**:
 
 ```bash
@@ -300,7 +334,7 @@ python skills/directing-cat-stories/scripts/export_project.py projects/<name> --
 # Instant subtitle-only re-burn on top of final_clean.mp4 (0 Flow credits)
 python skills/directing-cat-stories/scripts/export_project.py projects/<name> --only-subtitles
 
-# Run all 10 automated integration tests
+# Run all 11 automated integration tests
 python -m unittest discover -s tests -v
 ```
 

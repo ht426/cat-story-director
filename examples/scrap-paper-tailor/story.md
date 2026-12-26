@@ -1,0 +1,18 @@
+# 《碎纸片小裁缝》 / The Scrap-Paper Tailor
+
+- **Visual Style**: `A5` — Paper Cutout (`立体剪纸灯箱动画` · Multi-layered Backlit Shadow-Box Cardstock Diorama)
+- **Story Type**: `S5` — Underdog Story (`穷猫逆袭` · `Hook -> Rejection -> Craft -> Darkness -> Radiance`)
+- **Narrative Mode**: `N5` — Silent Visual Story (`纯无对白视觉叙事` · Pure Global 0-Subtitle Cinema Master)
+- **Format**: `16:9` Widescreen (`1920×1080`) · `24 FPS` · `~42s` (`7 shots × 6s`) · `soft_dip` scene transitions · Tactile Paper-Cut ASMR Foley + Sweeping Shadow-Box Orchestral Score
+
+## Premise
+In a handcrafted city built from stacked backlit cardstock lightboxes, poor patched-paper black cat tailor **Kip** brings his delicate gold-foil starlight coat sketch to haughty luxury boutique Director **Blanche**—a towering ivory-white layered cardstock Persian cat in burgundy velvet-paper couture. Blanche coldly sweeps Kip's humble sketch out into a rainy sidewalk bin. Undeterred, Kip returns to his tiny midnight attic and—armed only with warm candlelight, midnight-blue cardstock scraps, and tiny golden tailor scissors—cuts an intricate multi-layered **Starlight Coat** perforated with constellation stars. On the night of the City Fashion Showcase, a sudden power blackout plunges Blanche's grand boutique window into deep cobalt gloom. From his humble corner box across the square, Kip clicks on a tiny brass lantern switch: radiant golden starlight bursts through the cutout coat, illuminating the entire dark street, drawing the amazed crowd to his window, humbling Blanche in silent awe, and crowning Kip beneath a glowing backlit **Golden Scissors** shop emblem.
+
+## 5-Beat Visual Arc (`Hook -> Rejection -> Craft -> Darkness -> Radiance`)
+1. **Hook (`shot_01`, `SC01`, `0–6s`)**: Inside Blanche's gilded shadow-box atelier, humble patched-paper Kip eagerly presents his gold-foil starlight dress sketch upward to towering, icy-eyed Blanche peering through her gold monocle.
+2. **Rejection (`shot_02`, `SC01`, `6–12s`)**: Outside in cool cobalt paper rain, Blanche's burgundy-sleeved paw sweeps the crumpled sketch into a cardboard street bin and withdraws; drenched Kip kneels quietly beside the soggy scraps, eyes igniting with quiet resolve.
+3. **Craft (`shot_03`, `SC02`, `12–18s`)**: Midnight backlit attic close-up — warm candle lightbox glow illuminates Kip's focused amber eyes and steady paws as gleaming gold tailor scissors snip crisp constellation star shapes out of midnight-blue cardstock (tactile scissor ASMR).
+4. **Craft (`shot_04`, `SC02`, `18–24s`)**: Kip lifts the finished multi-layered midnight-and-gold cutout **Starlight Coat** in front of the glowing candle lamp—golden starbeams burst straight through the intricate paper perforations across his awestruck face.
+5. **Darkness (`shot_05`, `SC03`, `24–30s`)**: Twilight City Fashion Showcase — grand velvet-paper display lights flicker and shut off, plunging Blanche's luxury window into deep cobalt blackout while Blanche freezes behind the dark glass in panicked helplessness.
+6. **Radiance (`shot_06`, `SC03`, `30–36s`)**: Across the dim square at his humble wooden shadow-box booth, Kip clicks a tiny brass toggle switch; breathtaking golden starlight floods outward through the layered Starlight Coat across the dark street as crowds of paper-cutout cats rush toward the glow in wonder.
+7. **Radiance (`shot_07`, `SC03`, `36–42s`)**: Joyful crowds of cardstock cats applaud around Kip's luminous showcase window, humbled Blanche stands quietly staring in wide-eyed admiration at the left edge, and a glowing backlit **Golden Scissors** paper-cutout shop emblem swings gently into place overhead as Kip bows warmly.

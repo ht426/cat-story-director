@@ -46,6 +46,17 @@
       "recommended_duration_sec": [40, 55],
       "recommended_shots": [6, 8],
       "entry_doc": "STORY.md"
+    },
+    {
+      "id": "S5",
+      "name": "Underdog Story",
+      "name_zh": "穷猫逆袭",
+      "version": "0.5.0",
+      "path": "S5-underdog-story",
+      "status": "implemented",
+      "recommended_duration_sec": [40, 55],
+      "recommended_shots": [6, 8],
+      "entry_doc": "STORY.md"
     }
   ]
 }

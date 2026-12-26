@@ -38,6 +38,15 @@
       "path": "N4-hybrid-story",
       "status": "implemented",
       "entry_doc": "NARRATIVE.md"
+    },
+    {
+      "id": "N5",
+      "name": "Silent Visual Story",
+      "name_zh": "纯无对白视觉叙事",
+      "version": "0.5.0",
+      "path": "N5-silent-visual",
+      "status": "implemented",
+      "entry_doc": "NARRATIVE.md"
     }
   ]
 }

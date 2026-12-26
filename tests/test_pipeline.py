@@ -819,6 +819,134 @@ class CatStoryDirectorPipelineTests(unittest.TestCase):
             self.assertIn("#PixelArt", pub_text)
             self.assertIn("复古 16-bit 像素动画", pub_text)
 
+    def test_11_v05_modules_a5_s5_n5_silent_zero_subtitle_export(self) -> None:
+        for combo in (("A5", "S5", "N5"), ("A5", "S1", "N1"), ("A1", "S5", "N5"), ("A3", "S5", "N4"), ("A4", "S5", "N5")):
+            res = _common.resolve_modules(*combo)
+            self.assertTrue(res["valid"], f"Combo {combo} failed: {res['errors']}")
+
+        ffmpeg_bin, _ = _common.check_ffmpeg()
+
+        def make_wav(path: Path, freq: int, dur: float) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            r = subprocess.run(
+                [ffmpeg_bin, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency={freq}:duration={dur}", "-ac", "2", "-ar", "48000", str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+        with tempfile.TemporaryDirectory(prefix="cat-test-v05-") as td:
+            res_init = run_script(
+                "init_project.py",
+                "paper-cutout-demo",
+                "--projects-root",
+                td,
+                "--style",
+                "A5",
+                "--story",
+                "S5",
+                "--narrative",
+                "N5",
+                "--aspect-ratio",
+                "16:9",
+                "--fps",
+                "24",
+                "--duration",
+                "42",
+                "--cut-style",
+                "soft_dip",
+            )
+            self.assertEqual(res_init.returncode, 0, res_init.stderr)
+            proj_dir = Path(td) / "paper-cutout-demo"
+            cfg = _common.load_json(proj_dir / "project.json")
+            self.assertEqual(cfg["skill_version"], "0.5.0")
+            self.assertEqual(cfg["style_id"], "A5")
+            self.assertEqual(cfg["story_type_id"], "S5")
+            self.assertEqual(cfg["narrative_mode_id"], "N5")
+            self.assertEqual(cfg["video"]["width"], 1920)
+            self.assertEqual(cfg["video"]["height"], 1080)
+            self.assertEqual(cfg["video"]["fps"], 24)
+            self.assertEqual(cfg["audio"]["dialogue_mode"], "silent")
+            self.assertEqual(cfg["subtitles"]["mode"], "none")
+            self.assertFalse(cfg["subtitles"]["enabled"])
+            self.assertEqual(cfg["subtitles"]["languages"], [])
+
+            story_text = (proj_dir / "story.md").read_text(encoding="utf-8")
+            self.assertIn("Radiance", story_text)
+
+            sb = _common.load_json(proj_dir / "storyboard.json")
+            base_shot = sb["shots"][0]
+            s1 = json.loads(json.dumps(base_shot))
+            s1["shot_id"] = "shot_01"
+            s1["scene_id"] = "SC01"
+            s1["story_beat"] = "craft"
+            s1["estimated_duration_sec"] = 3.0
+            s1["clip_file"] = "clips/shot_01.mp4"
+            s1["dialogue"] = None
+            s1["narration"] = None
+            s1["subtitle_zh"] = ""
+            s1["subtitle_en"] = ""
+            s1["audio_direction"] = "STRICTLY NO spoken words, NO narration, NO music. Crisp tailor scissors snipping cardstock."
+            s1["image_prompt"] = "Handcrafted multi-layered backlit paper-cutout shadow-box 16:9 frame."
+            s1["video_prompt"] = "Subject: Paper-cutout cat tailor.\nAudio Direction: STRICTLY NO spoken words, NO music. Crisp scissor snips."
+
+            s2 = json.loads(json.dumps(base_shot))
+            s2["shot_id"] = "shot_02"
+            s2["scene_id"] = "SC02"
+            s2["story_beat"] = "radiance"
+            s2["estimated_duration_sec"] = 3.0
+            s2["clip_file"] = "clips/shot_02.mp4"
+            s2["dialogue"] = None
+            s2["narration"] = None
+            s2["subtitle_zh"] = ""
+            s2["subtitle_en"] = ""
+            s2["audio_direction"] = "STRICTLY NO spoken words, NO narration, NO music. Brass lightbox toggle click and warm crowd applause."
+            s2["image_prompt"] = "Handcrafted multi-layered backlit paper-cutout shadow-box 16:9 radiance reveal frame."
+            s2["video_prompt"] = "Subject: Glowing starlight paper coat.\nAudio Direction: STRICTLY NO spoken words, NO music. Brass toggle switch click."
+
+            sb["shots"] = [s1, s2]
+            _common.save_json(proj_dir / "storyboard.json", sb)
+
+            res_cfg = run_script("validate_config.py", str(proj_dir))
+            self.assertEqual(res_cfg.returncode, 0, res_cfg.stdout + res_cfg.stderr)
+            cfg_val = json.loads(res_cfg.stdout)
+            self.assertTrue(cfg_val["valid"])
+            self.assertFalse(any("Silent Visual Story" in w for w in cfg_val["warnings"]))
+
+            res_ren = run_script("render_storyboard.py", str(proj_dir))
+            self.assertEqual(res_ren.returncode, 0, res_ren.stderr)
+            foley_txt = (proj_dir / "prompts" / "foley_cuesheet.txt").read_text(encoding="utf-8")
+            self.assertIn("Crisp tailor scissors", foley_txt)
+            bgm_txt = (proj_dir / "prompts" / "bgm_score.txt").read_text(encoding="utf-8")
+            self.assertIn("shadow-box", bgm_txt.lower())
+            html_text = (proj_dir / "storyboard.html").read_text(encoding="utf-8")
+            self.assertIn("Copy Foley Cue Sheet", html_text)
+            self.assertIn("id=\"silent\"", html_text)
+            self.assertIn("beat-radiance", html_text)
+
+            make_clip(proj_dir / "clips" / "shot_01.mp4", 1280, 720, 24, 3.0, with_audio=True, freq=420)
+            make_clip(proj_dir / "clips" / "shot_02.mp4", 1280, 720, 24, 3.0, with_audio=True, freq=540)
+            make_wav(proj_dir / "audio" / "bgm.wav", 260, 6.0)
+            cfg["audio"]["background_music"] = True
+            cfg["audio"]["bgm_file"] = "audio/bgm.wav"
+            cfg["audio"]["bgm_volume"] = 0.36
+            _common.save_json(proj_dir / "project.json", cfg)
+
+            res_exp = run_script("export_project.py", str(proj_dir))
+            self.assertEqual(res_exp.returncode, 0, res_exp.stdout + res_exp.stderr)
+            self.assertTrue((proj_dir / "output" / "final_clean.mp4").exists())
+            self.assertFalse((proj_dir / "output" / "final_bilingual.mp4").exists())
+            clean_meta = _common.probe_media(proj_dir / "output" / "final_clean.mp4")
+            self.assertEqual(clean_meta["width"], 1920)
+            self.assertEqual(clean_meta["height"], 1080)
+            self.assertAlmostEqual(clean_meta["fps"], 24.0, delta=0.5)
+            qr = _common.load_json(proj_dir / "quality_report.json")
+            self.assertEqual(qr["gates"]["subtitles"]["status"], "skipped")
+            pub_text = (proj_dir / "output" / "publishing.md").read_text(encoding="utf-8")
+            self.assertIn("#PaperCutout", pub_text)
+            self.assertIn("Clean Silent Master MP4", pub_text)
+
 
 if __name__ == "__main__":
     unittest.main()

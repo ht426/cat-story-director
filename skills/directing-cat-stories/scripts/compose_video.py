@@ -321,10 +321,10 @@ def main(argv: list[str] | None = None) -> int:
     if len(mix_labels) > 1:
         filter_lines.append(
             f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:dropout_transition=2:normalize=0,"
-            "alimiter=limit=0.95:attack=5:release=50[aout]"
+            "alimiter=limit=0.89:attack=5:release=50:level=disabled,aresample=48000[aout]"
         )
     elif len(mix_labels) == 1:
-        filter_lines.append(f"{mix_labels[0]}anull[aout]")
+        filter_lines.append(f"{mix_labels[0]}aresample=48000[aout]")
     else:
         filter_lines.append(
             f"anullsrc=channel_layout=stereo:sample_rate=48000,atrim=duration={total_dur},asetpts=PTS-STARTPTS[aout]"
