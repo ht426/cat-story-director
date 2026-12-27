@@ -4,6 +4,19 @@ All notable changes to **Cat Story Director** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [0.6.0] - 2026-12-27
+
+### Added
+- **Two New Orthogonal Creative Modules** (unlocking **`6 × 6 × 5 = 180`** mix-and-match combinations across all 5 complete narrative modes `N1`–`N5` with zero architectural rewrites):
+  - **Visual Style `A6`** (`styles/A6-chinese-ink-wash/`): Chinese Ink Wash (`中式水墨国风`) — traditional Song-dynasty / Shanghai Animation Film Studio xieyi sumi ink-wash cinema on raw xuan rice paper, wet-on-wet ink diffusion (`墨分五色`), misty negative space, restrained mineral accents (cinnabar vermilion, celadon jade, indigo, lantern gold), and strict zero-garbled-calligraphy / zero-3D-drift rules.
+  - **Story Type `S6`** (`stories/S6-mystery-twist/`): Mystery & Plot Twist (`悬疑反转`) — 5-beat fair-play detective arc (`Hook -> Clue -> Suspect -> Counter-Clue -> Twist`), Shot-1 planted visual clue discipline, red herring misdirection, macro proof close-up, and rewatchable identity reversal.
+- **Script & Workbench Updates (`A6` / `S6`)**:
+  - `init_project.py` adds the `S6` beat arc (`Hook -> Clue -> Suspect -> Counter-Clue -> Twist`).
+  - `render_storyboard.py` auto-generates 60s strictly instrumental Chinese guqin/xiao/erhu mystery film score prompts for `A6`/`S6` and adds `S6` beat chip styles (`beat-clue`, `beat-suspect`, `beat-counter_clue`, `beat-red_herring`, `beat-reversal`).
+  - `export_project.py` adds `A6`/`S6` hashtags (`#ChineseInkWash`, `#Shuimo`, `#CatMystery`, `#PlotTwist`, `#中式水墨`, `#悬疑反转`).
+- **Verified V0.6 Chinese Ink-Wash Mystery Demo** (`examples/vermilion-seal/`): *The Vermilion Seal* / 《雨夜朱砂印》 (`A6 + S6 + N3`) — 2 locked Nano Banana xieyi ink-wash portraits (Inspector Mo · Master Qing) + 7 full-bleed `16:9` frames (`9/9` visual pass, zero garbled calligraphy on folding fan & imperial medallion), 7 Google Flow `Veo 3.1 - Lite` (`16:9`, `720p`, `6s`, `x1`) English dialogue clips (`40 Flow credits total`, 1 clean retry on `shot_06`, listen-verified 7/7 verbatim sync across two distinct male voices with authentic 2D ink-wash retention), `60.05s` Google Lyria guqin/xiao/erhu score (*Bamboo and Bitter Ink*, `-19.1 dB` mean / `-0.9 dB` peak at `48 kHz`), `42.2s` `1920×1080 @ 24 FPS` `warm_gold` bilingual + clean masters, plus `docs/demo_v06_preview.gif` (`1.75 MB`) and `docs/demo_v06_showcase.jpg`.
+- **Expanded Automated Integration Test Suite** (`tests/test_pipeline.py`): Expanded from `11` to `12` tests (`test_12_v06_modules_a6_s6_n3_ink_mystery_dialogue`) verifying `A6`/`S6` registries, cross-combinations, `16:9 @ 24 FPS` `warm_gold` initialization, guqin BGM & `dialogue_manifest.json` generation, standard `48 kHz` AAC verification, and full bilingual export.
+
 ## [0.5.0] - 2026-12-26
 
 ### Added

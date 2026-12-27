@@ -1,0 +1,68 @@
+{
+  "project_name": "vermilion-seal",
+  "style_id": "A6",
+  "characters": [
+    {
+      "character_id": "CHAR_INSPECTOR_MO",
+      "linked_character_id": null,
+      "name": "Inspector Mo",
+      "name_zh": "墨捕头",
+      "breed": "Sleek obsidian-black and white tuxedo cat rendered in Chinese xieyi ink-wash brushwork",
+      "age_stage": "Late 30s (seasoned constable)",
+      "gender": "Male",
+      "family_role": "Antagonist Constable",
+      "fur_color": "Deep layered sumi charcoal-black ink wash fur with stark negative-space warm rice-paper white muzzle, chin, and crisp ink-brushed whiskers",
+      "tabby_pattern": "Flowing dry-brush sumi ink coat with subtle wet-ink edge gradations on warm raw xuan paper",
+      "facial_features": "Sharp stern feline brow, intense expressive ink-outlined golden-amber eyes with tiny paper-white catchlights, small dark sumi nose",
+      "eye_color": "Sharp golden-amber",
+      "ear_shape": "Tall poised pointed black ink-wash ears with dry-brush tips",
+      "body_proportions": "Tall commanding upright anthropomorphic ink-wash cat (~4.0 heads tall), broad square-shouldered official robe silhouette, sleek black feline paws (left outer claw has a tiny subtle crescent chip)",
+      "outfit": "Deep indigo-black Song-dynasty constable round-collar silk robe (圆领袍) accented with muted bronze-gold cloud-trim collar and wide woven charcoal waist sash",
+      "accessories": "Dark woven bamboo constable rain hat resting nearby on a stand (not obscuring face during interrogation)",
+      "personality": "Stern, sharp-tongued, commanding, secretly guilty beneath an icy exterior",
+      "voice_profile": "Deep, resonant, commanding mature British male baritone, crisp theatrical diction, calm intimidating cadence",
+      "signature_gestures": "Leaning subtly into lantern glow with narrowed amber eyes, gesturing sharply with right paw, gripping table edge tightly with left paw",
+      "immutable_traits": [
+        "Traditional Chinese xieyi sumi ink-wash obsidian-black tuxedo cat with white muzzle on raw xuan rice paper",
+        "Sharp golden-amber eyes framed by expressive calligraphy brush brows",
+        "Deep indigo-black Song-dynasty official round-collar robe with muted bronze-gold collar trim and charcoal sash",
+        "Subtle tiny crescent chip on his left outer paw claw (crucial mystery clue)",
+        "Authentic ink-brushed feline paws (zero human fingers, zero 3D CGI)"
+      ],
+      "reference_images": [
+        "characters/CHAR_INSPECTOR_MO_ref.jpg"
+      ]
+    },
+    {
+      "character_id": "CHAR_MASTER_QING",
+      "linked_character_id": null,
+      "name": "Master Qing",
+      "name_zh": "青先生",
+      "breed": "Serene pearl-white longhair scholar cat rendered in delicate Chinese ink-wash contours",
+      "age_stage": "Mid 40s (refined scholar & undercover Imperial Inspector)",
+      "gender": "Male",
+      "family_role": "Protagonist Detective",
+      "fur_color": "Luminous warm rice-paper pearl-white coat defined by delicate tapered sumi calligraphy outlines and soft silver-grey misty fur washes",
+      "tabby_pattern": "Pure pearl-white xuan-paper negative space with whisper-light misty grey ink shading around cheeks and fluffy tail",
+      "facial_features": "Refined serene feline face, calm knowing slate-blue ink-rimmed eyes, soft blush-grey nose, graceful long ink whiskers",
+      "eye_color": "Calm knowing slate-blue",
+      "ear_shape": "Poised white ink-outlined ears with delicate pale grey inner wash",
+      "body_proportions": "Slender graceful upright anthropomorphic ink-wash cat (~4.0 heads tall), scholarly tranquil bearing, spotless snow-white feline paws (zero human fingers)",
+      "outfit": "Flowing pale Song celadon-jade (天青色) scholar silk robe (襕衫) with faint misty ink-bamboo wash near hem, featuring one tiny vivid cinnabar-vermilion ink smudge near his right sleeve cuff (key visual red herring)",
+      "accessories": "Delicate bamboo-and-xuan-paper folding fan painted with two minimal ink plum blossoms; hidden gleaming circular golden Imperial Inspector Medallion (carved cloud-and-dragon relief motif, zero letters/text) unveiled in the finale",
+      "personality": "Unflappable, perceptive, polite, quietly formidable",
+      "voice_profile": "Smooth, unhurried, refined middle-aged male tenor, quiet intellectual poise, warm velvet English diction",
+      "signature_gestures": "Presenting spotless white paws serenely, gracefully unfurling his ink plum-blossom folding fan, parting his celadon sleeve to reveal the golden medallion",
+      "immutable_traits": [
+        "Traditional Chinese xieyi ink-wash pearl-white longhair scholar cat drawn with delicate sumi contours on raw xuan rice paper",
+        "Calm knowing slate-blue eyes and tranquil composed expression",
+        "Flowing pale Song celadon-jade scholar robe with one tiny vivid cinnabar-vermilion ink smudge near right sleeve cuff",
+        "Bamboo-and-paper folding fan painted with minimal ink plum blossoms (zero readable calligraphy text)",
+        "Spotless snow-white feline paws (zero human fingers, zero 3D CGI)"
+      ],
+      "reference_images": [
+        "characters/CHAR_MASTER_QING_ref.jpg"
+      ]
+    }
+  ]
+}

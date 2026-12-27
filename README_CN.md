@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
-  <img src="https://img.shields.io/badge/V0.5-A1--A5%20%C2%B7%20S1--S5%20%C2%B7%20N1--N5-a78bfa.svg?style=flat-square" alt="V0.5 Modules"/>
-  <img src="https://img.shields.io/badge/Tests-11%2F11%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/V0.6-A1--A6%20%C2%B7%20S1--S6%20%C2%B7%20N1--N5-a78bfa.svg?style=flat-square" alt="V0.6 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-12%2F12%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 **Cat Story Director**（`directing-cat-stories`）把你的一个主题或故事创意，直接拍成一条可直接发 TikTok、YouTube Shorts、Instagram Reels、抖音与视频号的完整 AI 猫咪短剧（默认 `9:16` 竖屏 `1080×1920`，支持 `16:9` 横屏宽银幕 `1920×1080` 与 `24/30 FPS`）。
 
-**零额外 API Key · 零 `pip install` · 3 道交互式导演确认关卡 · 三维自由混搭（`5×5×5 = 125` 种组合 · 5 大核心叙事模式全部集齐）· Flow 原生音效 / 英文旁白 / 多角色对白 / 混合叙事 / 纯无声 ASMR 视觉叙事 / 自由接入外部配音 · `9:16` & `16:9 @ 24/30 FPS` · 可选全片配乐 · 中英双语或 0 字幕全球通用母版一键导出。**
+**零额外 API Key · 零 `pip install` · 3 道交互式导演确认关卡 · 三维自由混搭（`6×6×5 = 180` 种组合 · 5 大核心叙事模式全部集齐）· Flow 原生音效 / 英文旁白 / 多角色对白 / 混合叙事 / 纯无声 ASMR 视觉叙事 / 自由接入外部配音 · `9:16` & `16:9 @ 24/30 FPS` · 可选全片配乐 · 中英双语或 0 字幕全球通用母版一键导出。**
 
 ---
 
@@ -175,9 +175,38 @@
 </p>
 <p align="center"><sub>上排：2 张 Nano Banana 立体剪纸灯箱定妆图（小裁缝吉普 · 总监布兰琪）+ 午夜星光大衣工艺帧 ｜ 下排：V0.5 真实 <code>16:9 @ 24 FPS</code> 0 字幕纯无声电影成片帧</sub></p>
 
-### 风格与模块画廊（V0.5 · 支持 `5 × 5 × 5 = 125` 种自由混搭）
+---
 
-> 本项目坚持**“每上线一个新模块，实测跑通一条真实短剧再点亮一张卡片”**，不提前画饼剧透。三大维度彼此完全解耦，`A1`–`A5`、`S1`–`S5`、`N1`–`N5`（5 大核心叙事模式已全部完备）可自由交叉组合为 **125 种可用玩法**（例如 `A5 + S1 + N5` 立体剪纸无声亲情剧，或 `A3 + S5 + N2` 水彩手绘旁白逆袭剧）。
+<table>
+  <tr>
+    <td width="380" align="center" valign="top">
+      <img src="docs/demo_v06_preview.gif" alt="V0.6 中式水墨国风 16:9 悬疑反转短片 5.6 秒预览动图" width="360" /><br/>
+      <sub><b>V0.6 实测成片节选（16:9 横屏 · 24 FPS · 5.6s 循环 · 暖金双语字幕）</b><br/>《雨夜朱砂印》</sub>
+    </td>
+    <td valign="top">
+      <h3>V0.6 真实成片实测数据（中式水墨国风 + 悬疑反转 + 角色对白 · <code>16:9</code> 国风悬疑）</h3>
+      <p>第六条全链路实测短片，验证 V0.6 新增的上美影宣纸写意水墨画风与“首镜埋线索 + 结尾双反转”悬疑题材，并跨模块复用 <code>N3</code> 多角色英文正反打对白，复现剧本与分镜见 <a href="examples/vermilion-seal/"><code>examples/vermilion-seal/</code></a>：</p>
+      <ul>
+        <li><b>加载组合</b>：<code>A6</code> 中式水墨国风（宣纸写意水墨） + <code>S6</code> 悬疑反转 + <code>N3</code> 角色对白叙事（双主角英文对手戏 + <code>warm_gold</code> 暖金双语字幕）</li>
+        <li><b>宣纸角色与伏笔连续性</b>：内置 Nano Banana 生成 2 张锁定水墨定妆图（墨捕头 · 青先生）+ 7 张满屏 <code>16:9</code> 雨夜墨阁帧（<b>9/9 视觉零返工</b>，首镜埋下左外趾缺口朱砂爪印、第 5 镜微距 1:1 印证墨捕头断爪与袖底朱砂、梅花折扇与结局龙云纹金牌零乱码字）</li>
+        <li><b>双角色英文悬疑对峙</b>：Google Flow <code>Veo 3.1 - Lite</code>（<code>16:9</code> · <code>720p</code> · <code>6s</code> · <code>x1</code>）渲染全部 7 条 48kHz 立体声对白片段（<b>累计消耗 40 Flow 点数</b>，仅 <code>shot_06</code> 去省略号干净重出 1 次；逐镜实听核对 7/7 100% 逐词贴合字幕，墨捕头深沉英伦男中音与青先生温润男高音清晰分离且纯 2D 水墨零 3D 飘移）</li>
+        <li><b>古琴箫笛悬疑配乐</b>：Google Lyria <code>60.05s</code> 纯器乐古风悬疑配乐（<i>Bamboo and Bitter Ink</i>），经 <code>compose_video.py</code> 自动对白 <code>0.55×</code> 闪避与广播级 <code>-1.0 dB</code> 峰值限幅混音（实测 <code>-19.1 dB</code> 均值 / <code>-0.9 dB</code> 峰值 · 标准 <code>48 kHz</code> 立体声）</li>
+        <li><b>最终交付</b>：<code>42.2 秒</code> <code>1920×1080 @ 24 FPS</code> 暖金双语字幕主成片 + 无字幕纯净母带 + 独立 SRT/ASS + 封面图 + 发布文案包 + 离线 HTML 工作台（含多角色自定义配音清单 <code>prompts/dialogue_manifest.json</code>）</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### V0.6 中式水墨角色一致性 & `16:9` 悬疑暖金双语字幕展示墙
+
+<p align="center">
+  <img src="docs/demo_v06_showcase.jpg" alt="V0.6 中式水墨角色定妆与 16:9 暖金双语字幕成片展示墙" width="100%" />
+</p>
+<p align="center"><sub>上排：2 张 Nano Banana 上美影写意水墨定妆图（墨捕头 · 青先生）+ 断爪朱砂微距铁证 ｜ 下排：V0.6 真实 <code>16:9 @ 24 FPS</code> 成片帧与烧录的 <code>warm_gold</code> 暖金中英双语字幕</sub></p>
+
+### 风格与模块画廊（V0.6 · 支持 `6 × 6 × 5 = 180` 种自由混搭）
+
+> 本项目坚持**“每上线一个新模块，实测跑通一条真实短剧再点亮一张卡片”**，不提前画饼剧透。三大维度彼此完全解耦，`A1`–`A6`、`S1`–`S6`、`N1`–`N5`（5 大核心叙事模式已全部完备）可自由交叉组合为 **180 种可用玩法**（例如 `A6 + S1 + N5` 纯无声中式水墨亲情剧，或 `A4 + S6 + N4` 16-bit 像素悬疑探案剧）。
 
 | 模块组合 | 视觉风格 | 故事类型 | 叙事方式 | 状态 | 实测案例 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -186,7 +215,8 @@
 | **`A3 + S3 + N3`** | `A3` 治愈系手绘绘本 | `S3` 职场故事 | `N3` 角色对白叙事（多角色英文 + BYO 多声线配音） | **V0.3 已验证** | [examples/logged-off-at-six/](examples/logged-off-at-six/) |
 | **`A4 + S4 + N4`** | `A4` 复古 16-bit 像素动画 | `S4` 节日限定故事（圣诞节） | `N4` 混合叙事（旁白 + 对白 + BYO 多声部配音） | **V0.4 已验证** | [examples/christmas-pixel-parcel/](examples/christmas-pixel-parcel/) |
 | **`A5 + S5 + N5`** | `A5` 立体剪纸灯箱动画 | `S5` 穷猫逆袭 | `N5` 纯无对白视觉叙事（0 台词 · ASMR Foley · 0 字幕母版） | **V0.5 已验证** | [examples/scrap-paper-tailor/](examples/scrap-paper-tailor/) |
-| *交叉混搭组合* | `A1` / `A2` / `A3` / `A4` / `A5` | `S1` / `S2` / `S3` / `S4` / `S5` | `N1` / `N2` / `N3` / `N4` / `N5` | **已支持（125 种组合）** | 立项第 1 关自由指定 |
+| **`A6 + S6 + N3`** | `A6` 中式水墨国风（宣纸写意） | `S6` 悬疑反转 | `N3` 角色对白叙事（双主角探案对峙 + 暖金双语字幕） | **V0.6 已验证** | [examples/vermilion-seal/](examples/vermilion-seal/) |
+| *交叉混搭组合* | `A1` / `A2` / `A3` / `A4` / `A5` / `A6` | `S1` / `S2` / `S3` / `S4` / `S5` / `S6` | `N1` / `N2` / `N3` / `N4` / `N5` | **已支持（180 种组合）** | 立项第 1 关自由指定 |
 | *后续新模块* | *通过 `styles/registry.json` 扩展* | *通过 `stories/registry.json` 扩展* | *通过 `narratives/registry.json` 扩展* | *随版本陆续点亮* | *每发布一个新增真实预览* |
 
 ---
@@ -228,7 +258,10 @@ git clone https://github.com/ht426/cat-story-director.git
 # 6. 制作一条 V0.5 16:9 24 FPS 立体剪纸灯箱穷猫逆袭 + 纯无对白视觉叙事全球短片
 帮我用立体剪纸灯箱动画（A5）拍一条 16:9 横屏 24 FPS 的 42 秒穷猫逆袭短片（S5），采用纯无对白视觉叙事（N5，0 台词 0 字幕 + 剪纸 ASMR Foley + 交响配乐）：补丁小黑猫裁缝被高傲白波斯总监扫稿进雨夜垃圾桶，连夜剪出镂空星光大衣，在秀场大停电时点亮整条夜街逆袭全场。
 
-# 7. 断点续作 / 单镜头返工 / 0 成本改字幕 / 接入自己的配音音轨
+# 7. 制作一条 V0.6 16:9 24 FPS 中式水墨国风密室悬疑反转 + 角色英文对白短片
+帮我用中式水墨国风（A6）拍一条 16:9 横屏 24 FPS 的 42 秒悬疑反转短片（S6），搭配双主角英文对白（N3）与暖金双语字幕：雨夜古阁玉玺失窃，玄猫捕头指认白衣书生青袖沾朱砂，书生反指桌上半枚断爪朱砂印直指捕头左手，最终亮出暗访金牌反转收网。
+
+# 8. 断点续作 / 单镜头返工 / 0 成本改字幕 / 接入自己的配音音轨
 继续上次没完成的猫咪短剧项目 / 只重新生成第 5 个镜头保持角色不变 / 把字幕改成仅中文暖金样式重新导出 / 把我自己配好的 audio/narration.mp3 或 audio/vo_shot_XX.wav 混进成片。
 ```
 
@@ -260,7 +293,7 @@ git clone https://github.com/ht426/cat-story-director.git
 
 | 确认关卡 | 可动态选择的项目 | 可选范围（推荐默认值在前） |
 | :--- | :--- | :--- |
-| **第 1 关：立项规格** | 风格 / 题材 / 叙事模块 | 视觉 `A1`–`A5`（超写实/黏土/手绘/16-bit 像素/立体剪纸灯箱）；题材 `S1`–`S5`（家庭/搞笑/职场/节日/穷猫逆袭）；叙事 `N1`–`N5`（弱对白/旁白/对白/混合/纯无声）— **共 125 种组合** |
+| **第 1 关：立项规格** | 风格 / 题材 / 叙事模块 | 视觉 `A1`–`A6`（超写实/黏土/手绘/16-bit 像素/立体剪纸/中式水墨）；题材 `S1`–`S6`（家庭/搞笑/职场/节日/穷猫逆袭/悬疑反转）；叙事 `N1`–`N5`（弱对白/旁白/对白/混合/纯无声）— **共 180 种组合** |
 | **第 1 关：立项规格** | 画面比例 & 帧率 | `9:16` 竖屏（`1080×1920`） / `16:9` 横屏（`1920×1080`）；`30 FPS` / `24 FPS` 电影感 |
 | **第 1 关：立项规格** | 目标时长与节奏 | `55–60s`（8–10 镜） / `42–45s`（6–7 镜） / `30s`（4–5 镜） / 自定义秒数 |
 | **第 1 关：立项规格** | 对白与旁白配音方式 | `N1`：`sparse`/`silent`；`N2`：英文旁白（`narration_manifest.json`）；`N3`：多角色英文对白（`dialogue_manifest.json`）；`N4`：英文旁白+对白混合（`hybrid_voice_manifest.json`）；`N5`：**纯无对白视觉叙事**（0 台词、触感 Foley `prompts/foley_cuesheet.txt`、自动默认 `subtitle_mode = "none"`） |
@@ -284,14 +317,15 @@ cat-story-director/
 │   ├── chef-orange-noodles/            # V0.2 实测演示配置 (A2 + S2 + N2，9:16 30fps)
 │   ├── logged-off-at-six/              # V0.3 实测演示配置 (A3 + S3 + N3，16:9 24fps)
 │   ├── christmas-pixel-parcel/         # V0.4 实测演示配置 (A4 + S4 + N4，9:16 24fps)
-│   └── scrap-paper-tailor/             # V0.5 实测演示配置 (A5 + S5 + N5，16:9 24fps 纯无声)
-├── tests/test_pipeline.py              # 11 项端到端自动化集成测试 (unittest)
+│   ├── scrap-paper-tailor/             # V0.5 实测演示配置 (A5 + S5 + N5，16:9 24fps 纯无声)
+│   └── vermilion-seal/                 # V0.6 实测演示配置 (A6 + S6 + N3，16:9 24fps 水墨悬疑)
+├── tests/test_pipeline.py              # 12 项端到端自动化集成测试 (unittest)
 ├── projects/<项目名>/                  # 本地生成工作区 (已入 .gitignore，不进 Git)
 └── skills/directing-cat-stories/       # 核心开源 Skill 目录
     ├── SKILL.md                        # 核心导演调度入口
     ├── references/                     # 10 份按需加载制作手册
-    ├── styles/                         # 视觉风格库 (A1 · A2 · A3 · A4 · A5)
-    ├── stories/                        # 故事类型库 (S1 · S2 · S3 · S4 · S5)
+    ├── styles/                         # 视觉风格库 (A1 · A2 · A3 · A4 · A5 · A6)
+    ├── stories/                        # 故事类型库 (S1 · S2 · S3 · S4 · S5 · S6)
     ├── narratives/                     # 叙事方式库 (N1 · N2 · N3 · N4 · N5)
     ├── templates/                      # 项目/角色/分镜/字幕样式/视频提示词模板
     ├── assets/                         # 共享资产合规说明
@@ -334,7 +368,7 @@ python skills/directing-cat-stories/scripts/export_project.py projects/<项目�
 # 仅修改字幕文案/字号/暖金样式，基于 final_clean.mp4 秒级重烧（0 Flow 点数）
 python skills/directing-cat-stories/scripts/export_project.py projects/<项目名> --only-subtitles
 
-# 运行 11 项全链路自动化集成测试
+# 运行 12 项全链路自动化集成测试
 python -m unittest discover -s tests -v
 ```
 

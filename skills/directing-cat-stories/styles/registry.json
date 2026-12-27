@@ -10,7 +10,7 @@
       "version": "0.1.0",
       "path": "A1-photorealistic",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3", "S4", "S5"],
+      "compatible_stories": ["S1", "S2", "S3", "S4", "S5", "S6"],
       "compatible_narratives": ["N1", "N2", "N3", "N4", "N5"],
       "entry_doc": "STYLE.md"
     },
@@ -21,7 +21,7 @@
       "version": "0.2.0",
       "path": "A2-clay-animation",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3", "S4", "S5"],
+      "compatible_stories": ["S1", "S2", "S3", "S4", "S5", "S6"],
       "compatible_narratives": ["N1", "N2", "N3", "N4", "N5"],
       "entry_doc": "STYLE.md"
     },
@@ -32,7 +32,7 @@
       "version": "0.3.0",
       "path": "A3-cozy-illustration",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3", "S4", "S5"],
+      "compatible_stories": ["S1", "S2", "S3", "S4", "S5", "S6"],
       "compatible_narratives": ["N1", "N2", "N3", "N4", "N5"],
       "entry_doc": "STYLE.md"
     },
@@ -43,7 +43,7 @@
       "version": "0.4.0",
       "path": "A4-pixel-art",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3", "S4", "S5"],
+      "compatible_stories": ["S1", "S2", "S3", "S4", "S5", "S6"],
       "compatible_narratives": ["N1", "N2", "N3", "N4", "N5"],
       "entry_doc": "STYLE.md"
     },
@@ -54,7 +54,18 @@
       "version": "0.5.0",
       "path": "A5-paper-cutout",
       "status": "implemented",
-      "compatible_stories": ["S1", "S2", "S3", "S4", "S5"],
+      "compatible_stories": ["S1", "S2", "S3", "S4", "S5", "S6"],
+      "compatible_narratives": ["N1", "N2", "N3", "N4", "N5"],
+      "entry_doc": "STYLE.md"
+    },
+    {
+      "id": "A6",
+      "name": "Chinese Ink Wash",
+      "name_zh": "中式水墨国风",
+      "version": "0.6.0",
+      "path": "A6-chinese-ink-wash",
+      "status": "implemented",
+      "compatible_stories": ["S1", "S2", "S3", "S4", "S5", "S6"],
       "compatible_narratives": ["N1", "N2", "N3", "N4", "N5"],
       "entry_doc": "STYLE.md"
     }

@@ -17,8 +17,9 @@ New styles, story types, and narrative modes are published incrementally as each
 | **V0.3** | Watercolor, Workplace & Dialogue | 3 new orthogonal modules (`A3` Cozy Illustration, `S3` Workplace Story, `N3` Dialogue Story with per-character voice profiles & multi-voice BYO `prompts/dialogue_manifest.json`), `3×3×3 = 27` cross-combinations, `9/9` passing tests, first verified `16:9` `24 FPS` widescreen cinema demo (`examples/logged-off-at-six/`) | **Released / Verified** |
 | **V0.4** | Pixel Art, Holiday Special & Hybrid Voice | 3 new orthogonal modules (`A4` 16-Bit Pixel Art, `S4` Holiday Special, `N4` Hybrid Story combining off-screen English narration + character dialogue with BYO `prompts/hybrid_voice_manifest.json`), `4×4×4 = 64` cross-combinations, `10/10` passing tests, verified Christmas pixel demo (`examples/christmas-pixel-parcel/`) | **Released / Verified** |
 | **V0.5** | Paper Cutout, Underdog & Silent Cinema | 3 new orthogonal modules (`A5` Paper Cutout backlit shadow-box, `S5` Underdog Story, `N5` Silent Visual Story completing all 5 core narrative modes `N1`–`N5` with `prompts/foley_cuesheet.txt` & auto 0-subtitle master), `5×5×5 = 125` cross-combinations, broadcast `-1.0 dB` limiter + `48 kHz` audio fix, `11/11` passing tests, verified `16:9 @ 24 FPS` silent demo (`examples/scrap-paper-tailor/`) | **Released / Verified** |
-| **V0.6+** | Visual Style & Story Expansion | Additional Visual Style and Story Type modules plus character turnaround & editing enhancements added incrementally via `registry.json` (announced per release) | Planned |
-| **V0.7+** | Workflow & Automation | Enhanced Google Flow and audio workflows wherever platform rules and browser security allow | Planned |
+| **V0.6** | Chinese Ink Wash & Mystery Twist | 2 new orthogonal modules (`A6` Chinese Ink Wash xieyi shuimo, `S6` Mystery & Plot Twist fair-play detective arc), `6×6×5 = 180` cross-combinations, `12/12` passing tests, verified `16:9 @ 24 FPS` `warm_gold` bilingual mystery demo (`examples/vermilion-seal/` reusing `N3` multi-character dialogue) | **Released / Verified** |
+| **V0.7+** | Visual Style & Story Expansion | Additional Visual Style and Story Type modules plus character turnaround & editing enhancements added incrementally via `registry.json` (announced per release) | Planned |
+| **V0.8+** | Workflow & Automation | Enhanced Google Flow and audio workflows wherever platform rules and browser security allow | Planned |
 | **V1.0** | Cat Story Director | Mature, multi-style, multi-genre AI cat short-drama production system | Planned |
 
 ---
@@ -34,6 +35,7 @@ New styles, story types, and narrative modes are published incrementally as each
 | `A3` | Cozy Illustration (Hand-Painted Watercolor & Gouache) | V0.3 | **Implemented** |
 | `A4` | Pixel Art (16-Bit Retro Cinema) | V0.4 | **Implemented** |
 | `A5` | Paper Cutout (Multi-Layered Backlit Shadow-Box) | V0.5 | **Implemented** |
+| `A6` | Chinese Ink Wash (Song / Shanghai Animation Xieyi Shuimo) | V0.6 | **Implemented** |
 | *TBA* | *Additional styles added incrementally per release* | *Upcoming* | *Planned* |
 
 ### 2. Story Type Library (`stories/`)
@@ -45,6 +47,7 @@ New styles, story types, and narrative modes are published incrementally as each
 | `S3` | Workplace Story | V0.3 | **Implemented** |
 | `S4` | Holiday Special (Seasonal & Festive) | V0.4 | **Implemented** |
 | `S5` | Underdog Story (`Hook -> Rejection -> Craft -> Darkness -> Radiance`) | V0.5 | **Implemented** |
+| `S6` | Mystery & Plot Twist (`Hook -> Clue -> Suspect -> Counter-Clue -> Twist`) | V0.6 | **Implemented** |
 | *TBA* | *Additional story types added incrementally per release* | *Upcoming* | *Planned* |
 
 ### 3. Narrative Mode Library (`narratives/`)

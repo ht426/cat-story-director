@@ -13,7 +13,7 @@ This guide defines the exact purpose, ownership, and lifecycle of every director
 | `.agents/skills.json` | Antigravity skill discovery manifest pointing to `skills/`. Lets Antigravity auto-discover `directing-cat-stories` upon opening the repo. / Antigravity Skill 自动发现注册表，打开仓库即可自动加载核心 Skill。 | Yes |
 | `.gitignore` | Excludes Python caches (`__pycache__/`), virtualenvs, temp files, and local generated projects (`projects/`). / 忽略 Python 缓存、临时文件与本地生成的大体积项目目录 `projects/`。 | Yes |
 | `LICENSE` | MIT open-source license. / MIT 开源许可证。 | Yes |
-| `README.md` | Primary English open-source homepage (overview, verified V0.1–V0.5 demos, `5×5×5 = 125` module gallery, installation, usage, FAQ). / 英文开源主文档。 | Yes |
+| `README.md` | Primary English open-source homepage (overview, verified V0.1–V0.6 demos, `6×6×5 = 180` module gallery, installation, usage, FAQ). / 英文开源主文档。 | Yes |
 | `README_CN.md` | Primary Simplified Chinese open-source homepage. / 简体中文开源主文档。 | Yes |
 | `ROADMAP.md` | Versioned release milestones and planned expansion across Visual Styles, Story Types, and Narrative Modes. / 版本迭代路线图与后续规划。 | Yes |
 | `CHANGELOG.md` | Chronological release log of implemented features and verified production boundaries. / 版本更新日志。 | Yes |
@@ -37,6 +37,8 @@ This guide defines the exact purpose, ownership, and lifecycle of every director
 | `docs/demo_v04_showcase.jpg` | 2×4 visual showcase wall pairing 2 locked 16-bit pixel portraits + 2 frames with 4 burned-subtitle final frames (V0.4). / V0.4 16-bit 像素角色定妆一致性 + 双语字幕成片展示墙。 |
 | `docs/demo_v05_preview.gif` | 5.5s auto-playing `16:9` widescreen highlight GIF (`1.91 MB`) extracted from the verified V0.5 paper-cutout silent short. / 从 V0.5 立体剪纸灯箱无声短片剪辑的 5.5 秒预览动图。 |
 | `docs/demo_v05_showcase.jpg` | Editorial showcase wall pairing 2 locked cardstock shadow-box portraits + craft frame with 4 real exported `16:9 @ 24 FPS` 0-subtitle silent frames (V0.5). / V0.5 立体剪纸角色定妆一致性 + `16:9` 无字幕纯无声成片展示墙。 |
+| `docs/demo_v06_preview.gif` | 5.6s auto-playing `16:9` widescreen highlight GIF (`1.75 MB`) extracted from the verified V0.6 Chinese ink-wash mystery short. / 从 V0.6 中式水墨悬疑短片剪辑的 5.6 秒预览动图。 |
+| `docs/demo_v06_showcase.jpg` | Editorial showcase wall pairing 2 locked xieyi ink-wash portraits + macro clue proof with 4 real exported `16:9 @ 24 FPS` `warm_gold` bilingual subtitle frames (V0.6). / V0.6 中式水墨角色定妆一致性 + `16:9` 暖金双语字幕成片展示墙。 |
 | `docs/architecture.md` | System architecture, 3-dimension decoupling design, data flow, and contributor guide for adding new modules. / 系统架构与模块扩展开发指南。 |
 | `docs/file-guide.md` | This canonical file-by-file responsibility reference. / 本文档：全仓库及项目文件职责规范。 |
 | `examples/he-left-his-family/` | Clean reproducible V0.1 premiere demo (`A1 + S1 + N1`, `9:16 30fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.1 首发案例干净复现配置。 |
@@ -44,7 +46,8 @@ This guide defines the exact purpose, ownership, and lifecycle of every director
 | `examples/logged-off-at-six/` | Clean reproducible V0.3 premiere demo (`A3 + S3 + N3`, `16:9 24fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.3 治愈手绘职场对白案例干净复现配置。 |
 | `examples/christmas-pixel-parcel/` | Clean reproducible V0.4 Christmas demo (`A4 + S4 + N4`, `9:16 24fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.4 圣诞像素混合叙事案例干净复现配置。 |
 | `examples/scrap-paper-tailor/` | Clean reproducible V0.5 silent paper-cutout demo (`A5 + S5 + N5`, `16:9 24fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.5 立体剪纸灯箱纯无声逆袭案例干净复现配置。 |
-| `tests/test_pipeline.py` | 11 end-to-end automated unit & integration tests (`A1`–`A5`, `S1`–`S5`, `N1`–`N5` registries, cross-combos, FFmpeg assembly, silent-clip protection, `16:9`/`9:16 @ 24/30 FPS`, bilingual ASS burning, 0-subtitle silent export, BGM ducking, `N2`–`N5` voice/Foley workbenches & 3-stem custom voiceover export). / 11 项端到端自动化集成测试套件。 |
+| `examples/vermilion-seal/` | Clean reproducible V0.6 Chinese ink-wash mystery demo (`A6 + S6 + N3`, `16:9 24fps`: `README.md`, `story.md`, `character_bible.json`, `storyboard.json`). / V0.6 中式水墨悬疑反转案例干净复现配置。 |
+| `tests/test_pipeline.py` | 12 end-to-end automated unit & integration tests (`A1`–`A6`, `S1`–`S6`, `N1`–`N5` registries, cross-combos, FFmpeg assembly, silent-clip protection, `16:9`/`9:16 @ 24/30 FPS`, bilingual `warm_gold` ASS burning, 0-subtitle silent export, BGM ducking, `N2`–`N5` voice/Foley workbenches & 3-stem custom voiceover export). / 12 项端到端自动化集成测试套件。 |
 
 ---
 
@@ -68,10 +71,10 @@ This guide defines the exact purpose, ownership, and lifecycle of every director
 
 ### 3.2 Three Independent Extensible Libraries / 三大独立可扩展维度库
 
-| Directory | Registry File | Implemented Modules & Files (V0.1–V0.5) | Purpose / 职责 |
+| Directory | Registry File | Implemented Modules & Files (V0.1–V0.6) | Purpose / 职责 |
 | :--- | :--- | :--- | :--- |
-| `styles/` | `styles/registry.json` | `A1-photorealistic/`, `A2-clay-animation/`, `A3-cozy-illustration/`, `A4-pixel-art/`, & `A5-paper-cutout/` (`STYLE.md`, `image-prompts.md`, `video-prompts.md`, `quality-rules.md`) | Controls **how the video looks** (`A1` photorealistic, `A2` stop-motion clay, `A3` watercolor illustration, `A4` 16-bit pixel art, or `A5` backlit paper cutout). / 视觉风格库：决定画面质感、角色风格与生图/视频视觉规则。 |
-| `stories/` | `stories/registry.json` | `S1-family-drama/`, `S2-comedy-daily/`, `S3-workplace-story/`, `S4-holiday-special/`, & `S5-underdog-story/` (`STORY.md`, `templates.md`, `examples.md`, `quality-rules.md`) | Controls **what story is told** (`S1` Family Drama, `S2` Comedy, `S3` Workplace, `S4` Holiday Special, or `S5` Underdog Story). / 故事题材库：决定剧情结构、情绪/喜剧/职场/节日/逆袭节奏与反转设计。 |
+| `styles/` | `styles/registry.json` | `A1-photorealistic/`, `A2-clay-animation/`, `A3-cozy-illustration/`, `A4-pixel-art/`, `A5-paper-cutout/`, & `A6-chinese-ink-wash/` (`STYLE.md`, `image-prompts.md`, `video-prompts.md`, `quality-rules.md`) | Controls **how the video looks** (`A1` photorealistic, `A2` stop-motion clay, `A3` watercolor, `A4` 16-bit pixel, `A5` paper cutout, or `A6` Chinese ink wash). / 视觉风格库：决定画面质感、角色风格与生图/视频视觉规则。 |
+| `stories/` | `stories/registry.json` | `S1-family-drama/`, `S2-comedy-daily/`, `S3-workplace-story/`, `S4-holiday-special/`, `S5-underdog-story/`, & `S6-mystery-twist/` (`STORY.md`, `templates.md`, `examples.md`, `quality-rules.md`) | Controls **what story is told** (`S1` Family Drama, `S2` Comedy, `S3` Workplace, `S4` Holiday Special, `S5` Underdog, or `S6` Mystery Twist). / 故事题材库：决定剧情结构、情绪/喜剧/职场/节日/逆袭/悬疑节奏与反转设计。 |
 | `narratives/` | `narratives/registry.json` | `N1-visual-first/`, `N2-narrated-story/`, `N3-dialogue-story/`, `N4-hybrid-story/`, & `N5-silent-visual/` (`NARRATIVE.md`, `audio-rules.md`, `subtitle-rules.md`, `editing-rules.md`) | Controls **how the story is communicated** (`N1` Visual-First, `N2` Narrated, `N3` Dialogue, `N4` Hybrid, or `N5` Silent Visual Story). / 叙事方式库：决定对白/旁白/混合/纯无声密度、声画配合、字幕与剪辑节奏。 |
 
 ### 3.3 Templates & Shared Assets / 模板与共享资产
@@ -112,7 +115,7 @@ All scripts use Python 3.10+ standard library only (zero `pip install`) plus loc
 
 | Path inside `projects/<name>/` | Category / 分类 | Purpose & Lifecycle / 用途与维护说明 |
 | :--- | :--- | :--- |
-| `project.json` | Source Config / 核心配置 | Project settings (resolution, FPS, active modules `A1–A5` · `S1–S5` · `N1–N5`, optional BGM & BYO voiceover settings, subtitle styling, state machine). Edit here to tune global settings. |
+| `project.json` | Source Config / 核心配置 | Project settings (resolution, FPS, active modules `A1–A6` · `S1–S6` · `N1–N5`, optional BGM & BYO voiceover settings, subtitle styling, state machine). Edit here to tune global settings. |
 | `story.md` | Source Script / 原创剧本 | Full 5-beat story outline, symbolic props, and emotional arc. |
 | `character_bible.json` | Source Config / 角色档案 | Immutable character traits, outfits, age stages, and reference image paths (`characters/*`). |
 | `storyboard.json` | Source Script / 分镜主数据 | Single source of truth for all shots: prompts, durations, dialogue, bilingual subtitles, statuses, trim points. |

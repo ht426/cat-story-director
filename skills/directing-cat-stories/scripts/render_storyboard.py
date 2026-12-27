@@ -381,6 +381,16 @@ def _resolve_bgm_prompt(cfg: dict, sb_doc: dict, total_est: float) -> str:
     title = sb_doc.get("title_en") or sb_doc.get("title_zh") or cfg.get("project_name") or "cat short drama"
     story_id = str(cfg.get("story_type_id") or "S1")
     style_id = str(cfg.get("style_id") or "A1")
+    if story_id == "S6" or style_id == "A6":
+        return (
+            f"Create a {max(dur, 60)}-second strictly instrumental atmospheric Chinese ink-wash mystery film score "
+            f"(NO vocals, NO lyrics, NO singing, NO choir) for the {dur}-second Song-dynasty cat detective thriller '{title}'. "
+            "Instrumentation: haunting resonant guqin plucked silk strings, misty bamboo xiao flute, tense expressive bowed erhu swells, "
+            "sparse deep low frame-drum heartbeat, and subtle wooden temple-block clapper ticks at 76 BPM. "
+            "Emotional arc: open shadowy and enigmatic in midnight Jiangnan rain, tighten suspense steadily through sharp detective interrogation, "
+            "suspend breath on a razor-sharp silent pause during the chipped-claw clue reveal, then swell into a stately imperial golden revelation cadence fading into lingering guqin harmonics. "
+            "Clean transparent midrange mix leaving generous clarity for spoken English multi-character dialogue."
+        )
     if story_id == "S5" or style_id == "A5":
         return (
             f"Create a {max(dur, 60)}-second strictly instrumental sweeping handcrafted shadow-box orchestral cinema score "
@@ -987,6 +997,10 @@ def _render_html(
   .chip.beat-craft {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
   .chip.beat-darkness {{ background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.38); color: #bae6fd; }}
   .chip.beat-radiance {{ background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.42); color: #bbf7d0; }}
+  .chip.beat-clue {{ background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.38); color: #bae6fd; }}
+  .chip.beat-suspect {{ background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); color: #fde68a; }}
+  .chip.beat-counter_clue, .chip.beat-red_herring {{ background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.42); color: #fecaca; }}
+  .chip.beat-reversal {{ background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.42); color: #e9d5ff; }}
   .chip.st-image_approved, .chip.st-video_approved, .chip.st-completed {{
     background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #bbf7d0;
   }}

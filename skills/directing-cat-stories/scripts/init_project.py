@@ -128,6 +128,7 @@ def main(argv: list[str] | None = None) -> int:
             "S3": "Hook -> Pressure -> Humiliation -> Turnaround -> Triumph",
             "S4": "Hook -> Chill -> Misunderstanding -> Reveal -> Warmth",
             "S5": "Hook -> Rejection -> Craft -> Darkness -> Radiance",
+            "S6": "Hook -> Clue -> Suspect -> Counter-Clue -> Twist",
         }
         beat_arc = beat_arc_map.get(args.story, "Hook -> Conflict -> Struggle -> Twist -> Payoff")
         story_path.write_text(

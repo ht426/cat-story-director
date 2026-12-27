@@ -56,7 +56,7 @@ Every shot tracks its own lifecycle state (`planned -> image_pending -> image_ge
 
 When adding a new Visual Style (e.g., `<style-id>-<slug>`), Story Type (`<story-id>-<slug>`), or Narrative Mode (`<narrative-id>-<slug>`):
 
-1. Create a self-contained directory inside `styles/`, `stories/`, or `narratives/` following the structure of `A1-photorealistic/`–`A5-paper-cutout/`, `S1-family-drama/`–`S5-underdog-story/`, or `N1-visual-first/`–`N5-silent-visual/`.
+1. Create a self-contained directory inside `styles/`, `stories/`, or `narratives/` following the structure of `A1-photorealistic/`–`A6-chinese-ink-wash/`, `S1-family-drama/`–`S6-mystery-twist/`, or `N1-visual-first/`–`N5-silent-visual/`.
 2. Include independent spec docs, prompt/story templates, and `quality-rules.md`.
 3. Register the module in the corresponding `registry.json` with `id`, `name`, `version`, `path`, `status: "implemented"`, and verified compatibility lists (`compatible_stories`, `compatible_narratives`).
 4. Add unit test coverage in `tests/test_pipeline.py` verifying registry resolution and project initialization.

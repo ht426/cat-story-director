@@ -860,7 +860,7 @@ class CatStoryDirectorPipelineTests(unittest.TestCase):
             self.assertEqual(res_init.returncode, 0, res_init.stderr)
             proj_dir = Path(td) / "paper-cutout-demo"
             cfg = _common.load_json(proj_dir / "project.json")
-            self.assertEqual(cfg["skill_version"], "0.5.0")
+            self.assertEqual(cfg["skill_version"], "0.6.0")
             self.assertEqual(cfg["style_id"], "A5")
             self.assertEqual(cfg["story_type_id"], "S5")
             self.assertEqual(cfg["narrative_mode_id"], "N5")
@@ -946,6 +946,136 @@ class CatStoryDirectorPipelineTests(unittest.TestCase):
             pub_text = (proj_dir / "output" / "publishing.md").read_text(encoding="utf-8")
             self.assertIn("#PaperCutout", pub_text)
             self.assertIn("Clean Silent Master MP4", pub_text)
+
+    def test_12_v06_modules_a6_s6_n3_ink_mystery_dialogue(self) -> None:
+        for combo in (("A6", "S6", "N3"), ("A6", "S1", "N5"), ("A1", "S6", "N3"), ("A5", "S6", "N4")):
+            res = _common.resolve_modules(*combo)
+            self.assertTrue(res["valid"], f"Combo {combo} failed: {res['errors']}")
+
+        ffmpeg_bin, _ = _common.check_ffmpeg()
+
+        def make_wav(path: Path, freq: int, dur: float) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            r = subprocess.run(
+                [ffmpeg_bin, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency={freq}:duration={dur}", "-ac", "2", "-ar", "48000", str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+        with tempfile.TemporaryDirectory(prefix="cat-test-v06-") as td:
+            res_init = run_script(
+                "init_project.py",
+                "ink-mystery-demo",
+                "--projects-root",
+                td,
+                "--style",
+                "A6",
+                "--story",
+                "S6",
+                "--narrative",
+                "N3",
+                "--aspect-ratio",
+                "16:9",
+                "--fps",
+                "24",
+                "--duration",
+                "42",
+                "--subtitle-style",
+                "warm_gold",
+            )
+            self.assertEqual(res_init.returncode, 0, res_init.stderr)
+            proj_dir = Path(td) / "ink-mystery-demo"
+            cfg = _common.load_json(proj_dir / "project.json")
+            self.assertEqual(cfg["skill_version"], "0.6.0")
+            self.assertEqual(cfg["style_id"], "A6")
+            self.assertEqual(cfg["story_type_id"], "S6")
+            self.assertEqual(cfg["narrative_mode_id"], "N3")
+            self.assertEqual(cfg["video"]["width"], 1920)
+            self.assertEqual(cfg["video"]["height"], 1080)
+            self.assertEqual(cfg["video"]["fps"], 24)
+            self.assertEqual(cfg["audio"]["dialogue_mode"], "dialogue")
+            self.assertEqual(cfg["audio"]["dialogue_lang"], "en")
+            self.assertEqual(cfg["subtitles"]["style_preset"], "warm_gold")
+
+            story_text = (proj_dir / "story.md").read_text(encoding="utf-8")
+            self.assertIn("Counter-Clue", story_text)
+
+            cb = _common.load_json(proj_dir / "character_bible.json")
+            base_ch = cb["characters"][0]
+            mo = json.loads(json.dumps(base_ch))
+            mo["character_id"] = "CHAR_INSPECTOR_MO"
+            mo["name"] = "Inspector Mo"
+            mo["name_zh"] = "墨捕头"
+            mo["voice_profile"] = "Deep resonant commanding mature British male baritone"
+            qing = json.loads(json.dumps(base_ch))
+            qing["character_id"] = "CHAR_MASTER_QING"
+            qing["name"] = "Master Qing"
+            qing["name_zh"] = "青先生"
+            qing["voice_profile"] = "Smooth refined middle-aged male tenor, quiet intellectual poise"
+            cb["characters"] = [mo, qing]
+            _common.save_json(proj_dir / "character_bible.json", cb)
+
+            sb = _common.load_json(proj_dir / "storyboard.json")
+            base_shot = sb["shots"][0]
+            shots = []
+            for sid, beat, spk, line_en, line_zh in (
+                ("shot_01", "clue", "CHAR_INSPECTOR_MO", "The jade seal vanished. Nobody left this pavilion.", "玉玺失窃了，今夜谁也没出过这座墨阁。"),
+                ("shot_02", "suspect", "CHAR_MASTER_QING", "Look closer, Inspector. That pawprint has a chipped claw.", "捕头细看，那枚朱砂印的左爪带着缺口。"),
+            ):
+                sh = json.loads(json.dumps(base_shot))
+                sh["shot_id"] = sid
+                sh["story_beat"] = beat
+                sh["estimated_duration_sec"] = 3.0
+                sh["characters"] = [spk]
+                sh["clip_file"] = f"clips/{sid}.mp4"
+                sh["dialogue"] = {
+                    "speaker_id": spk,
+                    "language": "en",
+                    "line": line_en,
+                    "timing": "0.4s - 2.5s",
+                }
+                sh["subtitle_zh"] = line_zh
+                sh["subtitle_en"] = line_en
+                sh["image_prompt"] = f"Traditional Chinese ink-wash shuimo 16:9 frame for {sid}."
+                sh["video_prompt"] = f"Subject: {spk}.\nAudio Direction: STRICTLY NO background music. {spk} speaks \"{line_en}\"."
+                shots.append(sh)
+            sb["shots"] = shots
+            _common.save_json(proj_dir / "storyboard.json", sb)
+
+            res_cfg = run_script("validate_config.py", str(proj_dir))
+            self.assertEqual(res_cfg.returncode, 0, res_cfg.stdout + res_cfg.stderr)
+            self.assertTrue(json.loads(res_cfg.stdout)["valid"])
+
+            res_ren = run_script("render_storyboard.py", str(proj_dir))
+            self.assertEqual(res_ren.returncode, 0, res_ren.stderr)
+            bgm_txt = (proj_dir / "prompts" / "bgm_score.txt").read_text(encoding="utf-8")
+            self.assertIn("guqin", bgm_txt.lower())
+            dlg_manifest = _common.load_json(proj_dir / "prompts" / "dialogue_manifest.json")
+            self.assertEqual(dlg_manifest["shots"][0]["speaker_id"], "CHAR_INSPECTOR_MO")
+            self.assertEqual(dlg_manifest["shots"][1]["speaker_id"], "CHAR_MASTER_QING")
+            html_text = (proj_dir / "storyboard.html").read_text(encoding="utf-8")
+            self.assertIn("beat-clue", html_text)
+            self.assertIn("beat-suspect", html_text)
+
+            make_clip(proj_dir / "clips" / "shot_01.mp4", 1280, 720, 24, 3.0, with_audio=True, freq=360)
+            make_clip(proj_dir / "clips" / "shot_02.mp4", 1280, 720, 24, 3.0, with_audio=True, freq=480)
+            make_wav(proj_dir / "audio" / "bgm.wav", 240, 6.0)
+            cfg["audio"]["background_music"] = True
+            cfg["audio"]["bgm_file"] = "audio/bgm.wav"
+            _common.save_json(proj_dir / "project.json", cfg)
+
+            res_exp = run_script("export_project.py", str(proj_dir))
+            self.assertEqual(res_exp.returncode, 0, res_exp.stdout + res_exp.stderr)
+            bi_meta = _common.probe_media(proj_dir / "output" / "final_bilingual.mp4")
+            self.assertEqual(bi_meta["width"], 1920)
+            self.assertEqual(bi_meta["height"], 1080)
+            self.assertAlmostEqual(bi_meta["fps"], 24.0, delta=0.5)
+            self.assertEqual(bi_meta["audio_sample_rate"], 48000)
+            pub_text = (proj_dir / "output" / "publishing.md").read_text(encoding="utf-8")
+            self.assertIn("#ChineseInkWash", pub_text)
+            self.assertIn("中式水墨国风", pub_text)
 
 
 if __name__ == "__main__":

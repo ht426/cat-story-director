@@ -52,7 +52,9 @@ def _ensure_publishing_pack(project_dir: Path, cfg: dict, sb_doc: dict) -> Path:
     narr_en = mods["narrative"]["name"] if mods["narrative"] else narrative_id
     orientation_zh = "横屏" if cfg.get("video", {}).get("aspect_ratio") == "16:9" else "竖屏"
     orientation_en = "Horizontal widescreen" if cfg.get("video", {}).get("aspect_ratio") == "16:9" else "Vertical"
-    if story_id == "S5" or style_id == "A5":
+    if story_id == "S6" or style_id == "A6":
+        hashtags = "`#CatStory` `#ChineseInkWash` `#Shuimo` `#CatMystery` `#PlotTwist` `#中式水墨` `#国风猫咪短剧` `#悬疑反转`"
+    elif story_id == "S5" or style_id == "A5":
         hashtags = "`#CatStory` `#PaperCutout` `#ShadowBox` `#SilentShort` `#UnderdogCat` `#立体剪纸灯箱` `#无声动画短片` `#穷猫逆袭`"
     elif story_id == "S4" or style_id == "A4":
         hashtags = "`#CatStory` `#PixelArt` `#ChristmasCat` `#16BitAnimation` `#HolidayShort` `#像素动画` `#圣诞猫咪短剧`"

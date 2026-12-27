@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/Platform-Google%20Antigravity-38bdf8.svg?style=flat-square" alt="Google Antigravity"/>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-10b981.svg?style=flat-square" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/FFmpeg-Auto%20Edit%20%26%20ASS-fb7185.svg?style=flat-square" alt="FFmpeg"/>
-  <img src="https://img.shields.io/badge/V0.5-A1--A5%20%C2%B7%20S1--S5%20%C2%B7%20N1--N5-a78bfa.svg?style=flat-square" alt="V0.5 Modules"/>
-  <img src="https://img.shields.io/badge/Tests-11%2F11%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/V0.6-A1--A6%20%C2%B7%20S1--S6%20%C2%B7%20N1--N5-a78bfa.svg?style=flat-square" alt="V0.6 Modules"/>
+  <img src="https://img.shields.io/badge/Tests-12%2F12%20Passing-22c55e.svg?style=flat-square" alt="Tests Passing"/>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 **Cat Story Director** (`directing-cat-stories`) turns a single natural-language idea into a complete AI cat short drama ready for TikTok, YouTube Shorts, Instagram Reels, Douyin, or YouTube (`9:16` vertical `1080×1920` default, plus `16:9` widescreen `1920×1080` and `24/30 FPS`).
 
-**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · `5×5×5 = 125` Modular Combos (All 5 Core Narrative Modes Complete) · Native Flow Audio + Narration, Multi-Character Dialogue, Hybrid Voice & Pure Silent ASMR Foley + BYO Custom Dubbing · `9:16` & `16:9 @ 24/30 FPS` · Optional Cinema BGM · Bilingual ASS or Pure 0-Subtitle Global Masters.**
+**Zero extra API keys · Zero `pip install` · 3 Interactive Director Gates · `6×6×5 = 180` Modular Combos (All 5 Core Narrative Modes Complete) · Native Flow Audio + Narration, Multi-Character Dialogue, Hybrid Voice & Pure Silent ASMR Foley + BYO Custom Dubbing · `9:16` & `16:9 @ 24/30 FPS` · Optional Cinema BGM · Bilingual ASS or Pure 0-Subtitle Global Masters.**
 
 ---
 
@@ -175,9 +175,38 @@
 </p>
 <p align="center"><sub>Top: 2 locked Nano Banana shadow-box portraits (Tailor Kip · Director Blanche) + Midnight Starlight Coat craft frame ｜ Bottom: Real exported V0.5 <code>16:9 @ 24 FPS</code> pure 0-subtitle silent cinema frames</sub></p>
 
-### Style & Module Gallery (V0.5 · `5 × 5 × 5 = 125` Mix-and-Match Combinations)
+---
 
-> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified. Because all three dimensions are decoupled, `A1`–`A5`, `S1`–`S5`, and `N1`–`N5` (all 5 core narrative modes complete) freely cross-combine into **125 verified combinations** (e.g., `A5 + S1 + N5` silent paper-cutout family drama or `A3 + S5 + N2` narrated watercolor underdog story).
+<table>
+  <tr>
+    <td width="380" align="center" valign="top">
+      <img src="docs/demo_v06_preview.gif" alt="V0.6 Chinese Ink Wash 16:9 Mystery Demo 5.6s Highlight Preview GIF" width="360" /><br/>
+      <sub><b>Verified V0.6 Premiere Cut (16:9 · 24 FPS · 5.6s Loop · Warm Gold Subtitles)</b><br/><i>The Vermilion Seal</i></sub>
+    </td>
+    <td valign="top">
+      <h3>Verified V0.6 End-to-End Production Report (<code>16:9</code> Chinese Ink-Wash Mystery Twist)</h3>
+      <p>Sixth verified short film showcasing V0.6's traditional Chinese xieyi ink-wash aesthetic (Shanghai Animation Studio brushwork on raw xuan paper) and fair-play locked-room plot twist paired with existing <code>N3</code> multi-character English dialogue. Reproducible configs live in <a href="examples/vermilion-seal/"><code>examples/vermilion-seal/</code></a>:</p>
+      <ul>
+        <li><b>Modules Loaded</b>: <code>A6</code> Chinese Ink Wash (Xieyi Shuimo) + <code>S6</code> Mystery &amp; Plot Twist + <code>N3</code> Dialogue Story (English shot-reverse-shot + <code>warm_gold</code> bilingual subtitles)</li>
+        <li><b>Xuan-Paper Cast &amp; Clue Continuity</b>: Built-in Nano Banana generated 2 locked sumi ink-wash portraits (Inspector Mo · Master Qing) + 7 full-bleed <code>16:9</code> frames (<b>9/9 visual pass</b>, planting the chipped-claw vermilion pawprint in <code>shot_01</code>, matching Mo's chipped left claw &amp; wet red cuff stain in <code>shot_05</code>, and keeping the ink-plum fan &amp; golden medallion 100% text-free)</li>
+        <li><b>2-Character Detective Dialogue</b>: Google Flow <code>Veo 3.1 - Lite</code> (<code>16:9</code> · <code>720p</code> · <code>6s</code> · <code>x1</code>) rendered all 7 stereo 48kHz clips (<b>40 Flow credits total</b>, 1 clean retry on <code>shot_06</code>; listen-verified 7/7 verbatim English sync across Mo's deep British baritone &amp; Qing's smooth velvet tenor with zero 3D drift and zero competing Flow music)</li>
+        <li><b>Guqin / Xiao / Erhu Suspense Score</b>: <code>60.05s</code> Google Lyria pure instrumental Chinese mystery score (<i>Bamboo and Bitter Ink</i>) mixed via <code>compose_video.py</code> with <code>0.55×</code> dialogue ducking and broadcast <code>-1.0 dB</code> true-peak limiting (measured <code>-19.1 dB</code> mean / <code>-0.9 dB</code> peak at <code>48 kHz</code>)</li>
+        <li><b>Deliverables</b>: <code>42.2s</code> <code>1920×1080 @ 24 FPS</code> <code>warm_gold</code> bilingual MP4 + clean master MP4 + SRT/ASS + cover + publishing pack + offline HTML workbench (including <code>prompts/dialogue_manifest.json</code> for BYO custom dubbing)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### V0.6 Chinese Ink-Wash Consistency & `16:9` Mystery Subtitle Wall
+
+<p align="center">
+  <img src="docs/demo_v06_showcase.jpg" alt="V0.6 Chinese Ink Wash Cast and Burned 16:9 Warm Gold Bilingual Final Cut Showcase" width="100%" />
+</p>
+<p align="center"><sub>Top: 2 locked Nano Banana xieyi ink-wash portraits (Inspector Mo · Master Qing) + Macro Chipped-Claw Clue Proof ｜ Bottom: Real exported V0.6 <code>16:9 @ 24 FPS</code> frames with burned <code>warm_gold</code> Chinese + English subtitles</sub></p>
+
+### Style & Module Gallery (V0.6 · `6 × 6 × 5 = 180` Mix-and-Match Combinations)
+
+> We follow a **strict no-spoiler release policy**: each new visual style, story type, or narrative mode is added to the gallery only after a real end-to-end demo is verified. Because all three dimensions are decoupled, `A1`–`A6`, `S1`–`S6`, and `N1`–`N5` (all 5 core narrative modes complete) freely cross-combine into **180 verified combinations** (e.g., `A6 + S1 + N5` silent Chinese ink-wash family drama or `A4 + S6 + N4` 16-bit pixel detective thriller).
 
 | Module Combo | Visual Style | Story Type | Narrative Mode | Status | Verified Demo |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -186,7 +215,8 @@
 | **`A3 + S3 + N3`** | `A3` Cozy Illustration (Watercolor) | `S3` Workplace Story | `N3` Dialogue Story (Multi-Character English + BYO multi-voice) | **V0.3 Verified** | [examples/logged-off-at-six/](examples/logged-off-at-six/) |
 | **`A4 + S4 + N4`** | `A4` Pixel Art (16-Bit Retro) | `S4` Holiday Special (Christmas) | `N4` Hybrid Story (Narrator + Dialogue + BYO multi-role) | **V0.4 Verified** | [examples/christmas-pixel-parcel/](examples/christmas-pixel-parcel/) |
 | **`A5 + S5 + N5`** | `A5` Paper Cutout (Backlit Shadow-Box) | `S5` Underdog Story | `N5` Silent Visual Story (0 Speech · Tactile Foley · 0-Subtitle Master) | **V0.5 Verified** | [examples/scrap-paper-tailor/](examples/scrap-paper-tailor/) |
-| *Cross-Combos* | `A1` / `A2` / `A3` / `A4` / `A5` | `S1` / `S2` / `S3` / `S4` / `S5` | `N1` / `N2` / `N3` / `N4` / `N5` | **Supported (`125` combos)** | Select any mix at Gate 1 |
+| **`A6 + S6 + N3`** | `A6` Chinese Ink Wash (Xieyi Shuimo) | `S6` Mystery & Plot Twist | `N3` Dialogue Story (2-Character Detective Duel + `warm_gold` Subs) | **V0.6 Verified** | [examples/vermilion-seal/](examples/vermilion-seal/) |
+| *Cross-Combos* | `A1` / `A2` / `A3` / `A4` / `A5` / `A6` | `S1` / `S2` / `S3` / `S4` / `S5` / `S6` | `N1` / `N2` / `N3` / `N4` / `N5` | **Supported (`180` combos)** | Select any mix at Gate 1 |
 | *Upcoming Modules* | *Extensible via `styles/registry.json`* | *Extensible via `stories/registry.json`* | *Extensible via `narratives/registry.json`* | *Added per release* | *Published with real preview* |
 
 ---
@@ -228,7 +258,10 @@ Make a 42-second 9:16 vertical 24 FPS 16-bit Pixel Art (A4) Christmas holiday sp
 # 6. Create a V0.5 16:9 24 FPS Backlit Paper-Cutout Underdog Silent Short (0 subtitles, global cinema)
 Make a 42-second 16:9 widescreen 24 FPS Paper Cutout shadow-box (A5) underdog triumph story (S5) using pure Silent Visual Storytelling (N5, zero dialogue, zero subtitles, tactile ASMR Foley + orchestral score) about a poor scrap-paper tailor cat whose backlit starlight coat saves a blacked-out fashion showcase.
 
-# 7. Resume / Single-shot fix / Zero-credit subtitle edit / Plug in your own custom dubbing
+# 7. Create a V0.6 16:9 24 FPS Chinese Ink-Wash Locked-Room Mystery Twist with English Dialogue
+Make a 42-second 16:9 widescreen 24 FPS Chinese Ink Wash (A6) mystery plot-twist thriller (S6) with multi-character English dialogue (N3) and warm_gold bilingual subtitles about a Song-dynasty constable cat accusing a scholar cat of stealing the jade seal, until a chipped-claw vermilion pawprint exposes the constable himself.
+
+# 8. Resume / Single-shot fix / Zero-credit subtitle edit / Plug in your own custom dubbing
 Resume my unfinished cat story project / Regenerate only shot_05 while keeping character identity locked / Switch subtitles to warm_gold Chinese-only and re-export / Mix my custom voiceover audio/narration.mp3 or audio/vo_shot_XX.wav into the final cut.
 ```
 
@@ -260,7 +293,7 @@ Every option provides a smart recommended default for one-click approval while r
 
 | Confirmation Gate | Configurable Option | Choices (Recommended Default First) |
 | :--- | :--- | :--- |
-| **Gate 1: Brief & Format** | Visual / Story / Narrative Modules | `A1`–`A5` (Photorealistic / Clay / Watercolor / 16-Bit Pixel / Paper Cutout); `S1`–`S5` (Family / Comedy / Workplace / Holiday / Underdog); `N1`–`N5` (Visual-First / Narrated / Dialogue / Hybrid / Silent Visual) — **`125` combos** |
+| **Gate 1: Brief & Format** | Visual / Story / Narrative Modules | `A1`–`A6` (Photorealistic / Clay / Watercolor / 16-Bit Pixel / Paper Cutout / Chinese Ink Wash); `S1`–`S6` (Family / Comedy / Workplace / Holiday / Underdog / Mystery Twist); `N1`–`N5` (Visual-First / Narrated / Dialogue / Hybrid / Silent Visual) — **`180` combos** |
 | **Gate 1: Brief & Format** | Aspect Ratio & FPS | `9:16` vertical (`1080×1920`) / `16:9` widescreen (`1920×1080`); `30 FPS` / `24 FPS` cinema look |
 | **Gate 1: Brief & Format** | Target Duration & Pacing | `55–60s` (`8–10` shots) / `42–45s` (`6–7` shots) / `30s` (`4–5` shots) / custom |
 | **Gate 1: Brief & Format** | Dialogue & Narration Voice Plan | `N1`: `sparse`/`silent`; `N2`: English narrator (`narration_manifest.json`); `N3`: Multi-character English dialogue (`dialogue_manifest.json`); `N4`: Hybrid English narrator + dialogue (`hybrid_voice_manifest.json`); `N5`: **Pure Silent Visual** (0 speech, tactile ASMR Foley `prompts/foley_cuesheet.txt`, auto `subtitle_mode = "none"`) |
@@ -284,14 +317,15 @@ cat-story-director/
 │   ├── chef-orange-noodles/            # V0.2 verified demo configs (A2 + S2 + N2, 9:16 30fps)
 │   ├── logged-off-at-six/              # V0.3 verified demo configs (A3 + S3 + N3, 16:9 24fps)
 │   ├── christmas-pixel-parcel/         # V0.4 verified demo configs (A4 + S4 + N4, 9:16 24fps)
-│   └── scrap-paper-tailor/             # V0.5 verified demo configs (A5 + S5 + N5, 16:9 24fps silent)
-├── tests/test_pipeline.py              # 11 end-to-end automated integration tests (unittest)
+│   ├── scrap-paper-tailor/             # V0.5 verified demo configs (A5 + S5 + N5, 16:9 24fps silent)
+│   └── vermilion-seal/                 # V0.6 verified demo configs (A6 + S6 + N3, 16:9 24fps mystery)
+├── tests/test_pipeline.py              # 12 end-to-end automated integration tests (unittest)
 ├── projects/<project_name>/            # Local per-drama workspaces (gitignored)
 └── skills/directing-cat-stories/       # Core Antigravity Skill package
     ├── SKILL.md                        # Core director orchestrator entry point
     ├── references/                     # 10 on-demand stage manuals
-    ├── styles/                         # Visual Style library (A1 · A2 · A3 · A4 · A5)
-    ├── stories/                        # Story Type library (S1 · S2 · S3 · S4 · S5)
+    ├── styles/                         # Visual Style library (A1 · A2 · A3 · A4 · A5 · A6)
+    ├── stories/                        # Story Type library (S1 · S2 · S3 · S4 · S5 · S6)
     ├── narratives/                     # Narrative Mode library (N1 · N2 · N3 · N4 · N5)
     ├── templates/                      # Starter project/character/storyboard/ASS/video-prompt templates
     ├── assets/                         # Shared-asset licensing policy
@@ -334,7 +368,7 @@ python skills/directing-cat-stories/scripts/export_project.py projects/<name> --
 # Instant subtitle-only re-burn on top of final_clean.mp4 (0 Flow credits)
 python skills/directing-cat-stories/scripts/export_project.py projects/<name> --only-subtitles
 
-# Run all 11 automated integration tests
+# Run all 12 automated integration tests
 python -m unittest discover -s tests -v
 ```
 
